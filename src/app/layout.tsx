@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
-import { siteUrl } from "@/lib/config";
+import { basePath, siteUrl } from "@/lib/config";
 import { AudioPlayerProvider } from "@/lib/hooks/audio-player";
 import { StationFiltersProvider } from "@/lib/hooks/station-filters";
 import { Toaster } from "@/components/ui/sonner";
@@ -33,6 +33,23 @@ export const metadata: Metadata = {
 		"Listen to all Maltese radio stations in one place. Discover, play, and enjoy live radio from Malta with Kollox FM.",
 	alternates: {
 		canonical: "./",
+	},
+	openGraph: {
+		type: "website",
+		siteName: "Kollox FM",
+		url: "./",
+		images: [
+			{
+				url: `${basePath}/og.png`,
+				type: "image/png",
+				width: 1200,
+				height: 630,
+				alt: "Kollox FM: Explore Malta's Radio Stations",
+			},
+		],
+	},
+	twitter: {
+		card: "summary_large_image",
 	},
 };
 
