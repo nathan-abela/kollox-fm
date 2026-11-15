@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="public/og.png" alt="Kollox FM: Explore Malta's Radio Stations" />
+    <img src=".github/assets/og.png" alt="Kollox FM: Explore Malta's Radio Stations" />
 </p>
 
 # Kollox FM
