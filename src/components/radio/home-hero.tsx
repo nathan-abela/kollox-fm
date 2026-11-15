@@ -43,8 +43,7 @@ export function HomeHero({ isFavourite, onToggleFavourite }: HomeHeroProps) {
 						Explore Malta&apos;s Radio Stations
 					</h1>
 					<p className="text-muted-foreground mt-1.5 text-sm">
-						All your favourite Maltese stations in one place. Free,
-						live, and local!
+						All your favourite Maltese stations in one place.
 					</p>
 				</div>
 

@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Source for public/og.png. Re-render with `npm run og-image` after changing it or a logo it uses. -->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&display=block"
+		/>
+		<style>
+			:root {
+				--background: oklch(0.15 0.004 265);
+				--foreground: oklch(0.953 0.005 265);
+				--muted-foreground: oklch(0.637 0.008 265);
+				--border: oklch(0.29 0.011 265);
+				--tile: 160px;
+				--gap: 14px;
+			}
+			* {
+				box-sizing: border-box;
+				margin: 0;
+			}
+			body {
+				position: relative;
+				width: 1200px;
+				height: 630px;
+				overflow: hidden;
+				background: var(--background);
+				color: var(--foreground);
+				font-family: "Geist", sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+			.copy {
+				position: absolute;
+				inset: 60px auto 60px 64px;
+				width: 416px;
+				display: flex;
+				flex-direction: column;
+				justify-content: space-between;
+			}
+			.wordmark {
+				font-size: 34px;
+				font-weight: 700;
+				letter-spacing: -0.02em;
+			}
+			h1 {
+				font-size: 56px;
+				font-weight: 700;
+				line-height: 1.08;
+				letter-spacing: -0.035em;
+			}
+			p {
+				margin-top: 18px;
+				font-size: 28px;
+				color: var(--muted-foreground);
+			}
+			/*
+			 * The middle three tiles of columns 2 to 4 are the only ones fully in
+			 * frame and clear of the fade, so the best-known stations go there.
+			 * Position, tilt and stagger are tuned together to keep it that way.
+			 */
+			.wall {
+				position: absolute;
+				top: -98px;
+				left: 475px;
+				display: flex;
+				gap: var(--gap);
+				rotate: 5deg;
+			}
+			.column {
+				display: flex;
+				flex-direction: column;
+				gap: var(--gap);
+			}
+			.column:nth-child(1) {
+				translate: 0 10px;
+			}
+			.column:nth-child(2) {
+				translate: 0 -40px;
+			}
+			.column:nth-child(3) {
+				translate: 0 30px;
+			}
+			.column:nth-child(4) {
+				translate: 0 -30px;
+			}
+			.column:nth-child(5) {
+				translate: 0 20px;
+			}
+			img {
+				display: block;
+				width: var(--tile);
+				height: var(--tile);
+				border: 1px solid var(--border);
+				border-radius: 18px;
+				object-fit: cover;
+			}
+			.fade {
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					90deg,
+					var(--background) 480px,
+					transparent 650px
+				);
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wall">
+			<div class="column">
+				<img src="../public/images/stations/radio_105_retro.jpg" />
+				<img src="../public/images/stations/radio_105.jpg" />
+				<img src="../public/images/stations/bay_retro.jpg" />
+				<img src="../public/images/stations/all_rock.jpg" />
+				<img src="../public/images/stations/maltin_biss.jpg" />
+			</div>
+			<div class="column">
+				<img src="../public/images/stations/buzz_fm_divas.jpg" />
+				<img src="../public/images/stations/smooth_radio.jpg" />
+				<img src="../public/images/stations/bay.jpg" />
+				<img src="../public/images/stations/bay_easy.jpg" />
+				<img src="../public/images/stations/rtk_radio.jpg" />
+			</div>
+			<div class="column">
+				<img src="../public/images/stations/pure_radio.jpg" />
+				<img src="../public/images/stations/magic_malta.jpg" />
+				<img src="../public/images/stations/vibe.jpg" />
+				<img src="../public/images/stations/one_radio.jpg" />
+				<img src="../public/images/stations/buzz_fm_trance.jpg" />
+			</div>
+			<div class="column">
+				<img src="../public/images/stations/malta_sunshine_radio.jpg" />
+				<img src="../public/images/stations/calypso.jpg" />
+				<img src="../public/images/stations/smash_radio.jpg" />
+				<img src="../public/images/stations/net.jpg" />
+				<img src="../public/images/stations/campus.jpg" />
+			</div>
+			<div class="column">
+				<img src="../public/images/stations/buzz_fm.jpg" />
+				<img src="../public/images/stations/radio_groove_malta.jpg" />
+				<img src="../public/images/stations/radju_luminaria.jpg" />
+				<img src="../public/images/stations/bkr_radio.jpg" />
+				<img src="../public/images/stations/buzz_fm_rock.jpg" />
+			</div>
+		</div>
+		<div class="fade"></div>
+		<div class="copy">
+			<div class="wordmark">Kollox FM</div>
+			<div>
+				<h1>Explore Malta&rsquo;s Radio Stations</h1>
+				<p>Listen live, all in one place</p>
+			</div>
+		</div>
+	</body>
+</html>
