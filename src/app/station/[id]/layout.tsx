@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 
-import { siteUrl } from "@/lib/config";
+import { basePath, siteUrl } from "@/lib/config";
 import { displayFrequency, stations } from "@/lib/data/stations";
 import { RadioStation } from "@/lib/types/radio";
 
@@ -49,7 +49,15 @@ export async function generateMetadata({
 		openGraph: {
 			title: `${station.name} | Kollox FM`,
 			description,
-			images: [station.image],
+			images: [
+				{
+					url: `${basePath}/og/${station.id}.png`,
+					type: "image/png",
+					width: 1200,
+					height: 630,
+					alt: `${station.name} on Kollox FM`,
+				},
+			],
 		},
 	};
 }
