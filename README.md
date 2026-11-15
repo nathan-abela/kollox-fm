@@ -1,3 +1,5 @@
+<p align="center"><img src="public/og.png" alt="Kollox FM: Explore Malta's Radio Stations" /></p>
+
 # Kollox FM
 
 All Maltese radio stations in one place. Stream live, discover new stations, explore audience data.
