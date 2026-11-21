@@ -524,6 +524,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm",
 		name: "Buzz FM",
+		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/xwki3b2h2obvv",
 		image: `${basePath}/images/stations/buzz_fm.jpg`,
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
@@ -545,6 +546,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-trance",
 		name: "Buzz FM Trance",
+		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/cw0dbcx67tbtv",
 		image: `${basePath}/images/stations/buzz_fm_trance.jpg`,
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
@@ -566,6 +568,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-rock",
 		name: "Buzz FM Rock",
+		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/phcdaasfpaovv",
 		image: `${basePath}/images/stations/buzz_fm_rock.jpg`,
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
@@ -587,6 +590,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-divas",
 		name: "Buzz FM Divas",
+		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/soo2ygvbeouvv",
 		image: `${basePath}/images/stations/buzz_fm_divas.jpg`,
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
@@ -608,6 +612,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-nonstop-80s",
 		name: "Buzz FM Nonstop 80s",
+		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/elgpl9iqbhqtv",
 		image: `${basePath}/images/stations/buzz_fm_nonstop_80s.jpg`,
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
@@ -629,6 +634,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-country",
 		name: "Buzz FM Country",
+		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/pwunai6sotrvv",
 		image: `${basePath}/images/stations/buzz_fm_country.jpg`,
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
