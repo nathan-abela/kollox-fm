@@ -54,6 +54,15 @@ export default function Privacy() {
 								view on the site
 							</li>
 							<li>
+								<strong>Stations played</strong> - Which
+								stations you play, for how long, and whether a
+								stream failed to load
+							</li>
+							<li>
+								<strong>Searches</strong> - What you type into
+								the station search
+							</li>
+							<li>
 								<strong>Device type</strong> - Whether you are
 								using mobile, tablet, or desktop
 							</li>

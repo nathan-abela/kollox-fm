@@ -9,6 +9,7 @@ import { useAudioPlayer } from "@/lib/hooks/audio-player";
 import { useStationFilters } from "@/lib/hooks/station-filters";
 import { useDebounce } from "@/lib/hooks/use-debounce";
 import { useFavourites } from "@/lib/hooks/use-favourites";
+import { useSearchTracking } from "@/lib/hooks/use-search-tracking";
 import { RadioStation } from "@/lib/types/radio";
 import { Button } from "@/components/ui/button";
 import {
@@ -152,6 +153,8 @@ export default function Home() {
 		debouncedSearchTerm,
 		sortBy,
 	]);
+
+	useSearchTracking(searchTerm, visibleStations.length);
 
 	// Keep player prev/ next cycling through exactly what is on screen
 	useEffect(() => {

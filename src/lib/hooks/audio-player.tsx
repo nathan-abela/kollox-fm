@@ -13,6 +13,7 @@ import { toast } from "sonner";
 
 import { stations } from "@/lib/data/stations";
 import { useDebounce } from "@/lib/hooks/use-debounce";
+import { useListenTracking } from "@/lib/hooks/use-listen-tracking";
 import { useStationMetadata } from "@/lib/hooks/use-station-metadata";
 import { RadioStation } from "@/lib/types/radio";
 
@@ -180,6 +181,8 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
+	const { startListen, endListen, reportStreamError } = useListenTracking();
+
 	// Creates the Web Audio graph on first use. Must be called from a user gesture
 	// so the AudioContext is allowed to start.
 	const ensureBoostGraph = useCallback(() => {
@@ -218,6 +221,10 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 	useEffect(() => {
 		if (!activeAudioRef.current) return;
 
+		// Ended here, before the listeners below are swapped, so the listen is
+		// attributed to the station being left
+		endListen("switch");
+
 		// When currentStation becomes null (e.g., when 'stop' is called),
 		// pause the audio, clear the source, and set isLoading to false.
 		if (!currentStation) {
@@ -248,6 +255,11 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 		};
 
 		const handleError = () => {
+			reportStreamError(
+				currentStation.id,
+				activeAudioRef.current?.error?.code ?? null
+			);
+
 			setIsLoading(false);
 			setIsPlaying(false);
 
@@ -256,15 +268,25 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 			);
 		};
 
+		const handlePlaying = () => startListen(currentStation.id);
+		const handlePause = () => endListen("pause");
+		const handleEnded = () => endListen("ended");
+
 		activeAudioRef.current.addEventListener("canplay", handleCanPlay);
 		activeAudioRef.current.addEventListener("error", handleError);
+		activeAudioRef.current.addEventListener("playing", handlePlaying);
+		activeAudioRef.current.addEventListener("pause", handlePause);
+		activeAudioRef.current.addEventListener("ended", handleEnded);
 		activeAudioRef.current.load();
 
 		return () => {
 			activeAudioRef.current?.removeEventListener("canplay", handleCanPlay); // prettier-ignore
 			activeAudioRef.current?.removeEventListener("error", handleError);
+			activeAudioRef.current?.removeEventListener("playing", handlePlaying); // prettier-ignore
+			activeAudioRef.current?.removeEventListener("pause", handlePause);
+			activeAudioRef.current?.removeEventListener("ended", handleEnded);
 		};
-	}, [currentStation]);
+	}, [currentStation, startListen, endListen, reportStreamError]);
 
 	// Control volume change, muting, and per-station gain adjustments.
 	// Declared after the station-change effect so it applies to the newly chosen element.
