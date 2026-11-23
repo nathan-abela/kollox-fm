@@ -33,17 +33,17 @@ interface ChartDataPoint {
 
 /**
  * ReceptionTypesChart Component
- * 
+ *
  * Displays a pie chart of reception types distribution based on survey data.
  * If reception types data is unavailable, it falls back to DAB+ ownership usage distribution.
  * If neither is available, it shows a placeholder message.
- * 
+ *
  * @param {Object} props - Component props.
  * @param {Survey} props.survey - The survey data containing reception types and DAB+ ownership information.
  */
 export function ReceptionTypesChart({ survey }: { survey: Survey }) {
-	const hasReceptionTypes = survey.receptionTypes && survey.receptionTypes.length > 0;
-	const hasDabOwnership = survey.dabOwnership && survey.dabOwnership.usage.length > 0;
+	const hasReceptionTypes = survey.receptionTypes && survey.receptionTypes.length > 0; // prettier-ignore
+	const hasDabOwnership = survey.dabOwnership && survey.dabOwnership.usage.length > 0; // prettier-ignore
 
 	const { chartData, title, description, footerLabel } = useMemo(() => {
 		if (hasReceptionTypes) {
@@ -231,7 +231,9 @@ export function ReceptionTypesChart({ survey }: { survey: Survey }) {
 									fontSize={12}
 									fontWeight={700}
 									fill="currentColor"
-									formatter={(value: number) => value.toLocaleString()}
+									formatter={(value: number) =>
+										value.toLocaleString()
+									}
 								/>
 								{chartData.map((dataPoint) => (
 									<Cell

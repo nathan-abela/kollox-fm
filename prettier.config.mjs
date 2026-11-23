@@ -33,6 +33,10 @@ const prettierConfig = {
 		"@ianvs/prettier-plugin-sort-imports",
 		"prettier-plugin-tailwindcss",
 	],
+	overrides: [
+		{ files: ["*.yml", "*.yaml"], options: { tabWidth: 2 } },
+		{ files: ["*.md"], options: { useTabs: false } },
+	],
 };
 
 export default prettierConfig;

@@ -53,10 +53,10 @@ For example:
 
 ```typescript
 function calculateEffectiveVolume(userVolume, stationLufs) {
-  const baseVolume = userVolume / 100;
-  const gainDb = TARGET_LUFS - stationLufs;
-  const stationMultiplier = Math.pow(10, gainDb / 20); // dB to linear
-  return Math.min(1, Math.max(0, baseVolume * stationMultiplier));
+    const baseVolume = userVolume / 100;
+    const gainDb = TARGET_LUFS - stationLufs;
+    const stationMultiplier = Math.pow(10, gainDb / 20); // dB to linear
+    return Math.min(1, Math.max(0, baseVolume * stationMultiplier));
 }
 ```
 

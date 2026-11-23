@@ -128,10 +128,10 @@ export default function StationPage() {
 	const totalRadioListeners = latestSurvey?.metrics?.totalRadioListeners;
 
 	// Get top 3 popular shows for this station from the latest survey
-	// prettier-ignore
-	const popularShows = latestSurvey?.programmes
-		?.filter((p) => p.stationId === station.id)
-		.slice(0, 3) || [];
+	const popularShows =
+		latestSurvey?.programmes
+			?.filter((p) => p.stationId === station.id)
+			.slice(0, 3) || [];
 
 	const similarStations = getSimilarStations(station, 4);
 

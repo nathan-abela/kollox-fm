@@ -162,10 +162,12 @@ export default function Home() {
 	}, [visibleStations, setStationsOrder]);
 
 	// Saved ids that no longer match a station (removed or renamed) count as nothing saved
-	// prettier-ignore
-	const showFavouritesEmpty = view === "favourites" && !enabledStations.some((s) => favourites.includes(s.id));
-	// prettier-ignore
-	const showRecentEmpty = view === "recent" && !enabledStations.some((s) => recentlyPlayed.includes(s.id));
+	const showFavouritesEmpty =
+		view === "favourites" &&
+		!enabledStations.some((s) => favourites.includes(s.id));
+	const showRecentEmpty =
+		view === "recent" &&
+		!enabledStations.some((s) => recentlyPlayed.includes(s.id));
 
 	return (
 		<div className="container mx-auto px-4 pb-12">

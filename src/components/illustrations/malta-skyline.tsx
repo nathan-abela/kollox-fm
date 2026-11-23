@@ -35,6 +35,7 @@ export function MaltaSkyline({ className }: { className?: string }) {
 				</radialGradient>
 			</defs>
 			<rect y="-20" width="640" height="128" fill="url(#skyline-sky)" />
+			{/* prettier-ignore */}
 			<rect y="-20" width="640" height="128" fill="url(#skyline-beacon)" />
 			<g fill="none" stroke="#fb923c" strokeWidth="1">
 				<circle cx="560" cy="30" r="14" opacity="0.6" />

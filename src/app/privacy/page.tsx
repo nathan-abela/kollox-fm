@@ -97,7 +97,9 @@ export default function Privacy() {
 				</section>
 
 				<section className="space-y-4">
-					<h2 className="text-xl font-semibold">Analytics Provider</h2>
+					<h2 className="text-xl font-semibold">
+						Analytics Provider
+					</h2>
 					<p className="text-muted-foreground leading-relaxed">
 						We use{" "}
 						<a
@@ -108,9 +110,8 @@ export default function Privacy() {
 						>
 							PostHog
 						</a>{" "}
-						for analytics. PostHog processes data in accordance
-						with their privacy policy. No data is sold to third
-						parties.
+						for analytics. PostHog processes data in accordance with
+						their privacy policy. No data is sold to third parties.
 					</p>
 				</section>
 

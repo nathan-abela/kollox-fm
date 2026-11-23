@@ -83,6 +83,7 @@ export default function Terms() {
 							<li>
 								Content broadcast by individual radio stations
 							</li>
+							{/* prettier-ignore */}
 							<li>
 								External websites linked from station pages
 							</li>

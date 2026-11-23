@@ -14,7 +14,7 @@ export function SurveyOverviewTab({ survey }: { survey: Survey }) {
 	).length;
 	const mostFollowed = survey.highlights?.mostFollowedStation;
 	const mostFollowedLabel =
-		stations.find((s) => s.id === mostFollowed?.id)?.label ?? mostFollowed?.id;
+		stations.find((s) => s.id === mostFollowed?.id)?.label ?? mostFollowed?.id; // prettier-ignore
 	const population = survey.metrics?.populationListening;
 	const peak = survey.highlights?.peakTimeband;
 
