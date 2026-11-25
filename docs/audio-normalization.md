@@ -9,7 +9,7 @@ Different radio stations broadcast at different volume levels. This document exp
 | LUFS | Usage                               |
 | ---- | ----------------------------------- |
 | -14  | Spotify/YouTube target (loud)       |
-| -16  | Broadcast standard (moderate)       |
+| -16  | Common podcast target (moderate)    |
 | -23  | EBU R128 reference (quiet, dynamic) |
 
 **Values closer to 0 are louder.** -7 LUFS is louder than -15 LUFS. A 10 dB difference is roughly twice (or half) the perceived loudness.
@@ -22,18 +22,17 @@ Switching between stations can cause volume jumps. For example:
 | ----------- | ----- | --------- |
 | Vibe FM     | -9.0  | Loud      |
 | Magic Malta | -9.0  | Loud      |
-| Bay FM      | -13.5 | Moderate  |
+| 89.7 Bay    | -13.5 | Moderate  |
 
-Switching from Vibe FM (-9.0 LUFS) to Bay FM (-13.5 LUFS) is a 4.5 dB drop, roughly 1.4x quieter.
+Switching from Vibe FM (-9.0 LUFS) to 89.7 Bay (-13.5 LUFS) is a 4.5 dB drop, roughly 1.4x quieter.
 
 ## How Spotify Handles This
 
-Spotify uses **EBU R128 loudness normalization**:
+Spotify [normalizes loudness](https://support.spotify.com/us/artists/article/loudness-normalization/) using the **ITU 1770** standard:
 
-1. Each track is pre-analyzed for perceived loudness (LUFS)
-2. A gain adjustment is stored in metadata
-3. During playback, gain is applied to reach target loudness (-14 LUFS)
-4. A limiter prevents clipping when boosting quiet tracks
+1. Each track's loudness (LUFS) is measured on upload
+2. During playback, gain is applied to reach target loudness (-14 LUFS by default)
+3. Quiet tracks are only raised as far as their headroom allows, except on the "Loud" setting (-11 LUFS), where a limiter prevents clipping
 
 ## Our Approach
 
@@ -60,11 +59,11 @@ function calculateEffectiveVolume(userVolume, stationLufs) {
 }
 ```
 
-`HTMLAudioElement.volume` is clamped to 0-1, so this path can only reduce loud stations or boost quiet ones while the user's volume is below 100%. Stations that need more than that use the boost path below.
+`HTMLAudioElement.volume` is clamped to 0-1, so this path can only reduce loud stations or boost quiet ones while the user's volume is below 100%. At the default 70% volume that leaves about +3 dB, so RTK 103 at -23.0 LUFS gets less than the +7 dB it needs. The boost path below removes this limit.
 
 ### Boosting Very Quiet Stations
 
-Some stations broadcast far below the target (Bay Retro at -29.5 LUFS needs about +13.5 dB). For those, `stations.ts` sets `boost: true` and playback goes through the Web Audio API instead of the element volume:
+Some stations may broadcast far below the target (one at -29.5 LUFS needs +13.5 dB). Setting `boost: true` on them in `stations.ts` sends playback through the Web Audio API instead of the element volume. No station uses it at the moment.
 
 ```mermaid
 graph LR
@@ -78,14 +77,14 @@ graph LR
 ```
 
 - The `GainNode` is not limited to 1, so the station can be amplified beyond 100%. The user volume and mute also apply through it.
-- The boost is capped at **+12 dB** (`MAX_BOOST_DB`) so the limiter is not driven too hard. Bay Retro lands at about -18 LUFS instead of -16, close enough.
+- The boost is capped at **+12 dB** (`MAX_BOOST_DB`) so the limiter is not driven too hard. A station at -29.5 LUFS lands at about -18 instead of -16, close enough.
 - The limiter (threshold -3 dBFS, ratio 20:1, 3 ms attack, 250 ms release) stops the boosted signal from clipping.
 - A second `<audio>` element is used for boosted stations. A `MediaElementSource` can never be disconnected from its element, and a connected element plays silence for streams without CORS headers, so the regular element must never join the graph.
 
 **`boost` requires CORS.** Web Audio can only read cross-origin audio when the stream sends `Access-Control-Allow-Origin`. Setting `crossOrigin` on a stream without it breaks playback entirely, so verify first:
 
 ```bash
-curl -s -o /dev/null -D - --max-time 5 -H "Origin: https://kollox.fm" <streamUrl> | grep -i access-control-allow-origin
+curl -s -o /dev/null -D - --max-time 5 -H "Origin: https://kolloxfm.com" <streamUrl> | grep -i access-control-allow-origin
 ```
 
 The header must be `*` or echo the site origin. Only then add `boost: true`.
@@ -127,7 +126,7 @@ npm run loudness -- --station vibe-fm
 npm run loudness -- --dry-run
 
 # A quick sanity check
-npm run loudness -- --station bay-fm --samples 2 --duration 15 --spacing 10
+npm run loudness -- --station bay-fm --samples 2 --duration 15 --spacing 10 --dry-run
 ```
 
 Run the full sweep occasionally (after adding stations, or when a station sounds off), not routinely: loudness drifts a little with content, and the 1 dB threshold absorbs that. Re-run an UNSTABLE station on its own another day before trusting its value, and review the diff before committing.
@@ -136,8 +135,8 @@ Run the full sweep occasionally (after adding stations, or when a station sounds
 
 Despite being from the same host, Radio 105 channels vary by several dB because different music genres are mastered at different loudness levels:
 
-- **Louder:** Country, Eurovision, Urban (heavily compressed modern masters)
-- **Quieter:** Mellow, Maltin (more dynamic range, folk/acoustic content)
+- **Louder:** Country, Eurovision, Maltin, Urban (-8.5 LUFS)
+- **Quieter:** Retro (-12.0 LUFS), Cuore, Mellow, Reggae, Rock (-10.5 LUFS)
 
 ## Limitations
 
@@ -153,9 +152,9 @@ Most stream hosts used here send `Access-Control-Allow-Origin` (checked October 
 | zeno.fm (Malta Sunshine, Buzz stations)                    | `*`                               |
 | radioking.com, myradiostream.com, shoutca.st               | `*`                               |
 | 19cloudsnetwork.gr, radio.co, wannastream.com              | echoes the request origin         |
-| headend.smashmalta.com (Smash FM)                          | only `https://www.smashmalta.com` |
+| headend.smashmalta.com (Smash Radio)                       | only `https://www.smashmalta.com` |
 
-Smash FM therefore cannot use `boost`. It plays normally through the regular element and, at -11 LUFS, does not need a boost anyway.
+Smash Radio therefore cannot use `boost`. It plays normally through the regular element and, at -11 LUFS, does not need a boost anyway.
 
 ### No Real-Time Analysis
 

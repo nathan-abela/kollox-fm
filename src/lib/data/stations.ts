@@ -114,8 +114,7 @@ export const stations: RadioStation[] = [
 			facebook: "https://facebook.com/bayretro",
 			instagram: "https://instagram.com/bayretromalta",
 		},
-		lufs: -29.5,
-		boost: true,
+		lufs: -12.0,
 	},
 	{
 		id: "bay-pride",
