@@ -15,20 +15,21 @@ All Maltese radio stations in one place. Stream live, discover new stations, exp
 ![GitHub Stars](https://img.shields.io/github/stars/nathan-abela/kollox-fm)
 ![Views](https://gitviews.com/repo/nathan-abela/kollox-fm.svg?style=flat)
 
-## Live Demo
-
-Check out the live site at **[kolloxfm.com](https://kolloxfm.com)**
-
-<!-- TODO: Add screenshot -->
-<!-- <p align="center">
-    <img src="public/preview.png" width="800" alt="Kollox FM Preview"/>
-</p> -->
-
 ## About
 
-Kollox FM brings together all Maltese radio stations into a single, modern interface. Unlike global directories which often include missing Maltese radio stations, outdated or broken links, Kollox FM focuses solely on verified Maltese stations - offering a clean, responsive UI and smooth playback experience.
+Kollox FM brings together all Maltese radio stations into a single, modern interface. Global directories often miss Maltese stations or list outdated, broken links. Kollox FM lists only verified Maltese stations, with a clean, responsive UI and smooth playback.
 
 Audience survey data is sourced from the [Broadcasting Authority of Malta](https://ba.org.mt/audience-assessments).
+
+## Live Site
+
+Start listening at **[kolloxfm.com](https://kolloxfm.com)**
+
+<p align="center">
+    <a href="https://kolloxfm.com">
+        <img src=".github/assets/homepage.png" width="800" alt="Kollox FM Preview" />
+    </a>
+</p>
 
 ## Features
 
