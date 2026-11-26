@@ -140,9 +140,11 @@ export default function Home() {
 		// Recently played keeps its play order instead of sorting
 		if (view === "recent") return list;
 
-		const featured = list.filter((s) => s.isFeatured);
+		const featured = list
+			.filter((s) => s.featuredOrder !== undefined)
+			.sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0));
 		const standard = list
-			.filter((s) => !s.isFeatured)
+			.filter((s) => s.featuredOrder === undefined)
 			.sort(sortComparators[sortBy]);
 		return [...featured, ...standard];
 	}, [

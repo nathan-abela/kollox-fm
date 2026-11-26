@@ -94,10 +94,10 @@ export function RadioStationCard({
 				)}
 
 				<div className="absolute top-2 right-2 z-10 flex flex-col items-end gap-2">
-					{station.isFeatured && (
+					{station.featuredOrder !== undefined && (
 						<Badge
 							variant="secondary"
-							className="flex animate-pulse items-center gap-1 bg-yellow-500 font-semibold text-black shadow-lg dark:bg-yellow-400"
+							className="flex items-center gap-1 bg-yellow-500 font-semibold text-black shadow-lg dark:bg-yellow-400"
 						>
 							<Pin className="rotate-45 fill-current" />
 							Featured

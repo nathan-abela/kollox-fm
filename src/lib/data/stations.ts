@@ -910,6 +910,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-christmas",
 		name: "Radio 105 Christmas",
+		featuredOrder: 3,
 		streamUrl: "https://xmas-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_christmas.jpg`,
 		website: "https://radio105.mt",
@@ -951,35 +952,35 @@ export const stations: RadioStation[] = [
 	{
 		id: "bay-xmas",
 		name: "Bay Xmas",
-		isEnabled: false,
-		isFeatured: true,
-		streamUrl: "https://stream.v3.network/proxy/baypride/stream.mp3",
+		isEnabled: true,
+		featuredOrder: 1,
+		streamUrl: "https://stream.v3.network/proxy/bayxmas/stream.mp3",
 		image: `${basePath}/images/stations/bay_xmas.jpg`,
 		website: "https://bay.com.mt/xmas",
 		location: "St. Julian's",
 		genres: ["Christmas", "Holiday", "Seasonal"],
 		metadata: {
-			isEnabled: false,
-			currentSongUrl: "https://stream.v3.network/proxy/baypride/stats?sid=1&json=1", // prettier-ignore
+			isEnabled: true,
+			currentSongUrl: "https://stream.v3.network/proxy/bayxmas/stats?sid=1&json=1", // prettier-ignore
 			currentSongMethod: "shoutcast-jsonp",
 		},
-		lufs: -16.0,
+		lufs: -7.5,
 	},
 	{
 		id: "magic-christmas",
 		name: "Magic Christmas",
-		isEnabled: false,
-		isFeatured: true,
+		isEnabled: true,
+		featuredOrder: 2,
 		streamUrl: "https://s40.myradiostream.com:24046/stream",
 		image: `${basePath}/images/stations/magic_christmas.jpg`,
 		website: "https://magic.mt/magic-christmas",
 		location: "Pieta",
 		genres: ["Christmas", "Holiday", "Seasonal"],
 		metadata: {
-			isEnabled: true,
+			isEnabled: false, // No song metadata provided by station.
 			currentSongUrl: "https://s40.myradiostream.com:24046/stats?sid=1&json=1", // prettier-ignore
 			currentSongMethod: "shoutcast-jsonp",
 		},
-		lufs: -16.0,
+		lufs: -14.5,
 	},
 ];
