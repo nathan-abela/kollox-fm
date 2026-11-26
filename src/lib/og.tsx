@@ -10,6 +10,8 @@ import { RadioStation } from "@/lib/types/radio";
 
 const OG_SIZE = { width: 1200, height: 630 };
 
+const FONT_FAMILY = "Hanken Grotesk";
+
 /** The renderer cannot read CSS variables, so the dark theme tokens from globals.css are copied here as hex. */
 const COLORS = {
 	background: "#0a0b0d",
@@ -56,13 +58,13 @@ let fonts: Promise<[ArrayBuffer, ArrayBuffer]> | undefined;
 async function loadFont(weight: 400 | 700): Promise<ArrayBuffer> {
 	// Without a browser user agent Google Fonts answers with one TrueType file, the format the renderer needs
 	const css = await fetch(
-		`https://fonts.googleapis.com/css2?family=Geist:wght@${weight}`
+		`https://fonts.googleapis.com/css2?family=${encodeURIComponent(FONT_FAMILY)}:wght@${weight}`
 	).then((response) => response.text());
 	const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
-	if (!url) throw new Error(`No TrueType source for Geist ${weight}`);
+	if (!url) throw new Error(`No TrueType source for ${FONT_FAMILY} ${weight}`); // prettier-ignore
 
 	const font = await fetch(url);
-	if (!font.ok) throw new Error(`Geist ${weight} answered ${font.status}`);
+	if (!font.ok) throw new Error(`${FONT_FAMILY} ${weight} answered ${font.status}`); // prettier-ignore
 	return font.arrayBuffer();
 }
 
@@ -80,8 +82,8 @@ async function render(element: ReactElement): Promise<ImageResponse> {
 	return new ImageResponse(element, {
 		...OG_SIZE,
 		fonts: [
-			{ name: "Geist", data: regular, weight: 400, style: "normal" },
-			{ name: "Geist", data: bold, weight: 700, style: "normal" },
+			{ name: FONT_FAMILY, data: regular, weight: 400, style: "normal" },
+			{ name: FONT_FAMILY, data: bold, weight: 700, style: "normal" },
 		],
 	});
 }
@@ -96,7 +98,7 @@ function Canvas({ children }: { children: ReactNode }): ReactElement {
 				height: "100%",
 				backgroundColor: COLORS.background,
 				color: COLORS.foreground,
-				fontFamily: "Geist",
+				fontFamily: FONT_FAMILY,
 			}}
 		>
 			{children}

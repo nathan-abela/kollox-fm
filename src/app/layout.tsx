@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 
 import "./globals.css";
 import { basePath, siteUrl } from "@/lib/config";
@@ -13,13 +13,8 @@ import { PlayerBar } from "@/components/layout/player-bar";
 import { PostHogAnalytics } from "@/components/posthog-analytics";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
+const hankenGrotesk = Hanken_Grotesk({
+	variable: "--font-hanken-grotesk",
 	subsets: ["latin"],
 });
 
@@ -59,10 +54,12 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" suppressHydrationWarning>
-			<body
-				className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}
-			>
+		<html
+			lang="en"
+			className={hankenGrotesk.variable}
+			suppressHydrationWarning
+		>
+			<body className="flex min-h-screen flex-col antialiased">
 				<ThemeProvider
 					attribute="class"
 					defaultTheme="dark"

@@ -189,7 +189,7 @@ export default function Home() {
 
 			<div className="mt-6 mb-4 flex items-baseline gap-2.5">
 				<h2 className="text-base font-semibold">{viewTitles[view]}</h2>
-				<span className="text-muted-foreground font-mono text-xs">
+				<span className="text-muted-foreground text-xs">
 					{visibleStations.length}
 				</span>
 				{view === "recent" && recentlyPlayed.length > 0 && (

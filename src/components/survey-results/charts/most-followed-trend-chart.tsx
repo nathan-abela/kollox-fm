@@ -147,7 +147,7 @@ export function MostFollowedTrendChart({
 											<span className="text-muted-foreground">
 												Most followed
 											</span>
-											<span className="text-foreground font-mono font-medium tabular-nums">
+											<span className="text-foreground font-medium tabular-nums">
 												{Number(value).toFixed(1)}% · #
 												{item.payload.rank}
 											</span>

@@ -197,7 +197,7 @@ export default function StationPage() {
 
 								<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
 									{station.fmFrequency && (
-										<span className="font-mono text-lg font-medium">
+										<span className="text-lg font-medium">
 											{station.fmFrequency} FM
 										</span>
 									)}

@@ -107,7 +107,7 @@ export function RadioStationCard({
 					{(station.fmFrequency || station.metadata?.isEnabled) && (
 						<Badge
 							variant="secondary"
-							className="gap-1.5 font-mono font-medium shadow-md backdrop-blur-sm dark:bg-black/70"
+							className="gap-1.5 font-medium shadow-md backdrop-blur-sm dark:bg-black/70"
 						>
 							{station.fmFrequency && (
 								<span>{station.fmFrequency} FM</span>
