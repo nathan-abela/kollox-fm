@@ -58,7 +58,7 @@ export default function SurveyResults({ survey }: { survey: Survey }) {
 		<div className="container mx-auto px-4 py-6 md:py-8 lg:py-12">
 			<div className="mb-6">
 				<div className="mb-4 flex items-center gap-3">
-					<div className="bg-primary flex h-10 w-10 items-center justify-center rounded-full">
+					<div className="bg-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
 						<TrendingUp className="text-primary-foreground h-5 w-5" />
 					</div>
 					<h1 className="text-3xl font-bold">
