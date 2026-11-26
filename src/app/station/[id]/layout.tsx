@@ -47,6 +47,9 @@ export async function generateMetadata({
 		title: stationTitle(station),
 		description,
 		openGraph: {
+			type: "website",
+			siteName: "Kollox FM",
+			url: "./",
 			title: `${station.name} | Kollox FM`,
 			description,
 			images: [
