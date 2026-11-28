@@ -10,6 +10,8 @@ import { RadioStation } from "@/lib/types/radio";
  * - Malta Sunshine Radio prefixes titles with `Now On Air:`.
  * - Buzz FM sometimes sends the audio file name, ending in an extension
  *   like `.m4a` (ex. `Top Greatest Hits Full Album 2023.m4a`).
+ * - Radio Groove Malta sometimes sends YouTube video titles ending in
+ *   `(Lyrics)` (ex. `Aitch - RMB (Ring My Bell) (Lyrics)`).
  */
 function cleanMetadata(text: string | null): string | null {
 	if (!text) return null;
@@ -18,6 +20,7 @@ function cleanMetadata(text: string | null): string | null {
 			.replace(/^now on air:\s*/i, "")
 			.replace(/\s*\[\d[a-z0-9]{3}\]$/i, "")
 			.replace(/\s*\.(m4a|mp3|aac|ogg|flac|wav)$/i, "")
+			.replace(/\s*\(lyrics?\)$/i, "")
 			.trim() || null
 	);
 }
