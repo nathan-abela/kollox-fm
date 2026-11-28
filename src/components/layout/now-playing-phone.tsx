@@ -44,7 +44,7 @@ export function NowPlayingPhone({
 	nextStation: RadioStation | null;
 	playButtonRef: RefObject<HTMLButtonElement | null>;
 }) {
-	const { currentSong, isPlaying, isLoading, setStation } = useAudioPlayer();
+	const { currentSong, currentCover, isPlaying, isLoading, setStation } = useAudioPlayer(); // prettier-ignore
 	const isLive = isPlaying && !isLoading;
 	const song = currentSong?.toLowerCase();
 	const { subtitle, genres } = describeStation(station);
@@ -88,6 +88,7 @@ export function NowPlayingPhone({
 					<div className="flex flex-1 flex-col items-center gap-4 py-2 text-center">
 						<StationArtwork
 							station={station}
+							cover={currentCover}
 							className="size-[clamp(8rem,calc(100dvh-35rem),18rem)] rounded-xl shadow-xl"
 							iconClassName="size-12"
 						/>

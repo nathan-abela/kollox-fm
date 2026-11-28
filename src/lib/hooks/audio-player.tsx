@@ -99,6 +99,7 @@ function createBoostGraph(element: HTMLAudioElement): BoostGraph {
 interface AudioPlayerContextType {
 	currentStation: RadioStation | null;
 	currentSong: string | null;
+	currentCover: string | null;
 	isPlaying: boolean;
 	isLoading: boolean;
 	volume: number;
@@ -141,7 +142,10 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 
 	// Fetched once here and shared through context, so every component showing
 	// the song reuses the same request instead of starting its own
-	const currentSong = useStationMetadata(currentStation, isPlaying);
+	const { song: currentSong, cover: currentCover } = useStationMetadata(
+		currentStation,
+		isPlaying
+	);
 
 	// Debounce the volume change to avoid frequent updates
 	const debouncedVolume = useDebounce(volume, 50);
@@ -423,6 +427,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 			value={{
 				currentStation,
 				currentSong,
+				currentCover,
 				isPlaying,
 				isLoading,
 				volume,

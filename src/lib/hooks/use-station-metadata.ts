@@ -64,6 +64,12 @@ function fetchJsonp(url: string, signal: AbortSignal): Promise<unknown> {
 	});
 }
 
+export interface StationMetadata {
+	song: string | null;
+	/** Album cover of the current track. */
+	cover: string | null;
+}
+
 /**
  * Fetches the currently playing song title for a radio station, if supported
  * and available at stations data file.
@@ -79,12 +85,13 @@ function fetchJsonp(url: string, signal: AbortSignal): Promise<unknown> {
 export function useStationMetadata(
 	station: RadioStation | null,
 	isPlaying: boolean
-): string | null {
+): StationMetadata {
 	// Each title is stored with the station it belongs to, so switching stations
 	// hides the previous title right away without needing a separate reset.
 	const [song, setSong] = useState<{
 		stationId: string;
 		title: string | null;
+		cover: string | null;
 	} | null>(null);
 
 	useEffect(() => {
@@ -102,8 +109,10 @@ export function useStationMetadata(
 		const stationId = station.id;
 		const url = station.metadata.currentSongUrl;
 		const method = station.metadata.currentSongMethod;
-		const setCurrentSong = (title: string | null) =>
-			setSong({ stationId, title });
+		const setCurrentSong = (
+			title: string | null,
+			cover: string | null = null
+		) => setSong({ stationId, title, cover });
 
 		// Zeno pushes updates over a long-lived SSE stream instead of being polled
 		if (method === "zeno") {
@@ -140,6 +149,7 @@ export function useStationMetadata(
 				const text = await res.text();
 
 				let parsed: string | null = null;
+				let cover: string | null = null;
 
 				/**
 				 * Parses the current song title based on the streaming provider
@@ -149,7 +159,9 @@ export function useStationMetadata(
 				 *   an array or a single object. Extracts the first source with a `title`.
 				 * - radioco: Extracts the `title` from `json.data.title`.
 				 * - radioking: Joins top-level `artist` and `title` as `Artist - Title`,
-				 *   falling back to `title` alone when no artist is set.
+				 *   falling back to `title` alone when no artist is set. Also reads
+				 *   `cover`, skipped when `default_cover` marks it as the station's
+				 *   placeholder (sent for adverts and tracks without artwork).
 				 * - shoutcast/ default: Falls back to trimming the raw response text.
 				 *
 				 * @param text - The raw response body from the streaming server.
@@ -180,6 +192,9 @@ export function useStationMetadata(
 							json.artist && json.title
 								? `${json.artist} - ${json.title}`
 								: (json.title ?? null);
+						cover = json.default_cover
+							? null
+							: (json.cover ?? null);
 						break;
 					}
 					case "shoutcast":
@@ -187,7 +202,7 @@ export function useStationMetadata(
 						parsed = text.trim();
 				}
 
-				setCurrentSong(cleanMetadata(parsed));
+				setCurrentSong(cleanMetadata(parsed), cover);
 			} catch (err) {
 				if (controller.signal.aborted) return;
 				// Leave the current title as is. If one check fails the song is most
@@ -219,5 +234,9 @@ export function useStationMetadata(
 		isPlaying,
 	]);
 
-	return song?.stationId === station?.id ? (song?.title ?? null) : null;
+	const isCurrent = song?.stationId === station?.id;
+	return {
+		song: isCurrent ? (song?.title ?? null) : null,
+		cover: isCurrent ? (song?.cover ?? null) : null,
+	};
 }

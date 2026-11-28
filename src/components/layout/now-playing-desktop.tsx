@@ -41,7 +41,7 @@ export function NowPlayingDesktop({
 	nextStation: RadioStation | null;
 	playButtonRef: RefObject<HTMLButtonElement | null>;
 }) {
-	const { currentSong, isPlaying, isLoading, setStation } = useAudioPlayer();
+	const { currentSong, currentCover, isPlaying, isLoading, setStation } = useAudioPlayer(); // prettier-ignore
 	const isLive = isPlaying && !isLoading;
 	const song = currentSong?.toLowerCase();
 	const { subtitle, genres } = describeStation(station);
@@ -74,6 +74,7 @@ export function NowPlayingDesktop({
 				<div className="container mx-auto grid flex-1 content-center items-center gap-10 px-4 py-8 md:grid-cols-[auto_minmax(0,1fr)] lg:gap-14 lg:px-10 xl:grid-cols-[auto_minmax(0,1fr)_18rem] xl:gap-12 xl:px-4">
 					<StationArtwork
 						station={station}
+						cover={currentCover}
 						className="size-56 rounded-2xl shadow-2xl lg:size-72 xl:size-80"
 						iconClassName="size-12"
 					/>
