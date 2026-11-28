@@ -50,6 +50,7 @@ export function VolumeControl({ className }: { className?: string }) {
 				onValueChange={(value) => setVolume(value[0])}
 				className="w-24 cursor-pointer"
 				aria-label="Volume control"
+				data-vaul-no-drag
 			/>
 		</div>
 	);
