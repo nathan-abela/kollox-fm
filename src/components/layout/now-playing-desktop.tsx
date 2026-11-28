@@ -34,12 +34,15 @@ export function NowPlayingDesktop({
 	prevStation,
 	nextStation,
 	playButtonRef,
+	selectableText,
 }: {
 	station: RadioStation;
 	onClose: () => void;
 	prevStation: RadioStation | null;
 	nextStation: RadioStation | null;
 	playButtonRef: RefObject<HTMLButtonElement | null>;
+	/** Stops drags on the text moving the drawer, so a mouse can select it */
+	selectableText: boolean;
 }) {
 	const { currentSong, currentCover, isPlaying, isLoading, setStation } = useAudioPlayer(); // prettier-ignore
 	const isLive = isPlaying && !isLoading;
@@ -79,7 +82,10 @@ export function NowPlayingDesktop({
 						iconClassName="size-12"
 					/>
 					<div className="flex min-w-0 flex-col items-start gap-6">
-						<div className="w-full min-w-0 space-y-1">
+						<div
+							className="w-full min-w-0 space-y-1 select-text"
+							data-vaul-no-drag={selectableText || undefined}
+						>
 							<DrawerTitle className="text-4xl lg:text-5xl">
 								{station.name}
 							</DrawerTitle>

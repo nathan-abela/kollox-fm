@@ -17,6 +17,8 @@ import { NowPlayingDesktop } from "@/components/layout/now-playing-desktop";
 import { NowPlayingPhone } from "@/components/layout/now-playing-phone";
 
 const MD_QUERY = "(min-width: 48rem)";
+/** Where vaul makes the drawer unselectable, so text needs opting back in */
+const MOUSE_QUERY = "(hover: hover) and (pointer: fine)";
 /** Phones open at the half sheet and can be dragged up to the full view */
 const PHONE_SNAP_POINTS: (string | number)[] = ["448px", 1];
 
@@ -44,6 +46,7 @@ export function NowPlayingDrawer({
 	const { currentStation, isLoading, setStation, playRandomStation, toggleMute } = useAudioPlayer(); // prettier-ignore
 	const { toggleFavourite } = useFavourites();
 	const isPhone = !useMediaQuery(MD_QUERY);
+	const hasMouse = useMediaQuery(MOUSE_QUERY);
 	const [snap, setSnap] = useState<string | number | null>(PHONE_SNAP_POINTS[0]); // prettier-ignore
 	const playButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -122,6 +125,7 @@ export function NowPlayingDrawer({
 						prevStation={prevStation}
 						nextStation={nextStation}
 						playButtonRef={playButtonRef}
+						selectableText={hasMouse}
 					/>
 				) : (
 					<NowPlayingDesktop
@@ -130,6 +134,7 @@ export function NowPlayingDrawer({
 						prevStation={prevStation}
 						nextStation={nextStation}
 						playButtonRef={playButtonRef}
+						selectableText={hasMouse}
 					/>
 				)}
 			</DrawerContent>

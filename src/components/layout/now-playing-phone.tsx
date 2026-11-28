@@ -34,6 +34,7 @@ export function NowPlayingPhone({
 	prevStation,
 	nextStation,
 	playButtonRef,
+	selectableText,
 }: {
 	station: RadioStation;
 	/** Whether the sheet is at its full snap point */
@@ -43,6 +44,8 @@ export function NowPlayingPhone({
 	prevStation: RadioStation | null;
 	nextStation: RadioStation | null;
 	playButtonRef: RefObject<HTMLButtonElement | null>;
+	/** Stops drags on the text moving the drawer, so a mouse can select it */
+	selectableText: boolean;
 }) {
 	const { currentSong, currentCover, isPlaying, isLoading, setStation } = useAudioPlayer(); // prettier-ignore
 	const isLive = isPlaying && !isLoading;
@@ -93,7 +96,10 @@ export function NowPlayingPhone({
 							iconClassName="size-12"
 						/>
 						<div className="flex w-full min-w-0 flex-col items-center gap-6">
-							<div className="w-full min-w-0 space-y-1">
+							<div
+								className="w-full min-w-0 space-y-1 select-text"
+								data-vaul-no-drag={selectableText || undefined}
+							>
 								<DrawerTitle className="text-2xl">
 									{station.name}
 								</DrawerTitle>
@@ -144,7 +150,10 @@ export function NowPlayingPhone({
 								station={station}
 								className="size-16 rounded-xl"
 							/>
-							<div className="min-w-0 flex-1 space-y-0.5 text-left">
+							<div
+								className="min-w-0 flex-1 space-y-0.5 text-left select-text"
+								data-vaul-no-drag={selectableText || undefined}
+							>
 								<DrawerTitle className="truncate text-xl">
 									{station.name}
 								</DrawerTitle>
@@ -158,7 +167,10 @@ export function NowPlayingPhone({
 								)}
 							</div>
 						</div>
-						<div className="bg-card w-full rounded-xl border p-4">
+						<div
+							className="bg-card w-full rounded-xl border p-4 select-text"
+							data-vaul-no-drag={selectableText || undefined}
+						>
 							<p className="text-muted-foreground text-xs font-semibold tracking-widest uppercase">
 								{isLive
 									? "On air now"
