@@ -43,6 +43,7 @@ export function PlayerBar() {
 	const {
 		currentStation,
 		currentSong,
+		currentCover,
 		isPlaying,
 		isLoading,
 		stationsOrder,
@@ -103,6 +104,7 @@ export function PlayerBar() {
 					>
 						<StationArtwork
 							station={currentStation}
+							cover={currentCover}
 							className="size-12 rounded-md sm:size-14"
 						/>
 						<div className="min-w-0 flex-1">
@@ -119,6 +121,7 @@ export function PlayerBar() {
 					<div className="hidden min-w-0 items-center gap-4 md:flex">
 						<StationArtwork
 							station={currentStation}
+							cover={currentCover}
 							className="size-14 rounded-md"
 						/>
 						<div className="min-w-0">
