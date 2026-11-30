@@ -144,7 +144,7 @@ export function ReceptionTypesChart({ survey }: { survey: Survey }) {
 			<CardContent className="flex-1">
 				<ChartContainer
 					config={chartConfig}
-					className="mx-auto [&_.recharts-text]:fill-white"
+					className="mx-auto max-sm:aspect-square [&_.recharts-text]:fill-white"
 				>
 					<ResponsiveContainer width="100%" height="100%">
 						<PieChart>
@@ -219,7 +219,6 @@ export function ReceptionTypesChart({ survey }: { survey: Survey }) {
 								dataKey="respondents"
 								nameKey="label"
 								innerRadius={50}
-								outerRadius={130}
 								minAngle={10} // Ensures visibility for small slices
 								paddingAngle={2}
 								cornerRadius={8}

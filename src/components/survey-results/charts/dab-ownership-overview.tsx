@@ -106,7 +106,7 @@ export function DabOwnershipOverview({
 					<CardContent className="flex-1">
 						<ChartContainer
 							config={chartConfig}
-							className="mx-auto"
+							className="mx-auto max-sm:aspect-square"
 						>
 							<ResponsiveContainer width="100%" height="100%">
 								<PieChart>
