@@ -152,7 +152,7 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 								<TableHead className="w-16">Rank</TableHead>
 
 								<TableHead
-									className="hover:bg-accent min-w-[280px] cursor-pointer rounded-sm px-2"
+									className="hover:bg-accent max-2xl:bg-card min-w-[160px] cursor-pointer rounded-sm px-2 max-2xl:sticky max-2xl:left-0 max-2xl:z-10 sm:min-w-[280px]"
 									onClick={() => handleSort("programme")}
 								>
 									Programme {renderSortIcon("programme")}
@@ -180,32 +180,32 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 									{renderSortIcon("respondents")}
 								</TableHead>
 
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Age 12-20
 								</TableHead>
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Age 21-30
 								</TableHead>
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Age 31-40
 								</TableHead>
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Age 41-50
 								</TableHead>
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Age 51-60
 								</TableHead>
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Age 61-70
 								</TableHead>
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Age 71+
 								</TableHead>
 
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Male %
 								</TableHead>
-								<TableHead className="text-center">
+								<TableHead className="hidden text-center md:table-cell">
 									Female %
 								</TableHead>
 							</TableRow>
@@ -229,7 +229,7 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 											#{programme.rank}
 										</TableCell>
 
-										<TableCell className="font-medium">
+										<TableCell className="max-2xl:bg-card font-medium max-2xl:sticky max-2xl:left-0 max-2xl:z-10 max-sm:whitespace-normal">
 											{programme.name}
 										</TableCell>
 
@@ -248,43 +248,43 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 										</TableCell>
 
 										{/* Age demographics */}
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.ageDemographics
 												?.age12to20.percentage
 												? `${programme.ageDemographics.age12to20.percentage.toFixed(1)}%`
 												: "-"}
 										</TableCell>
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.ageDemographics
 												?.age21to30.percentage
 												? `${programme.ageDemographics.age21to30.percentage.toFixed(1)}%`
 												: "-"}
 										</TableCell>
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.ageDemographics
 												?.age31to40.percentage
 												? `${programme.ageDemographics.age31to40.percentage.toFixed(1)}%`
 												: "-"}
 										</TableCell>
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.ageDemographics
 												?.age41to50.percentage
 												? `${programme.ageDemographics.age41to50.percentage.toFixed(1)}%`
 												: "-"}
 										</TableCell>
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.ageDemographics
 												?.age51to60.percentage
 												? `${programme.ageDemographics.age51to60.percentage.toFixed(1)}%`
 												: "-"}
 										</TableCell>
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.ageDemographics
 												?.age61to70.percentage
 												? `${programme.ageDemographics.age61to70.percentage.toFixed(1)}%`
 												: "-"}
 										</TableCell>
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.ageDemographics
 												?.age71plus.percentage
 												? `${programme.ageDemographics.age71plus.percentage.toFixed(1)}%`
@@ -292,13 +292,13 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 										</TableCell>
 
 										{/* Gender demographics */}
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.genderDemographics?.male
 												.percentage
 												? `${programme.genderDemographics.male.percentage.toFixed(1)}%`
 												: "-"}
 										</TableCell>
-										<TableCell className="text-center text-sm tabular-nums">
+										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
 											{programme.genderDemographics
 												?.female.percentage
 												? `${programme.genderDemographics.female.percentage.toFixed(1)}%`

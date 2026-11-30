@@ -151,7 +151,7 @@ export const WeeklyAveragesTable: React.FC<WeeklyAveragesTableProps> = ({
 							<TableHead>Rank</TableHead>
 
 							<TableHead
-								className="hover:bg-accent cursor-pointer rounded-sm px-2"
+								className="hover:bg-accent max-lg:bg-card cursor-pointer rounded-sm px-2 max-lg:sticky max-lg:left-0 max-lg:z-10"
 								onClick={() => handleSort("station")}
 							>
 								Station {renderSortIcon("station")}
@@ -187,7 +187,7 @@ export const WeeklyAveragesTable: React.FC<WeeklyAveragesTableProps> = ({
 								<TableCell className="font-medium">
 									#{station.rank}
 								</TableCell>
-								<TableCell className="font-medium">
+								<TableCell className="max-lg:bg-card font-medium max-lg:sticky max-lg:left-0 max-lg:z-10">
 									{station.label}
 								</TableCell>
 								<TableCell className="tabular-nums">
