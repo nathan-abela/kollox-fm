@@ -12,6 +12,7 @@ import {
 	YAxis,
 } from "recharts";
 
+import { useIsPhone } from "@/lib/hooks/use-media-query";
 import type { DabOwnership } from "@/lib/types/survey";
 import {
 	Card,
@@ -31,9 +32,15 @@ interface DabDemographicsChartProps {
 	dabOwnership: DabOwnership;
 }
 
+const COMPACT_NUMBER = new Intl.NumberFormat("en-US", {
+	notation: "compact",
+	maximumFractionDigits: 1,
+});
+
 export function DabDemographicsChart({
 	dabOwnership,
 }: DabDemographicsChartProps) {
+	const isPhone = useIsPhone();
 	const usage = dabOwnership.usage;
 
 	const ageData = useMemo(() => {
@@ -106,7 +113,7 @@ export function DabDemographicsChart({
 						className="h-[280px] w-full sm:h-[340px] md:h-[400px]"
 					>
 						<ResponsiveContainer width="100%" height="100%">
-							<BarChart data={ageData}>
+							<BarChart data={ageData} barGap={isPhone ? 1 : 4}>
 								<defs>
 									<pattern
 										id="dab-age-dotted-bg"
@@ -138,9 +145,19 @@ export function DabDemographicsChart({
 								/>
 								<XAxis
 									dataKey="ageGroup"
+									interval={0}
 									className="text-muted-foreground text-xs"
 								/>
-								<YAxis className="text-muted-foreground text-xs" />
+								<YAxis
+									width={isPhone ? 40 : 60}
+									tickFormatter={
+										isPhone
+											? (value: number) =>
+													COMPACT_NUMBER.format(value)
+											: undefined
+									}
+									className="text-muted-foreground text-xs"
+								/>
 								<ChartTooltip
 									content={<ChartTooltipContent />}
 								/>
