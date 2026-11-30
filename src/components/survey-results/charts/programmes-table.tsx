@@ -313,7 +313,9 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 
 				<p className="text-muted-foreground mt-4 text-xs italic">
 					Demographic percentages show preference within each age/
-					gender bracket. Total respondents: 1,382 radio listeners.
+					gender bracket. Total respondents:{" "}
+					{survey.meta.sampleRadioListeners.toLocaleString()} radio
+					listeners.
 				</p>
 			</CardContent>
 		</Card>
