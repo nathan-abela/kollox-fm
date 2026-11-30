@@ -60,6 +60,24 @@ function getTopStations(
 }
 
 /**
+ * Formats the survey days as a range, e.g. "14-20 September 2025".
+ */
+function formatDayRange(days: string[]): string | null {
+	if (!days.length) return null;
+
+	const first = new Date(days[0]);
+	const last = new Date(days[days.length - 1]);
+	const lastLabel = formatDate(days[days.length - 1]);
+	const isSameMonth =
+		first.getMonth() === last.getMonth() &&
+		first.getFullYear() === last.getFullYear();
+
+	return isSameMonth
+		? `${first.getDate()}-${lastLabel}`
+		: `${formatDate(days[0])} - ${lastLabel}`;
+}
+
+/**
  * Interactive daily audience chart with station selection.
  *
  * Displays daily listener counts for selected stations with a glowing line effect.
@@ -93,6 +111,8 @@ export function DailyAudienceChart({
 			}),
 		[days]
 	);
+
+	const surveyWeek = formatDayRange(days);
 
 	const defaultStations = useMemo(
 		() =>
@@ -175,12 +195,12 @@ export function DailyAudienceChart({
 	return (
 		<Card className="mb-6">
 			<CardHeader>
-				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
-					<ChartSpline className="text-muted-foreground h-5 w-5" />
+				<CardTitle className="flex flex-wrap items-center gap-2 text-lg font-semibold">
+					<ChartSpline className="text-muted-foreground h-5 w-5 shrink-0" />
 					Daily Audience by Station
 					<Badge
 						variant="outline"
-						className="ml-2 border-none bg-green-500/10 text-green-500"
+						className="border-none bg-green-500/10 text-green-500 sm:ml-2"
 					>
 						<TrendingUp className="h-4 w-4" />
 						<span>Top {selectedLabels.length} shown</span>
@@ -357,8 +377,8 @@ export function DailyAudienceChart({
 			<CardFooter>
 				<p className="text-muted-foreground text-xs italic">
 					Daily listener counts from Broadcasting Authority survey
-					(21-27 July 2024). Top {DEFAULT_TOP_COUNT} stations shown by
-					default.
+					{surveyWeek && ` (${surveyWeek})`}. Top {DEFAULT_TOP_COUNT}{" "}
+					stations shown by default.
 				</p>
 			</CardFooter>
 		</Card>

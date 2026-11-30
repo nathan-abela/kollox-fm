@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { TrendingUp } from "lucide-react";
 
 import { Survey } from "@/lib/types/survey";
@@ -36,6 +36,11 @@ function getTabFromHash(): string {
 
 export default function SurveyResults({ survey }: { survey: Survey }) {
 	const [activeTab, setActiveTab] = useState(DEFAULT_TAB);
+	const tabsListRef = useRef<HTMLDivElement>(null);
+	const [tabsOverflow, setTabsOverflow] = useState({
+		start: false,
+		end: false,
+	});
 
 	useEffect(() => {
 		setActiveTab(getTabFromHash());
@@ -47,6 +52,39 @@ export default function SurveyResults({ survey }: { survey: Survey }) {
 		window.addEventListener("popstate", handlePopState);
 		return () => window.removeEventListener("popstate", handlePopState);
 	}, []);
+
+	// Fade only the edges that have more tabs scrolled out of view.
+	const updateTabsOverflow = useCallback(() => {
+		const list = tabsListRef.current;
+		if (!list) return;
+
+		const start = list.scrollLeft > 1;
+		const end = list.scrollLeft + list.clientWidth < list.scrollWidth - 1;
+		setTabsOverflow((prev) =>
+			prev.start === start && prev.end === end ? prev : { start, end }
+		);
+	}, []);
+
+	useEffect(() => {
+		updateTabsOverflow();
+		window.addEventListener("resize", updateTabsOverflow);
+		return () => window.removeEventListener("resize", updateTabsOverflow);
+	}, [updateTabsOverflow]);
+
+	// The strip scrolls sideways on phones, so a tab opened from the URL hash can start off screen.
+	useEffect(() => {
+		const list = tabsListRef.current;
+		const activeTrigger = list?.querySelector<HTMLElement>(
+			'[data-state="active"]'
+		);
+		if (!list || !activeTrigger) return;
+
+		list.scrollTo({
+			left:
+				activeTrigger.offsetLeft -
+				(list.clientWidth - activeTrigger.offsetWidth) / 2,
+		});
+	}, [activeTab]);
 
 	function handleTabChange(value: string) {
 		setActiveTab(value);
@@ -77,12 +115,19 @@ export default function SurveyResults({ survey }: { survey: Survey }) {
 				onValueChange={handleTabChange}
 				className="w-full"
 			>
-				<TabsList className="bg-input/30 mb-12 flex w-full flex-wrap gap-2 rounded-md border p-0 md:mb-4 md:flex-nowrap">
+				<TabsList
+					ref={tabsListRef}
+					onScroll={updateTabsOverflow}
+					className="bg-input/30 relative mb-4 flex w-full justify-start gap-2 overflow-x-auto rounded-md border p-0 [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
+					style={{
+						maskImage: `linear-gradient(to right, ${tabsOverflow.start ? "transparent" : "black"}, black 2rem, black calc(100% - 2rem), ${tabsOverflow.end ? "transparent" : "black"})`,
+					}}
+				>
 					{SURVEY_TABS.map((tab) => (
 						<TabsTrigger
 							key={tab.value}
 							value={tab.value}
-							className="data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground flex cursor-pointer rounded-md px-3 py-1.5 text-sm"
+							className="data-[state=active]:bg-background data-[state=active]:text-foreground text-muted-foreground flex shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-sm"
 						>
 							{tab.label}
 						</TabsTrigger>

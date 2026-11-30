@@ -46,7 +46,7 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 								{index + 1}
 							</div>
 							<div className="min-w-0 flex-1">
-								<p className="truncate font-semibold">
+								<p className="font-semibold max-sm:text-sm sm:truncate">
 									{programme.name || "N/A"}
 								</p>
 								<p className="text-muted-foreground text-sm">

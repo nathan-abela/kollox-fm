@@ -157,8 +157,8 @@ export function StationDemographicsHeatmapChart({
 				<div className="overflow-x-auto">
 					<div className="min-w-full">
 						{/* Header row with age brackets */}
-						<div className="mb-2 grid grid-cols-[160px_repeat(7,1fr)] gap-2">
-							<div className="text-muted-foreground text-xs font-medium">
+						<div className="mb-2 grid grid-cols-[112px_repeat(7,minmax(44px,1fr))] gap-2 sm:grid-cols-[160px_repeat(7,1fr)]">
+							<div className="bg-card text-muted-foreground sticky left-0 z-10 -mr-2 pr-2 text-xs font-medium">
 								Station
 							</div>
 							{AGE_BRACKETS.map(({ key, label }) => (
@@ -180,24 +180,26 @@ export function StationDemographicsHeatmapChart({
 							{heatmapData.map((stationData) => (
 								<div
 									key={stationData.station}
-									className="grid grid-cols-[160px_repeat(7,1fr)] gap-2"
+									className="grid grid-cols-[112px_repeat(7,minmax(44px,1fr))] gap-2 sm:grid-cols-[160px_repeat(7,1fr)]"
 								>
-									{/* Station name and programme count */}
-									<div
-										className={`flex flex-col justify-center rounded-lg border px-3 py-2 transition-colors ${
-											activeStation ===
-											stationData.station
-												? "bg-muted/60 border-foreground/20"
-												: "bg-muted/30"
-										}`}
-									>
-										<p className="text-sm font-medium">
-											{stationData.station}
-										</p>
-										{/* prettier-ignore */}
-										<p className="text-muted-foreground text-xs">
-											{stationData.programmeCount} programmes
-										</p>
+									{/* Station name and programme count; the solid wrapper covers the column gap so scrolled cells don't show through */}
+									<div className="bg-card sticky left-0 z-10 -mr-2 flex pr-2">
+										<div
+											className={`flex flex-1 flex-col justify-center rounded-lg border px-3 py-2 transition-colors ${
+												activeStation ===
+												stationData.station
+													? "bg-muted/60 border-foreground/20"
+													: "bg-muted/30"
+											}`}
+										>
+											<p className="text-sm font-medium">
+												{stationData.station}
+											</p>
+											{/* prettier-ignore */}
+											<p className="text-muted-foreground text-xs">
+												{stationData.programmeCount} programmes
+											</p>
+										</div>
 									</div>
 
 									{/* Heatmap cells */}

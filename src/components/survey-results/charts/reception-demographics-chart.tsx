@@ -12,6 +12,7 @@ import {
 	YAxis,
 } from "recharts";
 
+import { useIsPhone } from "@/lib/hooks/use-media-query";
 import { Survey } from "@/lib/types/survey";
 import {
 	Card,
@@ -38,6 +39,8 @@ import {
  * @param {Survey} props.survey - The survey data containing reception type demographics.
  */
 export function ReceptionDemographicsChart({ survey }: { survey: Survey }) {
+	const isPhone = useIsPhone();
+
 	const receptionTypes = useMemo(
 		() => survey?.receptionTypes ?? [],
 		[survey?.receptionTypes]
@@ -116,7 +119,7 @@ export function ReceptionDemographicsChart({ survey }: { survey: Survey }) {
 						className="h-[280px] w-full sm:h-[340px] md:h-[400px]"
 					>
 						<ResponsiveContainer width="100%" height="100%">
-							<BarChart data={ageData}>
+							<BarChart data={ageData} barGap={isPhone ? 1 : 4}>
 								<defs>
 									<pattern
 										id="age-dotted-bg"
@@ -148,9 +151,13 @@ export function ReceptionDemographicsChart({ survey }: { survey: Survey }) {
 								/>
 								<XAxis
 									dataKey="ageGroup"
+									interval={0}
 									className="text-muted-foreground text-xs"
 								/>
-								<YAxis className="text-muted-foreground text-xs" />
+								<YAxis
+									width={isPhone ? 40 : 60}
+									className="text-muted-foreground text-xs"
+								/>
 								<ChartTooltip
 									content={<ChartTooltipContent />}
 								/>

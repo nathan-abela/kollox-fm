@@ -150,7 +150,7 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 								<TableHead>Rank</TableHead>
 
 								<TableHead
-									className="hover:bg-accent cursor-pointer rounded-sm px-2"
+									className="hover:bg-accent max-lg:bg-card cursor-pointer rounded-sm px-2 max-lg:sticky max-lg:left-0 max-lg:z-10"
 									onClick={() => handleSort("station")}
 								>
 									Station {renderSortIcon("station")}
@@ -185,7 +185,7 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 									<TableCell className="font-medium">
 										#{station.rank}
 									</TableCell>
-									<TableCell className="font-medium">
+									<TableCell className="max-lg:bg-card font-medium max-lg:sticky max-lg:left-0 max-lg:z-10">
 										{station.label}
 									</TableCell>
 									<TableCell>
