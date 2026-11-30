@@ -195,12 +195,12 @@ export function DailyAudienceChart({
 	return (
 		<Card className="mb-6">
 			<CardHeader>
-				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
-					<ChartSpline className="text-muted-foreground h-5 w-5" />
+				<CardTitle className="flex flex-wrap items-center gap-2 text-lg font-semibold">
+					<ChartSpline className="text-muted-foreground h-5 w-5 shrink-0" />
 					Daily Audience by Station
 					<Badge
 						variant="outline"
-						className="ml-2 border-none bg-green-500/10 text-green-500"
+						className="border-none bg-green-500/10 text-green-500 sm:ml-2"
 					>
 						<TrendingUp className="h-4 w-4" />
 						<span>Top {selectedLabels.length} shown</span>
