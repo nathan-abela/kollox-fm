@@ -22,3 +22,11 @@ export function useMediaQuery(query: string): boolean {
 		() => false
 	);
 }
+
+/**
+ * Whether the viewport is below Tailwind's `sm` breakpoint, the same range
+ * as the `max-sm:` variant.
+ */
+export function useIsPhone(): boolean {
+	return useMediaQuery("(width < 40rem)");
+}

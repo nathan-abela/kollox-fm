@@ -12,8 +12,10 @@ import {
 } from "recharts";
 
 import { getSurveyStationLabel } from "@/lib/data/surveys";
+import { useIsPhone } from "@/lib/hooks/use-media-query";
 import { Survey } from "@/lib/types/survey";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { RankedBarList } from "@/components/survey-results/charts/ranked-bar-list";
 
 interface ProgrammeTooltipProps {
 	active?: boolean;
@@ -52,6 +54,8 @@ const ProgrammeTooltip = ({ active, payload }: ProgrammeTooltipProps) => {
 };
 
 export function TopProgrammesChart({ survey }: { survey: Survey }) {
+	const isPhone = useIsPhone();
+
 	const topProgrammesData = useMemo(() => {
 		if (!survey?.programmes) return [];
 
@@ -85,85 +89,95 @@ export function TopProgrammesChart({ survey }: { survey: Survey }) {
 			</CardHeader>
 
 			<CardContent className="pt-2">
-				<div className="h-[620px] w-full">
-					<ResponsiveContainer width="100%" height="100%">
-						<BarChart
-							data={topProgrammesData}
-							layout="vertical"
-							margin={{
-								top: 20,
-								right: 30,
-								left: 10,
-								bottom: 20,
-							}}
-							barCategoryGap="12%"
-						>
-							{/* Light dotted background */}
-							<defs>
-								<pattern
-									id="programmes-dotted-bg"
+				{isPhone ? (
+					<RankedBarList
+						items={topProgrammesData.map((p) => ({
+							label: p.programme,
+							value: p.percentage,
+							valueLabel: `${p.percentage.toFixed(1)}%`,
+						}))}
+					/>
+				) : (
+					<div className="h-[620px] w-full">
+						<ResponsiveContainer width="100%" height="100%">
+							<BarChart
+								data={topProgrammesData}
+								layout="vertical"
+								margin={{
+									top: 20,
+									right: 30,
+									left: 10,
+									bottom: 20,
+								}}
+								barCategoryGap="12%"
+							>
+								{/* Light dotted background */}
+								<defs>
+									<pattern
+										id="programmes-dotted-bg"
+										x="0"
+										y="0"
+										width="10"
+										height="10"
+										patternUnits="userSpaceOnUse"
+									>
+										<circle
+											className="dark:text-muted/40 text-muted"
+											cx="2"
+											cy="2"
+											r="1"
+											fill="currentColor"
+										/>
+									</pattern>
+								</defs>
+								<rect
 									x="0"
 									y="0"
-									width="10"
-									height="10"
-									patternUnits="userSpaceOnUse"
-								>
-									<circle
-										className="dark:text-muted/40 text-muted"
-										cx="2"
-										cy="2"
-										r="1"
-										fill="currentColor"
-									/>
-								</pattern>
-							</defs>
-							<rect
-								x="0"
-								y="0"
-								width="100%"
-								height="100%"
-								fill="url(#programmes-dotted-bg)"
-							/>
+									width="100%"
+									height="100%"
+									fill="url(#programmes-dotted-bg)"
+								/>
 
-							<XAxis
-								type="number"
-								allowDecimals={true}
-								tick={{
-									fill: "var(--muted-foreground)",
-									fontSize: 12,
-								}}
-								tickFormatter={(v) => `${v}%`}
-								domain={[0, "dataMax"]}
-								label={{
-									value: "Preference %",
-									position: "insideBottom",
-									offset: -5,
-								}}
-							/>
-							<YAxis
-								type="category"
-								dataKey="programme"
-								tickLine={false}
-								axisLine={false}
-								width={250}
-								tick={{
-									fill: "var(--muted-foreground)",
-									fontSize: 12,
-								}}
-							/>
-							<Tooltip
-								cursor={{ fill: "transparent" }}
-								content={<ProgrammeTooltip />}
-							/>
-							<Bar
-								dataKey="percentage"
-								radius={[0, 6, 6, 0]}
-								activeBar={{ fill: "var(--chart-2)" }}
-								fill="var(--chart-1)"
-							/>
-						</BarChart>
-					</ResponsiveContainer>
-				</div>
+								<XAxis
+									type="number"
+									allowDecimals={true}
+									tick={{
+										fill: "var(--muted-foreground)",
+										fontSize: 12,
+									}}
+									tickFormatter={(v) => `${v}%`}
+									domain={[0, "dataMax"]}
+									label={{
+										value: "Preference %",
+										position: "insideBottom",
+										offset: -5,
+									}}
+								/>
+								<YAxis
+									type="category"
+									dataKey="programme"
+									tickLine={false}
+									axisLine={false}
+									width={250}
+									tick={{
+										fill: "var(--muted-foreground)",
+										fontSize: 12,
+									}}
+								/>
+								<Tooltip
+									cursor={{ fill: "transparent" }}
+									content={<ProgrammeTooltip />}
+								/>
+								<Bar
+									dataKey="percentage"
+									radius={[0, 6, 6, 0]}
+									activeBar={{ fill: "var(--chart-2)" }}
+									fill="var(--chart-1)"
+								/>
+							</BarChart>
+						</ResponsiveContainer>
+					</div>
+				)}
 				<p className="text-muted-foreground text-xs italic">
 					Based on {survey.meta.sampleRadioListeners.toLocaleString()}{" "}
 					respondents who are radio listeners.
