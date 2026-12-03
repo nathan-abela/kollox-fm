@@ -28,73 +28,27 @@ const radioFacts: string[] = [
 	"Listeners used to pay a small fee just to connect to Rediffusion's wall-mounted speaker boxes.",
 ];
 
+const nextIndex = (index: number) => (index + 1) % radioFacts.length;
+
 export default function NotFound() {
 	// State to manage the current fact index
 	const [currentFactIndex, setCurrentFactIndex] = useState(0);
+	const [isPaused, setIsPaused] = useState(false);
 	const currentFact = radioFacts[currentFactIndex];
 
-	// State to manage the interval ID and pause state
-	const [intervalId, setIntervalId] = useState<NodeJS.Timeout | null>(null);
-	const [isPaused, setIsPaused] = useState(false);
-
-	// Auto-advance facts every 4 seconds
-	useEffect(() => {
-		const startInterval = () => {
-			const id = setInterval(() => {
-				setCurrentFactIndex(
-					(prevIndex) => (prevIndex + 1) % radioFacts.length
-				);
-			}, 4000);
-			setIntervalId(id);
-		};
-
-		if (!isPaused) {
-			startInterval();
-		}
-
-		return () => {
-			if (intervalId) clearInterval(intervalId);
-		};
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isPaused]);
-
-	// Reset interval when navigating via next/ prev buttons
-	const resetInterval = () => {
-		if (intervalId) {
-			clearInterval(intervalId);
-		}
-		if (!isPaused) {
-			const id = setInterval(() => {
-				setCurrentFactIndex(
-					(prevIndex) => (prevIndex + 1) % radioFacts.length
-				);
-			}, 4000);
-			setIntervalId(id);
-		}
-	};
-
-	// Navigate to next/ prev fact
-	const nextFact = () => {
-		setCurrentFactIndex((prevIndex) => (prevIndex + 1) % radioFacts.length);
-		resetInterval();
-	};
+	const nextFact = () => setCurrentFactIndex(nextIndex);
 	const prevFact = () => {
 		setCurrentFactIndex((prevIndex) =>
 			prevIndex === 0 ? radioFacts.length - 1 : prevIndex - 1
 		);
-		resetInterval();
 	};
 
-	// Pause the carousel on hover
-	const handleMouseEnter = () => {
-		setIsPaused(true);
-		if (intervalId) {
-			clearInterval(intervalId);
-		}
-	};
-	const handleMouseLeave = () => {
-		setIsPaused(false);
-	};
+	// Restarts on every fact change, so manual navigation also resets the 4 second wait
+	useEffect(() => {
+		if (isPaused) return;
+		const timeout = setTimeout(() => setCurrentFactIndex(nextIndex), 4000);
+		return () => clearTimeout(timeout);
+	}, [currentFactIndex, isPaused]);
 
 	return (
 		<div className="container mx-auto px-4 py-6 md:py-8 lg:py-12">
@@ -168,8 +122,8 @@ export default function NotFound() {
 				{/* Malta Radio Facts Carousel */}
 				<div
 					className="bg-muted/50 relative mx-auto max-w-2xl overflow-hidden rounded-lg border p-4 md:p-6"
-					onMouseEnter={handleMouseEnter}
-					onMouseLeave={handleMouseLeave}
+					onMouseEnter={() => setIsPaused(true)}
+					onMouseLeave={() => setIsPaused(false)}
 				>
 					<div className="mb-4 flex items-center justify-center gap-2">
 						<Radio className="text-primary h-4 w-4" />
@@ -200,7 +154,7 @@ export default function NotFound() {
 							<ChevronRight className="h-4 w-4" />
 						</Button>
 
-						<div className="mx-10 transition-all duration-500 ease-in-out md:mx-12">
+						<div className="mx-10 md:mx-12">
 							<div className="flex min-h-[5rem] items-center justify-center md:min-h-[4.5rem]">
 								<p className="text-muted-foreground max-w-2xl px-2 text-center text-xs leading-relaxed md:text-sm">
 									{currentFact}
