@@ -57,7 +57,10 @@ export function MostFollowedTrendChart({
 
 	return (
 		// min-w-0 lets the card shrink inside a grid; otherwise the measured SVG width pins it open
-		<Card className={cn("min-w-0 gap-4", className)}>
+		<Card
+			data-slot="most-followed-trend-chart"
+			className={cn("min-w-0 gap-4", className)}
+		>
 			<CardHeader>
 				<CardTitle className="text-base">
 					Most followed, {first.year} to {last.year}

@@ -193,7 +193,7 @@ export function DailyAudienceChart({
 	};
 
 	return (
-		<Card className="mb-6">
+		<Card data-slot="daily-audience-chart" className="mb-6">
 			<CardHeader>
 				<CardTitle className="flex flex-wrap items-center gap-2 text-lg font-semibold">
 					<ChartSpline className="text-muted-foreground h-5 w-5 shrink-0" />

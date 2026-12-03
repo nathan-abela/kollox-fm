@@ -7,7 +7,10 @@ interface SurveyHeroProps {
 
 export function SurveyHero({ latestSurveyId }: SurveyHeroProps) {
 	return (
-		<div className="bg-background/60 border-muted mb-8 border-b backdrop-blur-sm">
+		<div
+			data-slot="survey-hero"
+			className="bg-background/60 border-muted mb-8 border-b backdrop-blur-sm"
+		>
 			<div className="container mx-auto px-4 py-8 md:py-12">
 				<div className="mx-auto max-w-3xl space-y-8">
 					<section className="space-y-4 text-center">

@@ -21,7 +21,10 @@ export const ChartTooltip = ({ active, payload }: CustomTooltipProps) => {
 	const listeners = data.stationListeners;
 
 	return (
-		<div className="bg-popover z-50 rounded-md border px-3 py-2 shadow-md">
+		<div
+			data-slot="chart-tooltip"
+			className="bg-popover z-50 rounded-md border px-3 py-2 shadow-md"
+		>
 			<p className="text-foreground text-xs font-medium">{station}</p>
 			<p className="text-muted-foreground text-xs">
 				{listeners.toLocaleString()} estimated listeners

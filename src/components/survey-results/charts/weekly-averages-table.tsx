@@ -124,7 +124,7 @@ export const WeeklyAveragesTable: React.FC<WeeklyAveragesTableProps> = ({
 	};
 
 	return (
-		<Card>
+		<Card data-slot="weekly-averages-table">
 			<CardHeader>
 				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 					<TableIcon className="text-muted-foreground h-5 w-5" />

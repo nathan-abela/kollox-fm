@@ -18,7 +18,7 @@ export function RankedBarList({
 	const maxValue = Math.max(...items.map((item) => item.value));
 
 	return (
-		<ol className="mb-4 space-y-3">
+		<ol data-slot="ranked-bar-list" className="mb-4 space-y-3">
 			{items.map((item, index) => (
 				<li key={`${index}-${item.label}`}>
 					<div className="flex items-baseline justify-between gap-3 text-xs">

@@ -65,7 +65,10 @@ export function ReceptionMethodsOverview({ survey }: { survey: Survey }) {
 	}, [receptionTypeData]);
 
 	return (
-		<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+		<div
+			data-slot="reception-methods-overview"
+			className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+		>
 			{/* Pie Chart */}
 			<Card className="rounded-2xl shadow-md">
 				<CardHeader>

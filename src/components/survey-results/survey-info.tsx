@@ -10,7 +10,10 @@ export function SurveyInfo({ survey }: { survey: Survey }) {
 	const mostFollowed = survey.highlights?.mostFollowedStation ?? null;
 
 	return (
-		<div className="bg-muted/50 mt-6 flex items-start gap-2 rounded-lg border p-4">
+		<div
+			data-slot="survey-info"
+			className="bg-muted/50 mt-6 flex items-start gap-2 rounded-lg border p-4"
+		>
 			<Info className="text-muted-foreground mt-0.5 h-4 w-4 flex-shrink-0" />
 			<div className="text-muted-foreground text-sm">
 				<p className="mb-2 font-medium">Data Source & Methodology</p>

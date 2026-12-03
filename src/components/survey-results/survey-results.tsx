@@ -93,7 +93,10 @@ export default function SurveyResults({ survey }: { survey: Survey }) {
 	}
 
 	return (
-		<div className="container mx-auto px-4 py-6 md:py-8 lg:py-12">
+		<div
+			data-slot="survey-results"
+			className="container mx-auto px-4 py-6 md:py-8 lg:py-12"
+		>
 			<div className="mb-6">
 				<div className="mb-4 flex items-center gap-3">
 					<div className="bg-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
@@ -134,23 +137,43 @@ export default function SurveyResults({ survey }: { survey: Survey }) {
 					))}
 				</TabsList>
 
-				<TabsContent value="overview" className="space-y-6">
+				<TabsContent
+					data-slot="survey-overview-tab"
+					value="overview"
+					className="space-y-6"
+				>
 					<SurveyOverviewTab survey={survey} />
 				</TabsContent>
 
-				<TabsContent value="followers" className="space-y-6">
+				<TabsContent
+					data-slot="survey-most-followed-tab"
+					value="followers"
+					className="space-y-6"
+				>
 					<SurveyMostFollowedTab survey={survey} />
 				</TabsContent>
 
-				<TabsContent value="audience" className="space-y-6">
+				<TabsContent
+					data-slot="survey-daily-audience-tab"
+					value="audience"
+					className="space-y-6"
+				>
 					<SurveyDailyAudienceTab survey={survey} />
 				</TabsContent>
 
-				<TabsContent value="programmes" className="space-y-6">
+				<TabsContent
+					data-slot="survey-programmes-tab"
+					value="programmes"
+					className="space-y-6"
+				>
 					<SurveyProgrammesTab survey={survey} />
 				</TabsContent>
 
-				<TabsContent value="reception" className="space-y-6">
+				<TabsContent
+					data-slot="survey-reception-tab"
+					value="reception"
+					className="space-y-6"
+				>
 					<SurveyReceptionTab survey={survey} />
 				</TabsContent>
 			</Tabs>

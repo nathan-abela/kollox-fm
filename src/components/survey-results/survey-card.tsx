@@ -52,6 +52,7 @@ export function SurveyCard({ survey, isLatest }: SurveyCardProps) {
 
 	return (
 		<Link
+			data-slot="survey-card"
 			key={survey.meta.id}
 			href={`/survey-results/${survey.meta.id}`}
 			className="group block transition-all duration-200 hover:scale-[1.01]"

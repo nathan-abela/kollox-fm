@@ -19,7 +19,10 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 		.slice(0, 3);
 
 	return (
-		<div className="grid grid-cols-1 gap-6 md:grid-cols-4">
+		<div
+			data-slot="survey-top-programmes"
+			className="grid grid-cols-1 gap-6 md:grid-cols-4"
+		>
 			<Card className="rounded-2xl shadow-md md:col-span-3">
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2 text-lg font-semibold">

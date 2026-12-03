@@ -36,7 +36,10 @@ const ProgrammeTooltip = ({ active, payload }: ProgrammeTooltipProps) => {
 	const data = payload[0].payload;
 
 	return (
-		<div className="bg-popover z-50 rounded-md border px-3 py-2 shadow-md">
+		<div
+			data-slot="programme-tooltip"
+			className="bg-popover z-50 rounded-md border px-3 py-2 shadow-md"
+		>
 			<p className="text-foreground text-xs font-medium">
 				{data.programme}
 			</p>
@@ -77,7 +80,10 @@ export function TopProgrammesChart({ survey }: { survey: Survey }) {
 	}, [survey]);
 
 	return (
-		<Card className="rounded-2xl shadow-md">
+		<Card
+			data-slot="top-programmes-chart"
+			className="rounded-2xl shadow-md"
+		>
 			<CardHeader>
 				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 					<Mic2 className="text-muted-foreground h-5 w-5" />

@@ -100,7 +100,10 @@ export function ReceptionDemographicsChart({ survey }: { survey: Survey }) {
 	}, [receptionTypes]);
 
 	return (
-		<div className="grid grid-cols-1 gap-6">
+		<div
+			data-slot="reception-demographics-chart"
+			className="grid grid-cols-1 gap-6"
+		>
 			{/* Age Demographics */}
 			<Card className="rounded-2xl shadow-md">
 				<CardHeader>

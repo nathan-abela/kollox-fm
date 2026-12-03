@@ -29,7 +29,7 @@ export function SurveyMetricCard({
 	tooltip,
 }: SurveyMetricCardProps) {
 	return (
-		<Card>
+		<Card data-slot="survey-metric-card">
 			<CardHeader className="flex items-center justify-between">
 				<div className="flex items-center gap-2">
 					<Icon className="h-4 w-4" />

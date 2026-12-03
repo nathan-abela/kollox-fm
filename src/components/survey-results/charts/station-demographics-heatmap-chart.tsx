@@ -142,7 +142,10 @@ export function StationDemographicsHeatmapChart({
 	}, [survey]);
 
 	return (
-		<Card className="rounded-2xl shadow-md">
+		<Card
+			data-slot="station-demographics-heatmap-chart"
+			className="rounded-2xl shadow-md"
+		>
 			<CardHeader>
 				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 					<Radio className="text-muted-foreground h-5 w-5" />

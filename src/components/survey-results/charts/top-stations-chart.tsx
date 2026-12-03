@@ -41,7 +41,7 @@ export function TopStationsChart({ survey }: { survey: Survey }) {
 	}, [survey]);
 
 	return (
-		<Card className="rounded-2xl shadow-md">
+		<Card data-slot="top-stations-chart" className="rounded-2xl shadow-md">
 			<CardHeader>
 				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 					<ChartColumn className="text-muted-foreground h-5 w-5" />
