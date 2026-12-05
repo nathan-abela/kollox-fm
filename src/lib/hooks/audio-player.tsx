@@ -121,6 +121,22 @@ const AudioPlayerContext = createContext<AudioPlayerContextType | undefined>(
 );
 
 /**
+ * Reads the list of recently played station IDs from localStorage.
+ */
+function readRecentlyPlayed(): string[] {
+	try {
+		const stored: unknown = JSON.parse(
+			localStorage.getItem("recentlyPlayed") ?? "[]"
+		);
+		return Array.isArray(stored)
+			? stored.filter((id): id is string => typeof id === "string")
+			: [];
+	} catch {
+		return [];
+	}
+}
+
+/**
  * Provides audio playback functionality for radio stations.
  */
 export function AudioPlayerProvider({ children }: { children: ReactNode }) {
@@ -136,7 +152,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 	}); // Initial volume set to 70% or fetched from localStorage
 	const [isMuted, setIsMuted] = useState(false);
 	const [recentlyPlayed, setRecentlyPlayed] = useState<string[]>([]);
-	const [stationsOrder, setStationsOrder] = useState<RadioStation[]>(
+	const [stationsOrder, setStationsOrder] = useState<RadioStation[]>(() =>
 		stations.filter((s) => s.isEnabled !== false)
 	);
 
@@ -317,10 +333,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 
 	// Load recently played stations from localStorage on mount
 	useEffect(() => {
-		const recentlyPlayed = localStorage.getItem("recentlyPlayed");
-		if (recentlyPlayed) {
-			setRecentlyPlayed(JSON.parse(recentlyPlayed));
-		}
+		setRecentlyPlayed(readRecentlyPlayed());
 	}, []);
 
 	// Set volume to localStorage when volume changes
@@ -355,11 +368,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 			 */
 			const recentPlayedStations = [
 				station.id,
-				...(
-					JSON.parse(
-						localStorage.getItem("recentlyPlayed") || "[]"
-					) as string[]
-				).filter((id) => id !== station.id),
+				...readRecentlyPlayed().filter((id) => id !== station.id),
 			].slice(0, 10);
 
 			localStorage.setItem(
