@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { useTrackCover } from "@/lib/hooks/use-track-cover";
 import { RadioStation } from "@/lib/types/radio";
 
 /**
@@ -242,8 +243,12 @@ export function useStationMetadata(
 	]);
 
 	const isCurrent = song?.stationId === station?.id;
-	return {
-		song: isCurrent ? (song?.title ?? null) : null,
-		cover: isCurrent ? (song?.cover ?? null) : null,
-	};
+	const title = isCurrent ? (song?.title ?? null) : null;
+	const stationCover = isCurrent ? (song?.cover ?? null) : null;
+	const lookedUpCover = useTrackCover(
+		stationCover ? null : title,
+		station?.name ?? ""
+	);
+
+	return { song: title, cover: stationCover ?? lookedUpCover };
 }

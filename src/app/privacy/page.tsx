@@ -21,7 +21,7 @@ export default function Privacy() {
 						</h1>
 					</div>
 					<p className="text-muted-foreground">
-						Last updated: March 2026
+						Last updated: December 2026
 					</p>
 				</section>
 
@@ -112,6 +112,26 @@ export default function Privacy() {
 						</a>{" "}
 						for analytics. PostHog processes data in accordance with
 						their privacy policy. No data is sold to third parties.
+					</p>
+				</section>
+
+				<section className="space-y-4">
+					<h2 className="text-xl font-semibold">Album Artwork</h2>
+					<p className="text-muted-foreground leading-relaxed">
+						While a station plays, your browser looks up the album
+						cover of the current song on Apple&apos;s iTunes Search
+						service. Apple receives the song&apos;s artist and
+						title, along with your IP address as with any website
+						your browser contacts, and handles them under{" "}
+						<a
+							href="https://www.apple.com/legal/privacy/"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="text-primary hover:underline"
+						>
+							Apple&apos;s privacy policy
+						</a>
+						. Nothing else about you is sent.
 					</p>
 				</section>
 
