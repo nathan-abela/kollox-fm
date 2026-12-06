@@ -936,7 +936,9 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/fantasy_radio_malta.jpg`,
 		website: "https://fantasyradiomalta.wixsite.com/fantasy-radio-malta",
 		location: "Valletta",
-		genres: ["Pop", "80s", "Italian", "Eurovision"],
+		description:
+			"Fantasy Radio Malta started on FM in 2000, playing popular music for listeners in Malta and Gozo. It was relaunched in 2022 as an internet station, aimed especially at Maltese living abroad.",
+		genres: ["80s", "Italian", "Eurovision"],
 		popularity: 42,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
