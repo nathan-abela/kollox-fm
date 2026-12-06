@@ -160,7 +160,7 @@ export function DabOwnershipOverview({
 														</span>
 														{/* prettier-ignore */}
 														<span className="text-muted-foreground">
-															{formatNumber(item.payload.respondents)}{" "} 
+															{formatNumber(item.payload.respondents)}{" "}
 															listeners
 														</span>
 													</div>
