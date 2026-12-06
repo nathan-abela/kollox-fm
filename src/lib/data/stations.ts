@@ -210,7 +210,7 @@ export const stations: RadioStation[] = [
 		popularity: 5,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
-			currentSongUrl: "https://radio.smashmalta.com/status-json.xsl",
+			currentSongUrl: "https://headend.smashmalta.com/status-json.xsl",
 			currentSongMethod: "icecast",
 		},
 		socials: {
