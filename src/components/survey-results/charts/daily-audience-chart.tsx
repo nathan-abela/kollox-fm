@@ -69,11 +69,11 @@ function formatDayRange(days: string[]): string | null {
 	const last = new Date(days[days.length - 1]);
 	const lastLabel = formatDate(days[days.length - 1]);
 	const isSameMonth =
-		first.getMonth() === last.getMonth() &&
-		first.getFullYear() === last.getFullYear();
+		first.getUTCMonth() === last.getUTCMonth() &&
+		first.getUTCFullYear() === last.getUTCFullYear();
 
 	return isSameMonth
-		? `${first.getDate()}-${lastLabel}`
+		? `${first.getUTCDate()}-${lastLabel}`
 		: `${formatDate(days[0])} - ${lastLabel}`;
 }
 
@@ -107,7 +107,10 @@ export function DailyAudienceChart({
 		() =>
 			days.map((day) => {
 				const date = new Date(day);
-				return date.toLocaleDateString("en-GB", { weekday: "short" });
+				return date.toLocaleDateString("en-GB", {
+					weekday: "short",
+					timeZone: "UTC",
+				});
 			}),
 		[days]
 	);

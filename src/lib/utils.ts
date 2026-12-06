@@ -37,6 +37,7 @@ export function formatDate(dateString?: string): string | null {
 			year: "numeric",
 			month: "long",
 			day: "numeric",
+			timeZone: "UTC",
 		});
 	} catch {
 		return dateString;
@@ -87,15 +88,17 @@ export function formatPeriodWeek(
 	try {
 		const start = new Date(periodStart);
 		const end = new Date(periodEnd);
+		const monthName = (date: Date) =>
+			date.toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
 
 		if (
-			start.getMonth() === end.getMonth() &&
-			start.getFullYear() === end.getFullYear()
+			start.getUTCMonth() === end.getUTCMonth() &&
+			start.getUTCFullYear() === end.getUTCFullYear()
 		) {
-			return `${start.getDate()}-${end.getDate()} ${start.toLocaleString("default", { month: "long" })} ${start.getFullYear()}`;
+			return `${start.getUTCDate()}-${end.getUTCDate()} ${monthName(start)} ${start.getUTCFullYear()}`;
 		}
 
-		return `${start.toLocaleString("default", { month: "long" })} ${start.getDate()}, ${start.getFullYear()} - ${end.toLocaleString("default", { month: "long" })} ${end.getDate()}, ${end.getFullYear()}`;
+		return `${monthName(start)} ${start.getUTCDate()}, ${start.getUTCFullYear()} - ${monthName(end)} ${end.getUTCDate()}, ${end.getUTCFullYear()}`;
 	} catch {
 		return `${periodStart} - ${periodEnd}`;
 	}
