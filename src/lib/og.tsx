@@ -57,9 +57,11 @@ let fonts: Promise<[ArrayBuffer, ArrayBuffer]> | undefined;
 
 async function loadFont(weight: 400 | 700): Promise<ArrayBuffer> {
 	// Without a browser user agent Google Fonts answers with one TrueType file, the format the renderer needs
-	const css = await fetch(
+	const response = await fetch(
 		`https://fonts.googleapis.com/css2?family=${encodeURIComponent(FONT_FAMILY)}:wght@${weight}`
-	).then((response) => response.text());
+	);
+	if (!response.ok) throw new Error(`${FONT_FAMILY} ${weight} CSS answered ${response.status}`); // prettier-ignore
+	const css = await response.text();
 	const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
 	if (!url) throw new Error(`No TrueType source for ${FONT_FAMILY} ${weight}`); // prettier-ignore
 
