@@ -929,6 +929,26 @@ export const stations: RadioStation[] = [
 		},
 		lufs: -10.0,
 	},
+	{
+		id: "fantasy-radio-malta",
+		name: "Fantasy Radio Malta",
+		streamUrl: "https://uk5freenew.listen2myradio.com/live.mp3?typeportmount=s1_29857_stream_31657570", // prettier-ignore
+		image: `${basePath}/images/stations/fantasy_radio_malta.jpg`,
+		website: "https://fantasyradiomalta.wixsite.com/fantasy-radio-malta",
+		location: "Valletta",
+		genres: ["Pop", "80s", "Italian", "Eurovision"],
+		popularity: 42,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+			currentSongUrl: "http://uk5freenew.listen2myradio.com:29857/7.html",
+			currentSongMethod: "shoutcast",
+		},
+		socials: {
+			facebook: "https://www.facebook.com/Fantasy-Radio-Malta-108099568691969", // prettier-ignore
+			instagram: "https://www.instagram.com/fantasyradiomalta",
+		},
+		lufs: -11.0,
+	},
 	// Seasonal/ Special Stations
 	{
 		id: "christmas-radio-malta",
