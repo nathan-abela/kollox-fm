@@ -92,6 +92,7 @@ export default function StationPage() {
 		notFound();
 	}
 
+	const isPlayable = station.isEnabled !== false;
 	const isCurrentStation = currentStation?.id === station.id;
 	const favourited = isFavourite(station.id);
 	const handlePlayClick = () => {
@@ -253,9 +254,12 @@ export default function StationPage() {
 								<Button
 									size="lg"
 									onClick={handlePlayClick}
+									disabled={!isPlayable}
 									className="h-11 flex-1 cursor-pointer gap-2 sm:h-10 sm:flex-none"
 								>
-									{isCurrentStation && isLoading ? (
+									{!isPlayable ? (
+										"Stream unavailable"
+									) : isCurrentStation && isLoading ? (
 										<>
 											<Loader2 className="h-5 w-5 animate-spin" />
 											Loading...
@@ -292,37 +296,39 @@ export default function StationPage() {
 									</a>
 								</Button>
 
-								<Tooltip>
-									<TooltipTrigger asChild>
-										<Button
-											variant="outline"
-											size="icon"
-											onClick={() =>
-												toggleFavourite(station.id)
-											}
-											aria-pressed={favourited}
-											aria-label={
-												favourited
-													? "Remove from favourites"
-													: "Add to favourites"
-											}
-											className="h-11 w-11 shrink-0 cursor-pointer sm:h-10 sm:w-10"
-										>
-											<Heart
-												className={
-													favourited
-														? "h-5 w-5 fill-current text-red-500"
-														: "h-5 w-5"
+								{isPlayable && (
+									<Tooltip>
+										<TooltipTrigger asChild>
+											<Button
+												variant="outline"
+												size="icon"
+												onClick={() =>
+													toggleFavourite(station.id)
 												}
-											/>
-										</Button>
-									</TooltipTrigger>
-									<TooltipContent side="top">
-										{favourited
-											? "Remove from favourites"
-											: "Add to favourites"}
-									</TooltipContent>
-								</Tooltip>
+												aria-pressed={favourited}
+												aria-label={
+													favourited
+														? "Remove from favourites"
+														: "Add to favourites"
+												}
+												className="h-11 w-11 shrink-0 cursor-pointer sm:h-10 sm:w-10"
+											>
+												<Heart
+													className={
+														favourited
+															? "h-5 w-5 fill-current text-red-500"
+															: "h-5 w-5"
+													}
+												/>
+											</Button>
+										</TooltipTrigger>
+										<TooltipContent side="top">
+											{favourited
+												? "Remove from favourites"
+												: "Add to favourites"}
+										</TooltipContent>
+									</Tooltip>
+								)}
 							</div>
 
 							{station.socials && (

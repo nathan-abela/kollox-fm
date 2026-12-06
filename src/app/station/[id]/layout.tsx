@@ -11,7 +11,8 @@ interface LayoutProps {
 
 /**
  * "<name> <frequency> Malta - Listen Live", skipping the frequency when the
- * name already carries it and "Malta" when the name already have it.
+ * name already carries it, "Malta" when the name already have it, and
+ * "Listen Live" when the station can't be played.
  */
 function stationTitle(station: RadioStation): string {
 	const parts = [station.name];
@@ -19,14 +20,19 @@ function stationTitle(station: RadioStation): string {
 		parts.push(station.fmFrequency);
 	}
 	if (!/malt/i.test(station.name)) parts.push("Malta");
-	return `${parts.join(" ")} - Listen Live`;
+	const title = parts.join(" ");
+	return station.isEnabled !== false ? `${title} - Listen Live` : title;
 }
 
 /** The station's own about paragraph, or a generic line for stations without one. */
 function stationDescription(station: RadioStation): string {
 	if (station.description) return station.description;
 	const frequency = displayFrequency(station);
-	return `Listen to ${station.name} live from ${station.location}${frequency ? ` on ${frequency}` : ""}. ${station.genres?.join(", ") || "Radio"} streaming online.`;
+	const origin = `${station.location}${frequency ? ` on ${frequency}` : ""}`;
+	const genres = station.genres?.join(", ") || "Radio";
+	return station.isEnabled !== false
+		? `Listen to ${station.name} live from ${origin}. ${genres} streaming online.`
+		: `${station.name} broadcasts from ${origin}. ${genres}.`;
 }
 
 export async function generateMetadata({
@@ -66,11 +72,7 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-	return stations
-		.filter((station) => station.isEnabled !== false)
-		.map((station) => ({
-			id: station.id,
-		}));
+	return stations.map((station) => ({ id: station.id }));
 }
 
 /**

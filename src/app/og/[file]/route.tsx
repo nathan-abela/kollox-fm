@@ -5,9 +5,7 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams(): { file: string }[] {
-	return stations
-		.filter((station) => station.isEnabled !== false)
-		.map((station) => ({ file: `${station.id}.png` }));
+	return stations.map((station) => ({ file: `${station.id}.png` }));
 }
 
 export async function GET(
