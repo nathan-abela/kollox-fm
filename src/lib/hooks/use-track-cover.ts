@@ -31,14 +31,16 @@ let consecutiveFailures = 0;
 
 /**
  * Reduces a name to plain lowercase words, dropping accents, bracketed asides,
- * featured artists and `&`/`+`/`and`, so a station's spelling and Apple's
- * compare equal (ex. `Mike & The Mechanics` and `Mike + The Mechanics`).
+ * featured artists, apostrophes and `&`/`+`/`and`, so a station's spelling
+ * and Apple's compare equal (ex. `Mike & The Mechanics` and `Mike + The
+ * Mechanics`, `Dont Wanna Know` and `Don't Wanna Know`).
  */
 function normalize(text: string): string {
 	return text
 		.toLowerCase()
 		.normalize("NFD")
 		.replace(/\p{Diacritic}/gu, "")
+		.replace(/['’`]/g, "")
 		.replace(/\(.*?\)|\[.*?\]|\{.*?\}/g, " ")
 		.replace(/\b(feat|ft|featuring)\b.*$/, " ")
 		.replace(/[&+]|\band\b/g, " ")
