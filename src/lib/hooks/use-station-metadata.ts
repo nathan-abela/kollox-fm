@@ -12,12 +12,16 @@ import { RadioStation } from "@/lib/types/radio";
  *   like `.m4a` (ex. `Top Greatest Hits Full Album 2023.m4a`).
  * - Radio Groove Malta sometimes sends YouTube video titles ending in
  *   `(Lyrics)` (ex. `Aitch - RMB (Ring My Bell) (Lyrics)`).
+ * - Radio 105 Christmas sometimes puts `Unknown Artist` before the real
+ *   artist (ex. `Unknown Artist - Ed Sheeran & Elton John - Merry Christmas`).
+ *   It stays when nothing else follows (ex. `Unknown - 0830`).
  */
 function cleanMetadata(text: string | null): string | null {
 	if (!text) return null;
 	return (
 		text
 			.replace(/^now on air:\s*/i, "")
+			.replace(/^unknown( artist)? - (?=.+ - )/i, "")
 			.replace(/\s*\[\d[a-z0-9]{3}\]$/i, "")
 			.replace(/\s*\.(m4a|mp3|aac|ogg|flac|wav)$/i, "")
 			.replace(/\s*\(lyrics?\)$/i, "")
