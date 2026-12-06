@@ -14,6 +14,7 @@ import {
 import { getSurveyStationLabel } from "@/lib/data/surveys";
 import { useIsPhone } from "@/lib/hooks/use-media-query";
 import { Survey } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RankedBarList } from "@/components/survey-results/charts/ranked-bar-list";
 
@@ -185,7 +186,7 @@ export function TopProgrammesChart({ survey }: { survey: Survey }) {
 					</div>
 				)}
 				<p className="text-muted-foreground text-xs italic">
-					Based on {survey.meta.sampleRadioListeners.toLocaleString()}{" "}
+					Based on {formatNumber(survey.meta.sampleRadioListeners)}{" "}
 					respondents who are radio listeners.
 				</p>
 			</CardContent>

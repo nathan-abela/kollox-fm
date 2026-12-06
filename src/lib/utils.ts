@@ -44,23 +44,25 @@ export function formatDate(dateString?: string): string | null {
 	}
 }
 
+// Fixed locale so the statically built HTML matches what every browser renders
+const NUMBER_FORMAT = new Intl.NumberFormat("en-GB");
+
 /**
- * Formats a number into a string with thousands separators (e.g. "1,000,000").
- *
- * @param num - The number to format. If not provided, returns `null`.
- * @returns The formatted number string or `null` if the input is invalid.
+ * Formats a number with thousands separators (e.g. "1,000,000").
+ * Returns `undefined` for a missing number, so callers can fall back with `??`.
  *
  * @example
  * formatNumber(1000000);
  * // returns "1,000,000"
  *
  * @example
- * formatNumber(undefined);
- * // returns null
+ * formatNumber(undefined) ?? "N/A";
+ * // returns "N/A"
  */
-export function formatNumber(num?: number): string | null {
-	if (!num) return null;
-	return num.toLocaleString();
+export function formatNumber(num: number): string;
+export function formatNumber(num?: number | null): string | undefined;
+export function formatNumber(num?: number | null): string | undefined {
+	return num == null ? undefined : NUMBER_FORMAT.format(num);
 }
 
 /**

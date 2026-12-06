@@ -11,6 +11,7 @@ import {
 
 import { getSurveyStationLabel } from "@/lib/data/surveys";
 import { Survey } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import {
 	Card,
@@ -314,7 +315,7 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 				<p className="text-muted-foreground mt-4 text-xs italic">
 					Demographic percentages show preference within each age/
 					gender bracket. Total respondents:{" "}
-					{survey.meta.sampleRadioListeners.toLocaleString()} radio
+					{formatNumber(survey.meta.sampleRadioListeners)} radio
 					listeners.
 				</p>
 			</CardContent>

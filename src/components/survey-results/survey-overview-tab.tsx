@@ -3,6 +3,7 @@
 import { Clock, Radio, Star, Users } from "lucide-react";
 
 import { Survey } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import { ReceptionTypesChart } from "@/components/survey-results/charts/reception-types-chart";
 import { TopStationsChart } from "@/components/survey-results/charts/top-stations-chart";
 import { SurveyMetricCard } from "@/components/survey-results/survey-metric-card";
@@ -52,7 +53,7 @@ export function SurveyOverviewTab({ survey }: { survey: Survey }) {
 				<SurveyMetricCard
 					icon={Users}
 					title="Total Radio Listeners"
-					value={population?.toLocaleString() ?? "N/A"}
+					value={formatNumber(population) ?? "N/A"}
 					subtitle="Extrapolated 12+ population"
 					tooltip="Total estimated radio listeners aged 12+ in Malta."
 				/>
@@ -61,7 +62,7 @@ export function SurveyOverviewTab({ survey }: { survey: Survey }) {
 					icon={Clock}
 					title="Peak Timeband"
 					value={peak?.timeband ?? "N/A"}
-					subtitle={`≈${peak?.listeners?.toLocaleString()} listeners`}
+					subtitle={`≈${formatNumber(peak?.listeners)} listeners`}
 					tooltip="Time slot with the highest total audience during the survey week"
 				/>
 			</div>

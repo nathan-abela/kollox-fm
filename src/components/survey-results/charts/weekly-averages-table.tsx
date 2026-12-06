@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpDown, ChevronDown, ChevronUp, TableIcon } from "lucide-react";
 
 import { StationSummary } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import {
 	Card,
 	CardContent,
@@ -191,7 +192,7 @@ export const WeeklyAveragesTable: React.FC<WeeklyAveragesTableProps> = ({
 									{station.label}
 								</TableCell>
 								<TableCell className="tabular-nums">
-									{station.avg.toLocaleString()}
+									{formatNumber(station.avg)}
 								</TableCell>
 								<TableCell className="tabular-nums">
 									{`${station.weeklyShare}%` || "N/A"}

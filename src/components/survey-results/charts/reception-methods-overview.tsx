@@ -5,6 +5,7 @@ import { ChartPie, Radio } from "lucide-react";
 import { Cell, LabelList, Pie, PieChart, ResponsiveContainer } from "recharts";
 
 import { Survey } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import {
 	Card,
 	CardContent,
@@ -124,7 +125,7 @@ export function ReceptionMethodsOverview({ survey }: { survey: Survey }) {
 														{item.payload.shortLabel}
 													</span>
 													<span className="text-muted-foreground">
-														{item.payload.respondents.toLocaleString()} listeners
+														{formatNumber(item.payload.respondents)} listeners
 													</span>
 												</div>
 											)}
@@ -194,7 +195,7 @@ export function ReceptionMethodsOverview({ survey }: { survey: Survey }) {
 										</p>
 										{/* prettier-ignore */}
 										<p className="text-muted-foreground text-sm">
-											{method.respondents.toLocaleString()} listeners
+											{formatNumber(method.respondents)} listeners
 										</p>
 									</div>
 								</div>

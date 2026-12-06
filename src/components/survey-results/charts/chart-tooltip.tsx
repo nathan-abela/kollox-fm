@@ -1,3 +1,5 @@
+import { formatNumber } from "@/lib/utils";
+
 interface ChartDataPoint {
 	station: string;
 	mostFollowedPct: number;
@@ -27,7 +29,7 @@ export const ChartTooltip = ({ active, payload }: CustomTooltipProps) => {
 		>
 			<p className="text-foreground text-xs font-medium">{station}</p>
 			<p className="text-muted-foreground text-xs">
-				{listeners.toLocaleString()} estimated listeners
+				{formatNumber(listeners)} estimated listeners
 			</p>
 			{percentage !== null && (
 				<p className="text-muted-foreground text-xs">

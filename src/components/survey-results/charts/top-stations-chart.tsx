@@ -13,6 +13,7 @@ import {
 
 import { useIsPhone } from "@/lib/hooks/use-media-query";
 import { Survey } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartTooltip } from "@/components/survey-results/charts/chart-tooltip";
 import { RankedBarList } from "@/components/survey-results/charts/ranked-bar-list";
@@ -58,7 +59,7 @@ export function TopStationsChart({ survey }: { survey: Survey }) {
 						items={topStationsData.map((s) => ({
 							label: s.station,
 							value: s.stationListeners,
-							valueLabel: s.stationListeners.toLocaleString(),
+							valueLabel: formatNumber(s.stationListeners),
 						}))}
 					/>
 				) : (
@@ -119,7 +120,7 @@ export function TopStationsChart({ survey }: { survey: Survey }) {
 										fill: "var(--muted-foreground)",
 										fontSize: 12,
 									}}
-									tickFormatter={(v) => v.toLocaleString()}
+									tickFormatter={(v) => formatNumber(v)}
 									domain={[0, 45000]}
 									label={{
 										value: "Estimated Listeners",

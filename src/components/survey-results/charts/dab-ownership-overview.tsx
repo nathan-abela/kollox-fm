@@ -5,6 +5,7 @@ import { ChartPie, Radio } from "lucide-react";
 import { Cell, LabelList, Pie, PieChart, ResponsiveContainer } from "recharts";
 
 import type { DabOwnership } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import {
 	Card,
 	CardContent,
@@ -86,7 +87,7 @@ export function DabOwnershipOverview({
 							{dabOwnership.ownershipPct}%
 						</span>
 						<span className="text-muted-foreground">
-							({dabOwnership.totalOwners.toLocaleString()} owners)
+							({formatNumber(dabOwnership.totalOwners)} owners)
 						</span>
 					</div>
 				</CardContent>
@@ -157,8 +158,9 @@ export function DabOwnershipOverview({
 																	.shortLabel
 															}
 														</span>
+														{/* prettier-ignore */}
 														<span className="text-muted-foreground">
-															{item.payload.respondents.toLocaleString()}{" "}
+															{formatNumber(item.payload.respondents)}{" "} 
 															listeners
 														</span>
 													</div>
@@ -231,8 +233,9 @@ export function DabOwnershipOverview({
 											<p className="font-medium">
 												{usage.label}
 											</p>
+											{/* prettier-ignore */}
 											<p className="text-muted-foreground text-sm">
-												{usage.respondents.toLocaleString()}{" "}
+												{formatNumber(usage.respondents)}{" "}
 												listeners
 											</p>
 										</div>

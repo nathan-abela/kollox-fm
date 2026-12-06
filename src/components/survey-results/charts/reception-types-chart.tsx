@@ -5,6 +5,7 @@ import { ChartPie } from "lucide-react";
 import { Cell, LabelList, Pie, PieChart, ResponsiveContainer } from "recharts";
 
 import type { Survey } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import {
 	Card,
 	CardContent,
@@ -197,7 +198,7 @@ export function ReceptionTypesChart({ survey }: { survey: Survey }) {
 											// prettier-ignore
 											const displayValue = Array.isArray(value)
 												? value.join(", ")
-												: Number(value).toLocaleString();
+												: formatNumber(Number(value));
 											return (
 												// prettier-ignore
 												<div>
@@ -234,7 +235,7 @@ export function ReceptionTypesChart({ survey }: { survey: Survey }) {
 									fontWeight={700}
 									fill="currentColor"
 									formatter={(value: number) =>
-										value.toLocaleString()
+										formatNumber(value)
 									}
 								/>
 								{chartData.map((dataPoint) => (
@@ -254,7 +255,7 @@ export function ReceptionTypesChart({ survey }: { survey: Survey }) {
 				<p>
 					{footerLabel}:{" "}
 					<span className="font-medium">
-						{totalResponses.toLocaleString()}
+						{formatNumber(totalResponses)}
 					</span>
 				</p>
 			</CardFooter>

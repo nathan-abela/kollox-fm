@@ -2,7 +2,7 @@ import { Info } from "lucide-react";
 
 import { stations } from "@/lib/data/stations";
 import { Survey } from "@/lib/types/survey";
-import { formatPeriodWeek } from "@/lib/utils";
+import { formatNumber, formatPeriodWeek } from "@/lib/utils";
 
 export function SurveyInfo({ survey }: { survey: Survey }) {
 	const population = survey.metrics?.populationListening ?? null;
@@ -38,8 +38,8 @@ export function SurveyInfo({ survey }: { survey: Survey }) {
 					{/* prettier-ignore */}
 					<li>
 						<strong>Sample Size: </strong>
-						{survey.meta.sampleSize.toLocaleString()} participants
-						({survey.meta.sampleRadioListeners.toLocaleString()} radio listeners)
+						{formatNumber(survey.meta.sampleSize)} participants
+						({formatNumber(survey.meta.sampleRadioListeners)} radio listeners)
 					</li>
 					<li>
 						<strong>Key Findings: </strong>
@@ -51,13 +51,13 @@ export function SurveyInfo({ survey }: { survey: Survey }) {
 						<strong>Peak Listening Time: </strong>
 						{peak?.timeband ?? "-"}
 						{peak?.listeners
-							? ` (≈${peak.listeners.toLocaleString()} listeners)`
+							? ` (≈${formatNumber(peak.listeners)} listeners)`
 							: ""}
 					</li>
 					{/* prettier-ignore */}
 					<li>
 						Results represent Malta population aged 12+, amounting to
-						<strong> {population?.toLocaleString() ?? "-"} </strong>radio listeners
+						<strong> {formatNumber(population) ?? "-"} </strong>radio listeners
 					</li>
 				</ul>
 			</div>

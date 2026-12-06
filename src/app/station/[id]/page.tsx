@@ -29,7 +29,7 @@ import {
 } from "@/lib/data/surveys";
 import { useAudioPlayer } from "@/lib/hooks/audio-player";
 import { useFavourites } from "@/lib/hooks/use-favourites";
-import { cn } from "@/lib/utils";
+import { cn, formatNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -51,7 +51,7 @@ import { SurveyMetricCard } from "@/components/survey-results/survey-metric-card
 
 /** Survey estimates come from ~1,500 respondents, so show them to the nearest thousand */
 const roundToThousands = (count: number) =>
-	(Math.round(count / 1000) * 1000).toLocaleString("en-GB");
+	formatNumber(Math.round(count / 1000) * 1000);
 /** Listener estimate for display, counts that would round to zero read "Under 1,000" instead */
 const formatListeners = (count: number) =>
 	count < 500 ? "Under 1,000" : `≈${roundToThousands(count)}`;

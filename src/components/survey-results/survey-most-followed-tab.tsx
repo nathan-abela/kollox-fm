@@ -5,6 +5,7 @@ import { ArrowUpDown, ChevronDown, ChevronUp, TableIcon } from "lucide-react";
 
 import { getRankedStations } from "@/lib/data/surveys";
 import { Survey } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import {
 	Card,
 	CardContent,
@@ -196,7 +197,7 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 
 									{/* prettier-ignore */}
 									<TableCell>
-										{station.stationListeners?.toLocaleString() ?? "N/A"}
+										{formatNumber(station.stationListeners) ?? "N/A"}
 									</TableCell>
 									<TableCell className="text-right">
 										{station.fmFrequency || "N/A"}

@@ -2,6 +2,7 @@ import { TrendingUp, Users } from "lucide-react";
 
 import { getSurveyStationLabel } from "@/lib/data/surveys";
 import { Survey } from "@/lib/types/survey";
+import { formatNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -65,7 +66,7 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 								</p>
 								{/* prettier-ignore */}
 								<p className="text-muted-foreground text-sm">
-									{programme.totalRespondents?.toLocaleString() ?? 0} votes
+									{formatNumber(programme.totalRespondents) ?? 0} votes
 								</p>
 							</div>
 						</div>
@@ -87,7 +88,7 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 						</p>
 						{/* prettier-ignore */}
 						<p className="text-muted-foreground text-sm">
-							{noPreferredProgramme.totalRespondents?.toLocaleString() ?? 0} respondents
+							{formatNumber(noPreferredProgramme.totalRespondents) ?? 0} respondents
 						</p>
 
 						<div className="bg-muted my-4 h-px w-16" />
