@@ -31,9 +31,10 @@ let consecutiveFailures = 0;
 
 /**
  * Reduces a name to plain lowercase words, dropping accents, bracketed asides,
- * featured artists, apostrophes and `&`/`+`/`and`, so a station's spelling
- * and Apple's compare equal (ex. `Mike & The Mechanics` and `Mike + The
- * Mechanics`, `Dont Wanna Know` and `Don't Wanna Know`).
+ * featured artists, apostrophes, a leading `the` and `&`/`+`/`and`, so a
+ * station's spelling and Apple's compare equal (ex. `Mike & The Mechanics`
+ * and `Mike + The Mechanics`, `Dont Wanna Know` and `Don't Wanna Know`,
+ * `Best Things In Life Are Free` and `The Best Things In Life Are Free`).
  */
 function normalize(text: string): string {
 	return text
@@ -45,7 +46,8 @@ function normalize(text: string): string {
 		.replace(/\b(feat|ft|featuring)\b.*$/, " ")
 		.replace(/[&+]|\band\b/g, " ")
 		.replace(/[^a-z0-9]+/g, " ")
-		.trim();
+		.trim()
+		.replace(/^the /, "");
 }
 
 /** Whether one normalised phrase contains the other as whole words. */
