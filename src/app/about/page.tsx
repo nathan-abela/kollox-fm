@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Globe, Headphones, Radio, Shield, Users } from "lucide-react";
+import { Globe, Headphones, Shield, Users } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
+import { SiteLogo } from "@/components/icons/site-logo";
 
 export const metadata: Metadata = {
 	title: "About",
@@ -15,9 +16,7 @@ export default function About() {
 			<div className="mx-auto max-w-3xl space-y-12">
 				<section className="space-y-4 text-center">
 					<div className="flex justify-center">
-						<div className="bg-primary flex h-12 w-12 items-center justify-center rounded-full">
-							<Radio className="text-primary-foreground h-6 w-6" />
-						</div>
+						<SiteLogo className="h-12 w-auto" />
 					</div>
 					<h1 className="text-3xl font-bold md:text-4xl">
 						About Kollox FM

@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Github, Mail, Radio, Shield } from "lucide-react";
+import { Github, Mail, Shield } from "lucide-react";
+
+import { SiteLogo } from "@/components/icons/site-logo";
 
 export function Footer() {
 	return (
@@ -8,13 +10,9 @@ export function Footer() {
 				<div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[2fr_1fr_1fr] md:gap-12">
 					{/* Brand Section */}
 					<div className="col-span-2 md:col-span-1">
-						<div className="mb-4 flex items-center gap-2">
-							<div className="bg-primary flex h-8 w-8 items-center justify-center rounded-full">
-								<Radio className="text-primary-foreground h-4 w-4" />
-							</div>
-							<span className="text-lg font-semibold">
-								Kollox FM
-							</span>
+						<div className="mb-4 flex items-baseline gap-2">
+							<SiteLogo className="h-5 w-auto shrink-0" />
+							<span className="text-lg font-bold">Kollox FM</span>
 						</div>
 						<p className="text-muted-foreground mb-4 max-w-md text-sm">
 							Kollox FM is a modern platform for discovering and
