@@ -3,6 +3,7 @@ import { Globe, Headphones, Shield, Users } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { SiteLogo } from "@/components/icons/site-logo";
+import { LogoCross } from "@/components/illustrations/logo-cross";
 
 export const metadata: Metadata = {
 	title: "About",
@@ -123,6 +124,17 @@ export default function About() {
 							<b>Copyright-Respecting.</b> Station logos, names,
 							and streams are owned by their original
 							broadcasters. Kollox FM does not claim ownership.
+						</p>
+					</div>
+				</section>
+
+				<section className="space-y-6">
+					<h2 className="text-2xl font-semibold">Logo</h2>
+					<div className="bg-card flex flex-col items-center gap-6 rounded-lg border p-6 sm:flex-row sm:gap-8">
+						<LogoCross className="h-32 w-auto shrink-0" />
+						<p className="text-muted-foreground text-center text-base leading-relaxed sm:text-left">
+							Four audio level bars, each ending in the
+							swallowtail of the Maltese cross.
 						</p>
 					</div>
 				</section>
