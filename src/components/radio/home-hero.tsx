@@ -62,10 +62,10 @@ export function HomeHero({ isFavourite, onToggleFavourite }: HomeHeroProps) {
 					/>
 				) : (
 					<div className="text-muted-foreground relative hidden min-w-0 flex-1 md:block">
-						<p className="text-foreground text-[15px] font-semibold">
+						<p className="text-foreground text-base font-semibold">
 							Nothing playing
 						</p>
-						<p className="text-[13px]">
+						<p className="text-sm">
 							Pick a station below to start listening.
 						</p>
 					</div>
@@ -152,7 +152,7 @@ function NowPlaying({
 					text={currentSong ? currentSong.toLowerCase() : station.name} // prettier-ignore
 					className="text-xl font-bold tracking-tight capitalize"
 				/>
-				<p className="text-muted-foreground truncate text-[13px]">
+				<p className="text-muted-foreground truncate text-sm">
 					{currentSong
 						? `${station.name} · ${station.location}`
 						: station.location}

@@ -32,6 +32,14 @@ const DESIGN_RULES = {
 		String.raw`${CLASS_START}(?:bg-(?:black|white)|text-black)(?![\w\x2F-])`,
 		"Opaque black/white does not follow the theme (DESIGN.md > Colour).",
 	],
+	"type-arbitrary": [
+		String.raw`${CLASS_START}text-\[(?:length:)?[\d.]`,
+		"Arbitrary font size. Use the type scale (DESIGN.md > Typography).",
+	],
+	"type-display": [
+		String.raw`${CLASS_START}text-[6-9]xl${CLASS_END}`,
+		"Display size is reserved for the 404 numerals (DESIGN.md > Typography).",
+	],
 };
 
 const designRules = (...skippedIds) => [
@@ -61,6 +69,10 @@ const eslintConfig = [
 		// Its `#ccc` and `#fff` are selectors that match the strokes Recharts writes inline
 		files: ["src/components/ui/chart.tsx"],
 		rules: { "no-restricted-syntax": designRules("color-literal") },
+	},
+	{
+		files: ["src/app/not-found.tsx"],
+		rules: { "no-restricted-syntax": designRules("type-display") },
 	},
 ];
 
