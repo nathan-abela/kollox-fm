@@ -120,7 +120,7 @@ export function RadioStationCard({
 											role="img"
 											aria-label="Live song information available"
 											className={cn(
-												"text-purple-500",
+												"text-metadata",
 												station.fmFrequency && "border-border border-l pl-1.5" // prettier-ignore
 											)}
 										>

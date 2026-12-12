@@ -20,6 +20,7 @@
 	--color-destructive: var(--destructive);
 	--color-live: var(--live);
 	--color-favourite: var(--favourite);
+	--color-metadata: var(--metadata);
 	--color-rank-1: var(--rank-1);
 	--color-rank-2: var(--rank-2);
 	--color-rank-3: var(--rank-3);
@@ -51,7 +52,8 @@
  * monochrome and lets that artwork carry the colour. `--primary` is the
  * foreground colour, which means saturation on screen is reserved for
  * meaning: the playing state (`--live`), the destructive action, the
- * favourite heart (`--favourite`) and survey ranks (`--rank-*`).
+ * favourite heart (`--favourite`), live song info (`--metadata`) and
+ * survey ranks (`--rank-*`).
  *
  * Chroma is kept far lower than the shadcn default (0.004-0.012 rather
  * than ~0.042) so the greys read as true neutrals rather than blue-grey.
@@ -79,6 +81,7 @@
 	--destructive: oklch(0.577 0.245 27.325);
 	--live: oklch(0.527 0.154 150.069);
 	--favourite: oklch(0.637 0.237 25.331);
+	--metadata: oklch(0.627 0.265 303.9);
 	--rank-1: oklch(0.681 0.162 75.834);
 	--rank-2: oklch(0.446 0.043 257.281);
 	--rank-3: oklch(0.555 0.163 48.998);

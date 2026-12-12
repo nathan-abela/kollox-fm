@@ -228,7 +228,7 @@ export default function StationPage() {
 
 								{isCurrentStation && currentSong && (
 									<div className="mt-2 flex items-center gap-1.5 text-sm">
-										<Music2 className="h-4 w-4 shrink-0 text-purple-500" />
+										<Music2 className="text-metadata h-4 w-4 shrink-0" />
 										<ScrollingText
 											text={currentSong.toLowerCase()}
 											className="capitalize"
