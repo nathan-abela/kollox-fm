@@ -11,6 +11,8 @@ const compat = new FlatCompat({
 
 const CLASS_START = String.raw`(?:^|[\s:!])`;
 const CLASS_END = String.raw`(?![\w-])`;
+const PALETTE_HUES =
+	"slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
 
 // Each entry is [pattern, message]. DESIGN.md holds the rule behind each one.
 const DESIGN_RULES = {
@@ -21,6 +23,14 @@ const DESIGN_RULES = {
 	"z-index": [
 		String.raw`${CLASS_START}-?z-(?!(?:0|10|40|50)${CLASS_END})`,
 		"Off-scale z-index. Use z-10, z-40 or z-50 (DESIGN.md > Layering).",
+	],
+	palette: [
+		String.raw`${CLASS_START}-?[a-z-]+-(?:${PALETTE_HUES})-(?:50|[1-9]00|950)${CLASS_END}`,
+		"Raw palette class. Use a semantic token (DESIGN.md > Colour).",
+	],
+	"opaque-black-white": [
+		String.raw`${CLASS_START}(?:bg-(?:black|white)|text-black)(?![\w\x2F-])`,
+		"Opaque black/white does not follow the theme (DESIGN.md > Colour).",
 	],
 };
 
