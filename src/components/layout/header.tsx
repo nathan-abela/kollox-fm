@@ -33,6 +33,10 @@ export function Header() {
 	const { searchTerm, setSearchTerm, clearFilters } = useStationFilters();
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 
+	// Below md a term keeps the field over the header on the homepage, so a filtered list always shows why
+	const showMobileSearch =
+		isSearchOpen || (pathname === "/" && searchTerm !== "");
+
 	const handleHomeClick = () => {
 		if (pathname === "/") clearFilters();
 	};
@@ -116,14 +120,14 @@ export function Header() {
 
 				<ThemeToggle />
 
-				{isSearchOpen && (
+				{showMobileSearch && (
 					<div className="bg-background absolute inset-0 z-10 flex items-center gap-2 px-4 md:hidden">
 						<div className="relative flex-1">
 							<Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
-							{/* Enter keeps the term and closes, Escape or the X clears it. The browser's own clear button is hidden. */}
+							{/* Enter keeps the term and dismisses the keyboard, Escape or the X clears it. The browser's own clear button is hidden. */}
 							<Input
 								type="search"
-								autoFocus
+								autoFocus={isSearchOpen}
 								enterKeyHint="search"
 								placeholder="Search station, locality or genre"
 								aria-label="Search stations"
@@ -131,11 +135,11 @@ export function Header() {
 								onChange={(e) =>
 									handleSearchChange(e.target.value)
 								}
+								onFocus={() => setIsSearchOpen(true)}
+								onBlur={closeSearch}
 								onKeyDown={(e) => {
-									if (e.key === "Enter") {
+									if (e.key === "Enter")
 										e.currentTarget.blur();
-										closeSearch();
-									}
 									if (e.key === "Escape")
 										clearAndCloseSearch();
 								}}
