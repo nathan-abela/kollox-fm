@@ -78,7 +78,7 @@ export function Footer() {
 						<h3 className="mb-3 font-semibold">Legal</h3>
 						<ul className="space-y-2 text-sm">
 							<li className="flex items-center gap-2">
-								<Shield className="h-3 w-3 text-green-500" />
+								<Shield className="text-muted-foreground h-3 w-3" />
 								<span className="text-muted-foreground">
 									Copyright Compliant
 								</span>

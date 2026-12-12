@@ -214,7 +214,7 @@ export default function StationPage() {
 										>
 											{/* prettier-ignore */}
 											<Link href={`/survey-results/${latestSurveyYear}`}>
-												<Trophy className="h-4 w-4 text-yellow-500" />
+												<Trophy className="text-rank-1 h-4 w-4" />
 												<span className="hidden sm:inline">
 													#{latestSurveyRank} in {latestSurveyYear} Audience Survey
 												</span>
