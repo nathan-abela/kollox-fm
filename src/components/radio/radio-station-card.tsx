@@ -95,10 +95,7 @@ export function RadioStationCard({
 
 				<div className="absolute top-2 right-2 z-10 flex flex-col items-end gap-2">
 					{station.featuredOrder !== undefined && (
-						<Badge
-							variant="secondary"
-							className="flex items-center gap-1 bg-yellow-500 font-semibold text-black shadow-lg dark:bg-yellow-400"
-						>
+						<Badge className="font-semibold shadow-md">
 							<Pin className="rotate-45 fill-current" />
 							Featured
 						</Badge>
@@ -107,7 +104,7 @@ export function RadioStationCard({
 					{(station.fmFrequency || station.metadata?.isEnabled) && (
 						<Badge
 							variant="secondary"
-							className="gap-1.5 font-medium shadow-md backdrop-blur-sm dark:bg-black/70"
+							className="dark:bg-background/70 gap-1.5 font-medium shadow-md backdrop-blur-sm"
 						>
 							{station.fmFrequency && (
 								<span>{station.fmFrequency} FM</span>
