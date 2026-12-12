@@ -18,6 +18,11 @@
 	--color-input: var(--input);
 	--color-border: var(--border);
 	--color-destructive: var(--destructive);
+	--color-live: var(--live);
+	--color-favourite: var(--favourite);
+	--color-rank-1: var(--rank-1);
+	--color-rank-2: var(--rank-2);
+	--color-rank-3: var(--rank-3);
 	--color-accent-foreground: var(--accent-foreground);
 	--color-accent: var(--accent);
 	--color-muted-foreground: var(--muted-foreground);
@@ -45,15 +50,15 @@
  * The station grid is a wall of third-party logos, so the chrome stays
  * monochrome and lets that artwork carry the colour. `--primary` is the
  * foreground colour, which means saturation on screen is reserved for
- * meaning: the playing state, the destructive action, the favourite
- * heart, live metadata.
+ * meaning: the playing state (`--live`), the destructive action, the
+ * favourite heart (`--favourite`) and survey ranks (`--rank-*`).
  *
  * Chroma is kept far lower than the shadcn default (0.004-0.012 rather
  * than ~0.042) so the greys read as true neutrals rather than blue-grey.
  * `--accent` is the neutral hover surface shadcn components expect.
  *
- * Radius 0.5rem -> 8px controls (`rounded-lg`) and 12px tiles
- * (`rounded-xl`).
+ * Radius 0.5rem -> 6px controls (`rounded-md`), 8px tiles and panels
+ * (`rounded-lg`) and 12px cards (`rounded-xl`).
  */
 :root {
 	--radius: 0.5rem;
@@ -72,6 +77,11 @@
 	--accent: oklch(0.92 0.008 265);
 	--accent-foreground: oklch(0.203 0.01 265);
 	--destructive: oklch(0.577 0.245 27.325);
+	--live: oklch(0.527 0.154 150.069);
+	--favourite: oklch(0.637 0.237 25.331);
+	--rank-1: oklch(0.681 0.162 75.834);
+	--rank-2: oklch(0.446 0.043 257.281);
+	--rank-3: oklch(0.555 0.163 48.998);
 	--border: oklch(0.905 0.008 265);
 	--input: oklch(0.905 0.008 265);
 	--ring: oklch(0.518 0.012 265);
@@ -105,6 +115,10 @@
 	--accent: oklch(0.27 0.01 265);
 	--accent-foreground: oklch(0.953 0.005 265);
 	--destructive: oklch(0.637 0.21 28.542);
+	--live: oklch(0.723 0.219 149.579);
+	--rank-1: oklch(0.852 0.199 91.936);
+	--rank-2: oklch(0.704 0.04 256.788);
+	--rank-3: oklch(0.769 0.188 70.08);
 	--border: oklch(0.29 0.011 265);
 	--input: oklch(0.29 0.011 265);
 	--ring: oklch(0.637 0.008 265);
