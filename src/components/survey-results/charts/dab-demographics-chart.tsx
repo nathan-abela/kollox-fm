@@ -99,7 +99,7 @@ export function DabDemographicsChart({
 			className="grid grid-cols-1 gap-6"
 		>
 			{/* Age Demographics */}
-			<Card className="rounded-2xl shadow-md">
+			<Card>
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 						<Users className="text-muted-foreground h-5 w-5" />
@@ -183,7 +183,7 @@ export function DabDemographicsChart({
 			</Card>
 
 			{/* Gender Demographics */}
-			<Card className="rounded-2xl shadow-md">
+			<Card>
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 						<Users className="text-muted-foreground h-5 w-5" />

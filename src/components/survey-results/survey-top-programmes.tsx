@@ -24,7 +24,7 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 			data-slot="survey-top-programmes"
 			className="grid grid-cols-1 gap-6 md:grid-cols-4"
 		>
-			<Card className="rounded-2xl shadow-md md:col-span-3">
+			<Card className="md:col-span-3">
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 						<TrendingUp className="text-muted-foreground h-5 w-5" />
@@ -75,7 +75,7 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 			</Card>
 
 			{noPreferredProgramme && (
-				<Card className="flex items-center justify-center rounded-2xl shadow-md">
+				<Card className="flex items-center justify-center">
 					<CardContent className="flex flex-col items-center justify-center p-8 text-center">
 						<div className="bg-muted/40 mb-4 flex h-16 w-16 items-center justify-center rounded-full shadow-sm">
 							<Users className="text-muted-foreground h-8 w-8" />

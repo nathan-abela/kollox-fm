@@ -66,10 +66,7 @@ export function DabOwnershipOverview({
 	return (
 		<>
 			{/* Ownership Summary */}
-			<Card
-				data-slot="dab-ownership-overview-summary"
-				className="rounded-2xl shadow-md"
-			>
+			<Card data-slot="dab-ownership-overview-summary">
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 						<Radio className="text-muted-foreground h-5 w-5" />
@@ -99,7 +96,7 @@ export function DabOwnershipOverview({
 				className="grid grid-cols-1 gap-6 lg:grid-cols-2"
 			>
 				{/* Pie Chart */}
-				<Card className="rounded-2xl shadow-md">
+				<Card>
 					<CardHeader>
 						<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 							<ChartPie className="text-muted-foreground h-5 w-5" />
@@ -204,7 +201,7 @@ export function DabOwnershipOverview({
 				</Card>
 
 				{/* Usage Details List */}
-				<Card className="rounded-2xl shadow-md">
+				<Card>
 					<CardHeader>
 						<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 							<Radio className="text-muted-foreground h-5 w-5" />

@@ -40,6 +40,14 @@ const DESIGN_RULES = {
 		String.raw`${CLASS_START}text-[6-9]xl${CLASS_END}`,
 		"Display size is reserved for the 404 numerals (DESIGN.md > Typography).",
 	],
+	radius: [
+		String.raw`${CLASS_START}rounded(?:-[trblse]{1,2})?(?:${CLASS_END}|-[2-4]xl${CLASS_END}|-\[[\d.]+(?:px|rem|em)\])`,
+		"Off-scale radius. Use rounded-xs/sm/md/lg/xl/full (DESIGN.md > Radius).",
+	],
+	shadow: [
+		String.raw`${CLASS_START}shadow(?:${CLASS_END}|-(?:2xs|lg|2xl|inner)${CLASS_END}|-\[)`,
+		"Off-scale shadow. Use shadow-xs/sm/md/xl (DESIGN.md > Elevation).",
+	],
 };
 
 const designRules = (...skippedIds) => [

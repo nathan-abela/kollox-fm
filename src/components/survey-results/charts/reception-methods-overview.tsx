@@ -71,7 +71,7 @@ export function ReceptionMethodsOverview({ survey }: { survey: Survey }) {
 			className="grid grid-cols-1 gap-6 lg:grid-cols-2"
 		>
 			{/* Pie Chart */}
-			<Card className="rounded-2xl shadow-md">
+			<Card>
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 						<ChartPie className="text-muted-foreground h-5 w-5" />
@@ -166,7 +166,7 @@ export function ReceptionMethodsOverview({ survey }: { survey: Survey }) {
 			</Card>
 
 			{/* Reception Method Details List */}
-			<Card className="rounded-2xl shadow-md">
+			<Card>
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 						<Radio className="text-muted-foreground h-5 w-5" />

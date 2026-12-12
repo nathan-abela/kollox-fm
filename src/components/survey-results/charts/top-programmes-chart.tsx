@@ -81,10 +81,7 @@ export function TopProgrammesChart({ survey }: { survey: Survey }) {
 	}, [survey]);
 
 	return (
-		<Card
-			data-slot="top-programmes-chart"
-			className="rounded-2xl shadow-md"
-		>
+		<Card data-slot="top-programmes-chart">
 			<CardHeader>
 				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 					<Mic2 className="text-muted-foreground h-5 w-5" />

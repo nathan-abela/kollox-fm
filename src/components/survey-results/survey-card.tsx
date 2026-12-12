@@ -58,7 +58,7 @@ export function SurveyCard({ survey, isLatest }: SurveyCardProps) {
 			className="group block transition-all duration-200 hover:scale-[1.01]"
 		>
 			<Card
-				className={`relative h-full overflow-hidden transition-all duration-200 hover:shadow-lg ${
+				className={`relative h-full overflow-hidden transition-all duration-200 hover:shadow-md ${
 					isLatest
 						? "border-primary/30 ring-primary/20 ring-1"
 						: "border-border hover:border-primary/30 shadow-sm"
