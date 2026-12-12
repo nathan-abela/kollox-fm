@@ -316,7 +316,7 @@ export default function StationPage() {
 												<Heart
 													className={
 														favourited
-															? "h-5 w-5 fill-current text-red-500"
+															? "text-favourite h-5 w-5 fill-current"
 															: "h-5 w-5"
 													}
 												/>

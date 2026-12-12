@@ -185,8 +185,8 @@ export function RadioStationCard({
 								className={cn(
 									"shrink-0 cursor-pointer transition-colors duration-200",
 									isFavourite
-										? "text-red-500"
-										: "text-gray-400 hover:text-red-500"
+										? "text-favourite"
+										: "text-muted-foreground hover:text-favourite"
 								)}
 							>
 								<Heart

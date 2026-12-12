@@ -137,13 +137,13 @@ function NowPlaying({
 				<div
 					className={cn(
 						"flex items-center gap-2 text-xs font-medium whitespace-nowrap",
-						isLive ? "text-green-500" : "text-muted-foreground"
+						isLive ? "text-live" : "text-muted-foreground"
 					)}
 				>
 					<span
 						className={cn(
 							"h-2 w-2 rounded-full",
-							isLive ? "bg-green-500" : "bg-muted-foreground/60"
+							isLive ? "bg-live" : "bg-muted-foreground/60"
 						)}
 					/>
 					{status}
@@ -177,7 +177,7 @@ function NowPlaying({
 							<Heart
 								className={cn(
 									"h-4 w-4",
-									isFavourite && "fill-current text-red-500"
+									isFavourite && "text-favourite fill-current"
 								)}
 							/>
 						</Button>
