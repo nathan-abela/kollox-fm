@@ -78,7 +78,7 @@ export function NowPlayingDesktop({
 					<StationArtwork
 						station={station}
 						cover={currentCover}
-						className="size-56 rounded-2xl shadow-2xl lg:size-72 xl:size-80"
+						className="size-56 rounded-xl shadow-xl lg:size-72 xl:size-80"
 						iconClassName="size-12"
 					/>
 					<div className="flex min-w-0 flex-col items-start gap-6">

@@ -72,7 +72,7 @@ export default function NotFound() {
 
 				{/* Action Cards */}
 				<div className="mx-auto my-8 grid max-w-2xl gap-4 md:my-12 md:grid-cols-2">
-					<Card className="p-0 transition-shadow hover:shadow-lg">
+					<Card className="p-0 transition-shadow hover:shadow-md">
 						<CardContent className="px-4 py-6 md:px-6">
 							<div className="mb-4 flex items-center justify-center gap-2">
 								<Home className="text-primary h-5 w-5" />
@@ -93,7 +93,7 @@ export default function NotFound() {
 						</CardContent>
 					</Card>
 
-					<Card className="p-0 transition-shadow hover:shadow-lg">
+					<Card className="p-0 transition-shadow hover:shadow-md">
 						<CardContent className="px-4 py-6 md:px-6">
 							<div className="mb-4 flex items-center justify-center gap-2">
 								<Search className="text-primary h-5 w-5" />

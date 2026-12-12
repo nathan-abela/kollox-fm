@@ -172,7 +172,7 @@ export default function StationPage() {
 					{/* Below sm: a two-column grid, artwork beside the title block with full-width rows under them. From sm: one flex row. */}
 					<div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:flex sm:gap-6">
 						{/* Station Image */}
-						<div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl shadow-2xl sm:h-48 sm:w-48">
+						<div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl shadow-xl sm:h-48 sm:w-48">
 							{imageError ? (
 								<div className="bg-muted text-muted-foreground flex h-full w-full items-center justify-center">
 									<RadioTower className="h-16 w-16" />
