@@ -203,7 +203,7 @@ export function DailyAudienceChart({
 					Daily Audience by Station
 					<Badge
 						variant="outline"
-						className="border-none bg-green-500/10 text-green-500 sm:ml-2"
+						className="bg-muted text-muted-foreground border-none sm:ml-2"
 					>
 						<TrendingUp className="h-4 w-4" />
 						<span>Top {selectedLabels.length} shown</span>

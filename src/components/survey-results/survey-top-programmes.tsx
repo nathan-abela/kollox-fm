@@ -41,10 +41,10 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 							<div
 								className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg font-bold ${
 									index === 0
-										? "bg-yellow-500/20 text-yellow-600 dark:bg-yellow-500/30 dark:text-yellow-400"
+										? "bg-rank-1/20 text-rank-1"
 										: index === 1
-											? "bg-slate-400/20 text-slate-600 dark:bg-slate-400/30 dark:text-slate-400"
-											: "bg-amber-600/20 text-amber-700 dark:bg-amber-600/30 dark:text-amber-500"
+											? "bg-rank-2/20 text-rank-2"
+											: "bg-rank-3/20 text-rank-3"
 								}`}
 							>
 								{index + 1}
