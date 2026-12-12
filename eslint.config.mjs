@@ -9,10 +9,49 @@ const compat = new FlatCompat({
 	baseDirectory: __dirname,
 });
 
+const CLASS_START = String.raw`(?:^|[\s:!])`;
+const CLASS_END = String.raw`(?![\w-])`;
+
+// Each entry is [pattern, message]. DESIGN.md holds the rule behind each one.
+const DESIGN_RULES = {
+	"color-literal": [
+		String.raw`#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})${CLASS_END}|\b(?:rgba?|hsla?|oklch|oklab)\(`,
+		"Hardcoded colour. Use a token from globals.css (DESIGN.md > Colour).",
+	],
+	"z-index": [
+		String.raw`${CLASS_START}-?z-(?!(?:0|10|40|50)${CLASS_END})`,
+		"Off-scale z-index. Use z-10, z-40 or z-50 (DESIGN.md > Layering).",
+	],
+};
+
+const designRules = (...skippedIds) => [
+	"error",
+	...Object.entries(DESIGN_RULES)
+		.filter(([id]) => !skippedIds.includes(id))
+		.map(([, [pattern, message]]) => ({
+			selector: `:matches(Literal[value=/${pattern}/], TemplateElement[value.raw=/${pattern}/])`,
+			message,
+		})),
+];
+
 const eslintConfig = [
 	...compat.config({
 		extends: ["next/core-web-vitals", "next/typescript"],
 	}),
+	{
+		files: ["src/app/**/*.{ts,tsx}", "src/components/**/*.{ts,tsx}"],
+		ignores: [
+			"src/components/illustrations/**",
+			"src/app/og/**",
+			"src/app/og.png/**",
+		],
+		rules: { "no-restricted-syntax": designRules() },
+	},
+	{
+		// Its `#ccc` and `#fff` are selectors that match the strokes Recharts writes inline
+		files: ["src/components/ui/chart.tsx"],
+		rules: { "no-restricted-syntax": designRules("color-literal") },
+	},
 ];
 
 export default eslintConfig;
