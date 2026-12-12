@@ -74,19 +74,25 @@ function EmptyState({
 	onAction,
 }: {
 	title: string;
-	description: string;
+	description?: string;
 	actionLabel: string;
 	onAction: () => void;
 }) {
 	return (
-		<div className="flex flex-col items-center justify-center rounded-xl border border-dashed py-14 text-center">
-			<h3 className="mb-1.5 text-lg font-semibold">{title}</h3>
-			<p className="text-muted-foreground mb-5 text-sm">{description}</p>
+		<div className="flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-14 text-center">
+			<h3 className="max-w-full text-lg font-semibold break-words">
+				{title}
+			</h3>
+			{description && (
+				<p className="text-muted-foreground mt-1.5 text-sm">
+					{description}
+				</p>
+			)}
 			<Button
 				variant="outline"
 				size="sm"
 				onClick={onAction}
-				className="cursor-pointer"
+				className="mt-5 cursor-pointer"
 			>
 				{actionLabel}
 			</Button>
@@ -97,11 +103,13 @@ function EmptyState({
 export default function Home() {
 	const [view, setView] = useState<ViewOption>("all");
 	const [sortBy, setSortBy] = useState<SortOption>("popularity");
-	const [selectedGenre, setSelectedGenre] = useState<string | null>(null);
 
 	// Search term shared with the header search input, debounced to avoid frequent ui changes
-	const { searchTerm } = useStationFilters();
+	const { searchTerm, selectedGenre, setSearchTerm, setSelectedGenre } =
+		useStationFilters();
 	const debouncedSearchTerm = useDebounce(searchTerm, 50);
+	// A cleared search applies at once, so its results never linger under the next filter
+	const activeTerm = searchTerm.trim() ? debouncedSearchTerm.trim() : "";
 
 	// Favourite stations persisted to localStorage
 	const { favourites, isFavourite, toggleFavourite } = useFavourites();
@@ -127,7 +135,7 @@ export default function Home() {
 			list = list.filter((s) => s.genres?.includes(selectedGenre));
 		}
 
-		const term = debouncedSearchTerm.trim().toLowerCase();
+		const term = activeTerm.toLowerCase();
 		if (term) {
 			list = list.filter(
 				(s) =>
@@ -147,14 +155,7 @@ export default function Home() {
 			.filter((s) => s.featuredOrder === undefined)
 			.sort(sortComparators[sortBy]);
 		return [...featured, ...standard];
-	}, [
-		view,
-		favourites,
-		recentlyPlayed,
-		selectedGenre,
-		debouncedSearchTerm,
-		sortBy,
-	]);
+	}, [view, favourites, recentlyPlayed, selectedGenre, activeTerm, sortBy]);
 
 	useSearchTracking(searchTerm, visibleStations.length);
 
@@ -220,6 +221,18 @@ export default function Home() {
 					description="Start listening and stations will appear here."
 					actionLabel="Browse stations"
 					onAction={() => setView("all")}
+				/>
+			) : visibleStations.length === 0 && activeTerm ? (
+				<EmptyState
+					title={`No stations match “${activeTerm}”`}
+					actionLabel="Clear search"
+					onAction={() => setSearchTerm("")}
+				/>
+			) : visibleStations.length === 0 && selectedGenre ? (
+				<EmptyState
+					title={`No ${selectedGenre} stations in ${viewTitles[view]}`}
+					actionLabel="Clear genre"
+					onAction={() => setSelectedGenre(null)}
 				/>
 			) : (
 				<Suspense fallback={<SkeletonStation />}>

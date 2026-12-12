@@ -30,8 +30,12 @@ const navLinks = [
 export function Header() {
 	const pathname = usePathname();
 	const router = useRouter();
-	const { searchTerm, setSearchTerm } = useStationFilters();
+	const { searchTerm, setSearchTerm, clearFilters } = useStationFilters();
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+	const handleHomeClick = () => {
+		if (pathname === "/") clearFilters();
+	};
 
 	const handleSearchChange = (value: string) => {
 		setSearchTerm(value);
@@ -49,7 +53,11 @@ export function Header() {
 	return (
 		<header className="bg-background sticky top-0 z-40 w-full border-b">
 			<div className="relative container mx-auto flex h-16 items-center gap-2 px-4 sm:gap-4">
-				<Link href="/" className="shrink-0 text-lg font-bold">
+				<Link
+					href="/"
+					onClick={handleHomeClick}
+					className="shrink-0 text-lg font-bold"
+				>
 					Kollox FM
 				</Link>
 
@@ -63,6 +71,11 @@ export function Header() {
 							<Link
 								key={link.href}
 								href={link.href}
+								onClick={
+									link.href === "/"
+										? handleHomeClick
+										: undefined
+								}
 								aria-current={active ? "page" : undefined}
 								className={cn(
 									"h-9 items-center rounded-md px-2 text-sm font-medium whitespace-nowrap transition-colors sm:px-3",
