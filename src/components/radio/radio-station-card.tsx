@@ -72,7 +72,7 @@ export function RadioStationCard({
 				type="button"
 				onClick={handlePlayClick}
 				aria-label={playLabel}
-				className="bg-muted focus-visible:ring-ring relative block aspect-4/3 w-full cursor-pointer overflow-hidden focus-visible:ring-2 focus-visible:ring-inset"
+				className="bg-muted focus-visible:ring-ring relative block aspect-4/3 w-full cursor-pointer overflow-hidden transition-[scale] focus-visible:ring-2 focus-visible:ring-inset active:scale-[0.98]"
 			>
 				{imageError ? (
 					<div className="text-muted-foreground flex h-full w-full flex-col items-center justify-center gap-1">
