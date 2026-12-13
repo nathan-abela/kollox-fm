@@ -6,6 +6,7 @@ import { basePath, siteUrl } from "@/lib/config";
 import { AudioPlayerProvider } from "@/lib/hooks/audio-player";
 import { StationFiltersProvider } from "@/lib/hooks/station-filters";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { BreakpointIndicator } from "@/components/breakpoint-indicator";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -68,11 +69,13 @@ export default function RootLayout({
 				>
 					<StationFiltersProvider>
 						<AudioPlayerProvider>
-							<Header />
-							<main className="flex-grow">{children}</main>
-							<PostHogAnalytics />
-							<Footer />
-							<PlayerBar />
+							<TooltipProvider>
+								<Header />
+								<main className="flex-grow">{children}</main>
+								<PostHogAnalytics />
+								<Footer />
+								<PlayerBar />
+							</TooltipProvider>
 						</AudioPlayerProvider>
 					</StationFiltersProvider>
 					<Toaster

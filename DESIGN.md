@@ -104,6 +104,7 @@ When to animate:
 - Things used many times a session (play, favourite, filter chips) get feedback only, not an entrance.
 - An entrance starts at 95% scale with opacity, never from nothing, and grows from its trigger, as the select and tooltip do.
 - A button, chip, segment or tile shrinks slightly while pressed, so a tap gets an answer at once: `active:scale-[0.97]`, or `0.98` on something as large as a station card.
+- A tooltip waits 200ms before it opens, long enough that passing over a control does not flash one. While one is open, the next opens at once with no animation.
 
 How to write it:
 
