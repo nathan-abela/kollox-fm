@@ -67,12 +67,12 @@ export function RadioStationCard({
 				: `Play ${station.name}`;
 
 	return (
-		<Card className="group gap-0 overflow-hidden py-0 transition-shadow duration-300 hover:shadow-md">
+		<Card className="group gap-0 overflow-hidden py-0 transition-[box-shadow,scale] duration-300 hover:shadow-md has-[>button:active]:scale-[0.98] has-[>button:active]:duration-150">
 			<button
 				type="button"
 				onClick={handlePlayClick}
 				aria-label={playLabel}
-				className="bg-muted focus-visible:ring-ring relative block aspect-4/3 w-full cursor-pointer overflow-hidden transition-[scale] focus-visible:ring-2 focus-visible:ring-inset active:scale-[0.98]"
+				className="bg-muted focus-visible:ring-ring relative block aspect-4/3 w-full cursor-pointer overflow-hidden focus-visible:ring-2 focus-visible:ring-inset"
 			>
 				{imageError ? (
 					<div className="text-muted-foreground flex h-full w-full flex-col items-center justify-center gap-1">
