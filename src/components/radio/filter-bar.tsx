@@ -105,7 +105,7 @@ export function FilterBar({
 							aria-pressed={isActive}
 							onClick={() => onGenreChange(isActive ? null : genre)} // prettier-ignore
 							className={cn(
-								"shrink-0 cursor-pointer rounded-md border px-3 py-1 text-xs whitespace-nowrap transition-colors",
+								"shrink-0 cursor-pointer rounded-md border px-3 py-1 text-xs whitespace-nowrap transition-[color,background-color,border-color,scale] active:scale-[0.97]",
 								isActive
 									? "bg-primary border-primary text-primary-foreground"
 									: "text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground"

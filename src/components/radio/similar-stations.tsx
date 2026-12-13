@@ -33,7 +33,7 @@ export function SimilarStations({
 							type="button"
 							onClick={() => onPick(s)}
 							aria-label={`Play ${s.name}`}
-							className="bg-card/60 hover:bg-accent focus-visible:ring-ring/50 flex w-full cursor-pointer flex-col items-center gap-2 rounded-lg border p-2 text-center transition-[color,background-color,transform] outline-none focus-visible:ring-[3px] active:scale-[0.97] md:flex-row md:gap-3 md:text-left"
+							className="bg-card/60 hover:bg-accent focus-visible:ring-ring/50 flex w-full cursor-pointer flex-col items-center gap-2 rounded-lg border p-2 text-center transition-[color,background-color,scale] outline-none focus-visible:ring-[3px] active:scale-[0.97] md:flex-row md:gap-3 md:text-left"
 						>
 							<StationArtwork
 								station={s}

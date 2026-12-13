@@ -142,10 +142,7 @@ export function StationDemographicsHeatmapChart({
 	}, [survey]);
 
 	return (
-		<Card
-			data-slot="station-demographics-heatmap-chart"
-			className="rounded-2xl shadow-md"
-		>
+		<Card data-slot="station-demographics-heatmap-chart">
 			<CardHeader>
 				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 					<Radio className="text-muted-foreground h-5 w-5" />
@@ -218,7 +215,7 @@ export function StationDemographicsHeatmapChart({
 											// prettier-ignore
 											<div
 												key={demo.age}
-												className="cursor-pointer rounded-lg border transition-all duration-200"
+												className="cursor-pointer rounded-lg border transition-[filter,opacity,transform] duration-200"
 												style={{
 													backgroundColor: getHeatmapColor(intensity),
 													filter: isHovered ? "saturate(1.3) " : "none", // Increase saturation on hover

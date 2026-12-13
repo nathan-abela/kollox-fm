@@ -33,7 +33,7 @@ export function FavouriteButton({
 			<Heart
 				className={cn(
 					"size-5",
-					favourited && "fill-current text-red-500"
+					favourited && "text-favourite fill-current"
 				)}
 			/>
 			{label && (favourited ? "Favourited" : "Favourite")}

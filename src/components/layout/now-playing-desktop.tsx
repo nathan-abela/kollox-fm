@@ -53,7 +53,7 @@ export function NowPlayingDesktop({
 		<>
 			<StationBackdrop station={station} className="h-full" />
 
-			<div className="relative flex h-full flex-col overflow-y-auto px-8 pt-5 pb-8 lg:px-14">
+			<div className="relative flex h-full flex-col overflow-y-auto px-8 pt-6 pb-8 lg:px-12">
 				<div className="flex h-10 shrink-0 items-center gap-4">
 					<Link
 						href="/"
@@ -74,11 +74,11 @@ export function NowPlayingDesktop({
 					</DrawerClose>
 				</div>
 
-				<div className="container mx-auto grid flex-1 content-center items-center gap-10 px-4 py-8 md:grid-cols-[auto_minmax(0,1fr)] lg:gap-14 lg:px-10 xl:grid-cols-[auto_minmax(0,1fr)_18rem] xl:gap-12 xl:px-4">
+				<div className="container mx-auto grid flex-1 content-center items-center gap-8 px-4 py-8 md:grid-cols-[auto_minmax(0,1fr)] lg:gap-12 lg:px-8 xl:grid-cols-[auto_minmax(0,1fr)_18rem] xl:px-4">
 					<StationArtwork
 						station={station}
 						cover={currentCover}
-						className="size-56 rounded-2xl shadow-2xl lg:size-72 xl:size-80"
+						className="size-56 rounded-xl shadow-xl lg:size-72 xl:size-80"
 						iconClassName="size-12"
 					/>
 					<div className="flex min-w-0 flex-col items-start gap-6">

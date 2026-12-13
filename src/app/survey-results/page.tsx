@@ -23,7 +23,7 @@ export default function SurveyResults() {
 			<SurveyHero latestSurveyId={latestSurvey?.meta.id} />
 
 			<div className="container mx-auto px-4 pb-12">
-				<div className="mb-10">
+				<div className="mb-8">
 					<h2 className="mb-3 text-2xl font-bold">
 						Available Surveys
 					</h2>

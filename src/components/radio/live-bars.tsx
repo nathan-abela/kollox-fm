@@ -42,7 +42,7 @@ export function LiveBars({
 						key={i}
 						data-live-bar
 						className={cn(
-							"h-full w-1 origin-bottom rounded-full bg-green-500 motion-reduce:animate-none! md:w-1.5",
+							"bg-live h-full w-1 origin-bottom rounded-full motion-reduce:animate-none! md:w-1.5",
 							!active && "bg-muted-foreground/30 h-1/4"
 						)}
 						style={

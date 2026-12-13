@@ -55,10 +55,10 @@ export function SurveyCard({ survey, isLatest }: SurveyCardProps) {
 			data-slot="survey-card"
 			key={survey.meta.id}
 			href={`/survey-results/${survey.meta.id}`}
-			className="group block transition-all duration-200 hover:scale-[1.01]"
+			className="group block transition-transform duration-200 hover:scale-[1.01]"
 		>
 			<Card
-				className={`relative h-full overflow-hidden transition-all duration-200 hover:shadow-lg ${
+				className={`relative h-full overflow-hidden transition-[border-color,box-shadow] duration-200 hover:shadow-md ${
 					isLatest
 						? "border-primary/30 ring-primary/20 ring-1"
 						: "border-border hover:border-primary/30 shadow-sm"
@@ -166,7 +166,7 @@ export function SurveyCard({ survey, isLatest }: SurveyCardProps) {
 							{formatDate(survey.meta.publishedAt) ||
 								survey.meta.id}
 						</div>
-						<ArrowRight className="text-muted-foreground group-hover:text-primary h-3.5 w-3.5 transition-all group-hover:translate-x-0.5" />
+						<ArrowRight className="text-muted-foreground group-hover:text-primary h-3.5 w-3.5 transition-[color,translate] group-hover:translate-x-0.5" />
 					</div>
 				</CardContent>
 			</Card>

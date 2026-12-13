@@ -57,7 +57,7 @@ export default function About() {
 					</h2>
 					<div className="grid gap-4 sm:grid-cols-2">
 						<div className="bg-card flex items-start gap-3 rounded-lg border p-4">
-							<Headphones className="text-primary h-7 w-7" />
+							<Headphones className="text-muted-foreground h-7 w-7" />
 							<div>
 								<h3 className="font-medium">
 									Modern Audio Player
@@ -69,7 +69,7 @@ export default function About() {
 							</div>
 						</div>
 						<div className="bg-card flex items-start gap-3 rounded-lg border p-4">
-							<Globe className="h-6 w-6 text-green-500" />
+							<Globe className="text-muted-foreground h-6 w-6" />
 							<div>
 								<h3 className="font-medium">
 									Local-first Directory
@@ -81,7 +81,7 @@ export default function About() {
 							</div>
 						</div>
 						<div className="bg-card flex items-start gap-3 rounded-lg border p-4">
-							<Shield className="h-7 w-7 text-blue-500" />
+							<Shield className="text-muted-foreground h-7 w-7" />
 							<div>
 								<h3 className="font-medium">
 									Respect for Creators
@@ -94,7 +94,7 @@ export default function About() {
 							</div>
 						</div>
 						<div className="bg-card flex items-start gap-3 rounded-lg border p-4">
-							<Users className="h-6 w-6 text-pink-500" />
+							<Users className="text-muted-foreground h-6 w-6" />
 							<div>
 								<h3 className="font-medium">
 									Built for Listeners

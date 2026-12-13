@@ -160,7 +160,7 @@ export default function StationPage() {
 					</div>
 				)}
 
-				<div className="relative container mx-auto px-4 py-5 md:py-10">
+				<div className="relative container mx-auto px-4 py-6 md:py-8">
 					<Link
 						href="/"
 						className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-2 text-sm transition-colors sm:mb-6"
@@ -172,7 +172,7 @@ export default function StationPage() {
 					{/* Below sm: a two-column grid, artwork beside the title block with full-width rows under them. From sm: one flex row. */}
 					<div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:flex sm:gap-6">
 						{/* Station Image */}
-						<div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl shadow-2xl sm:h-48 sm:w-48">
+						<div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl shadow-xl sm:h-48 sm:w-48">
 							{imageError ? (
 								<div className="bg-muted text-muted-foreground flex h-full w-full items-center justify-center">
 									<RadioTower className="h-16 w-16" />
@@ -214,7 +214,7 @@ export default function StationPage() {
 										>
 											{/* prettier-ignore */}
 											<Link href={`/survey-results/${latestSurveyYear}`}>
-												<Trophy className="h-4 w-4 text-yellow-500" />
+												<Trophy className="text-rank-1 h-4 w-4" />
 												<span className="hidden sm:inline">
 													#{latestSurveyRank} in {latestSurveyYear} Audience Survey
 												</span>
@@ -228,7 +228,7 @@ export default function StationPage() {
 
 								{isCurrentStation && currentSong && (
 									<div className="mt-2 flex items-center gap-1.5 text-sm">
-										<Music2 className="h-4 w-4 shrink-0 text-purple-500" />
+										<Music2 className="text-metadata h-4 w-4 shrink-0" />
 										<ScrollingText
 											text={currentSong.toLowerCase()}
 											className="capitalize"
@@ -316,7 +316,7 @@ export default function StationPage() {
 												<Heart
 													className={
 														favourited
-															? "h-5 w-5 fill-current text-red-500"
+															? "text-favourite h-5 w-5 fill-current"
 															: "h-5 w-5"
 													}
 												/>

@@ -67,7 +67,7 @@ export function RadioStationCard({
 				: `Play ${station.name}`;
 
 	return (
-		<Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:shadow-md">
+		<Card className="group gap-0 overflow-hidden py-0 transition-[box-shadow,scale] duration-300 hover:shadow-md has-[>button:active]:scale-[0.98] has-[>button:active]:duration-150">
 			<button
 				type="button"
 				onClick={handlePlayClick}
@@ -88,17 +88,14 @@ export function RadioStationCard({
 						fill
 						priority={priority}
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-						className="object-cover transition-transform duration-500 group-hover:scale-105"
+						className="object-cover transition-transform duration-300 group-hover:scale-105"
 						onError={() => setImageError(true)}
 					/>
 				)}
 
 				<div className="absolute top-2 right-2 z-10 flex flex-col items-end gap-2">
 					{station.featuredOrder !== undefined && (
-						<Badge
-							variant="secondary"
-							className="flex items-center gap-1 bg-yellow-500 font-semibold text-black shadow-lg dark:bg-yellow-400"
-						>
+						<Badge className="bg-featured text-featured-foreground font-semibold shadow-md">
 							<Pin className="rotate-45 fill-current" />
 							Featured
 						</Badge>
@@ -107,7 +104,7 @@ export function RadioStationCard({
 					{(station.fmFrequency || station.metadata?.isEnabled) && (
 						<Badge
 							variant="secondary"
-							className="gap-1.5 font-medium shadow-md backdrop-blur-sm dark:bg-black/70"
+							className="dark:bg-background/70 gap-1.5 font-medium shadow-md backdrop-blur-sm"
 						>
 							{station.fmFrequency && (
 								<span>{station.fmFrequency} FM</span>
@@ -120,7 +117,7 @@ export function RadioStationCard({
 											role="img"
 											aria-label="Live song information available"
 											className={cn(
-												"text-purple-500",
+												"text-metadata",
 												station.fmFrequency && "border-border border-l pl-1.5" // prettier-ignore
 											)}
 										>
@@ -183,10 +180,10 @@ export function RadioStationCard({
 								}
 								onClick={onToggleFavourite}
 								className={cn(
-									"shrink-0 cursor-pointer transition-colors duration-200",
+									"shrink-0 cursor-pointer transition-colors",
 									isFavourite
-										? "text-red-500"
-										: "text-gray-400 hover:text-red-500"
+										? "text-favourite"
+										: "text-muted-foreground hover:text-favourite"
 								)}
 							>
 								<Heart
