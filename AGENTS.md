@@ -43,7 +43,7 @@
 ### Analytics events
 
 - Custom PostHog events go through `captureEvent` in `src/lib/posthog.ts`, which types each event's properties. Outside production it logs `[analytics] <name>` to the console instead of sending.
-- PostHog is on the free plan: add an event only if it informs a decision, one per user action, never per keystroke, poll or timer. Check what autocapture already records first (`docs/analytics-baseline.md`).
+- PostHog is on the free plan: add an event only if it informs a decision, one per user action, never per keystroke, poll or timer. Check what autocapture already records first.
 - Listening events come from `src/lib/hooks/use-listen-tracking.ts`, driven by the audio element's events in `audio-player.tsx`, and are keyed by station `id`:
     - `station_played`: audio became audible (the element's `playing` event, not the click). `resumed` is true when the same station was paused just before.
     - `listen_ended`: the listen stopped, with `seconds` and a `reason` of `pause`, `switch`, `ended`, `error` or `page_hide`. A tab killed without `pagehide` sends none.
@@ -75,7 +75,7 @@
     - The dynamic route `src/app/survey-results/[year]/page.tsx` uses `generateStaticParams()` because the app is statically exported.
     - To add a new survey: 1. Create `src/lib/data/surveys/<year>.ts` matching the `Survey` type from `src/lib/types/survey.ts`. 2. Register it in `src/lib/data/surveys/index.ts` in the `SURVEYS` record. 3. The year string (`meta.id`) becomes the route param (ex. `"2024"` -> `/survey-results/2024`).
 
-## Project-specific conventions
+## Conventions
 
 ### Import & component patterns
 
