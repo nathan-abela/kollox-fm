@@ -48,6 +48,10 @@ const DESIGN_RULES = {
 		String.raw`${CLASS_START}shadow(?:${CLASS_END}|-(?:2xs|lg|2xl|inner)${CLASS_END}|-\[)`,
 		"Off-scale shadow. Use shadow-xs/sm/md/xl (DESIGN.md > Elevation).",
 	],
+	motion: [
+		String.raw`${CLASS_START}(?:transition-all${CLASS_END}|duration-(?!(?:100|150|200|300)${CLASS_END})|ease-\[)`,
+		"Name the transitioned properties and keep durations at 300ms or less (DESIGN.md > Motion).",
+	],
 };
 
 const designRules = (...skippedIds) => [

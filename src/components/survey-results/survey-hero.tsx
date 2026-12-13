@@ -44,7 +44,7 @@ export function SurveyHero({ latestSurveyId }: SurveyHeroProps) {
 							<div className="mt-6 flex justify-center">
 								<Link
 									href={`/survey-results/${latestSurveyId}`}
-									className="group bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition-all hover:gap-3"
+									className="group bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition-[background-color,gap] hover:gap-3"
 								>
 									<Activity className="h-4 w-4" />
 									View Latest Results

@@ -67,7 +67,7 @@ export function RadioStationCard({
 				: `Play ${station.name}`;
 
 	return (
-		<Card className="group gap-0 overflow-hidden py-0 transition-all duration-300 hover:shadow-md">
+		<Card className="group gap-0 overflow-hidden py-0 transition-shadow duration-300 hover:shadow-md">
 			<button
 				type="button"
 				onClick={handlePlayClick}
@@ -88,7 +88,7 @@ export function RadioStationCard({
 						fill
 						priority={priority}
 						sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-						className="object-cover transition-transform duration-500 group-hover:scale-105"
+						className="object-cover transition-transform duration-300 group-hover:scale-105"
 						onError={() => setImageError(true)}
 					/>
 				)}
@@ -180,7 +180,7 @@ export function RadioStationCard({
 								}
 								onClick={onToggleFavourite}
 								className={cn(
-									"shrink-0 cursor-pointer transition-colors duration-200",
+									"shrink-0 cursor-pointer transition-colors",
 									isFavourite
 										? "text-favourite"
 										: "text-muted-foreground hover:text-favourite"

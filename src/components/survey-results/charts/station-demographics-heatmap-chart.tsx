@@ -215,7 +215,7 @@ export function StationDemographicsHeatmapChart({
 											// prettier-ignore
 											<div
 												key={demo.age}
-												className="cursor-pointer rounded-lg border transition-all duration-200"
+												className="cursor-pointer rounded-lg border transition-[filter,opacity,transform] duration-200"
 												style={{
 													backgroundColor: getHeatmapColor(intensity),
 													filter: isHovered ? "saturate(1.3) " : "none", // Increase saturation on hover
