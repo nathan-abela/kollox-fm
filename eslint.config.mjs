@@ -49,8 +49,8 @@ const DESIGN_RULES = {
 		"Off-scale shadow. Use shadow-xs/sm/md/xl (DESIGN.md > Elevation).",
 	],
 	motion: [
-		String.raw`${CLASS_START}(?:transition-all${CLASS_END}|duration-(?!(?:100|150|200|300)${CLASS_END})|ease-\[)`,
-		"Name the transitioned properties and keep durations at 300ms or less (DESIGN.md > Motion).",
+		String.raw`${CLASS_START}(?:transition-all${CLASS_END}|duration-(?!(?:0|100|150|200|300)${CLASS_END})|ease-\[)`,
+		"Name the transitioned properties and use duration-100, 150, 200 or 300 (DESIGN.md > Motion).",
 	],
 	spacing: [
 		String.raw`${CLASS_START}-?(?:p[xytblrse]?|m[xytblrse]?|gap(?:-[xy])?|space-[xy])-(?!(?:0|0\.5|1|1\.5|2|2\.5|3|4|6|8|12)(?![\w.-]))\d`,
