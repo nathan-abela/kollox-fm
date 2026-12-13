@@ -100,7 +100,7 @@ export function PlayerBar() {
 						onClick={openDrawer}
 						aria-haspopup="dialog"
 						aria-expanded={drawerOpen}
-						className="focus-visible:ring-ring/50 flex min-w-0 cursor-pointer items-center gap-3 rounded-md text-left outline-none focus-visible:ring-[3px] sm:gap-4 md:hidden"
+						className="focus-visible:ring-ring/50 flex min-w-0 cursor-pointer items-center gap-3 rounded-md text-left transition-[scale] outline-none focus-visible:ring-[3px] active:scale-[0.98] sm:gap-4 md:hidden"
 					>
 						<StationArtwork
 							station={currentStation}
