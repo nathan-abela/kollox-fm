@@ -160,7 +160,7 @@ export default function StationPage() {
 					</div>
 				)}
 
-				<div className="relative container mx-auto px-4 py-5 md:py-10">
+				<div className="relative container mx-auto px-4 py-6 md:py-8">
 					<Link
 						href="/"
 						className="text-muted-foreground hover:text-foreground mb-4 inline-flex items-center gap-2 text-sm transition-colors sm:mb-6"

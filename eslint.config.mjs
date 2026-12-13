@@ -52,6 +52,10 @@ const DESIGN_RULES = {
 		String.raw`${CLASS_START}(?:transition-all${CLASS_END}|duration-(?!(?:100|150|200|300)${CLASS_END})|ease-\[)`,
 		"Name the transitioned properties and keep durations at 300ms or less (DESIGN.md > Motion).",
 	],
+	spacing: [
+		String.raw`${CLASS_START}-?(?:p[xytblrse]?|m[xytblrse]?|gap(?:-[xy])?|space-[xy])-(?!(?:0|0\.5|1|1\.5|2|2\.5|3|4|6|8|12)(?![\w.-]))\d`,
+		"Off-scale spacing. Use 0, 1, 2, 3, 4, 6, 8 or 12 (DESIGN.md > Layout and spacing).",
+	],
 };
 
 const designRules = (...skippedIds) => [
@@ -81,6 +85,11 @@ const eslintConfig = [
 		// Its `#ccc` and `#fff` are selectors that match the strokes Recharts writes inline
 		files: ["src/components/ui/chart.tsx"],
 		rules: { "no-restricted-syntax": designRules("color-literal") },
+	},
+	{
+		// vaul's stock overlay offsets.
+		files: ["src/components/ui/drawer.tsx"],
+		rules: { "no-restricted-syntax": designRules("spacing") },
 	},
 	{
 		files: ["src/app/not-found.tsx"],

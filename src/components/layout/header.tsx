@@ -96,14 +96,14 @@ export function Header() {
 				</nav>
 
 				<div className="relative ml-auto hidden w-full max-w-xs md:block lg:max-w-sm">
-					<Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+					<Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2" />
 					<Input
 						type="search"
 						placeholder="Search station, locality or genre"
 						aria-label="Search stations"
 						value={searchTerm}
 						onChange={(e) => handleSearchChange(e.target.value)}
-						className="h-9 pl-9"
+						className="h-9 pl-8"
 					/>
 				</div>
 
@@ -123,7 +123,7 @@ export function Header() {
 				{showMobileSearch && (
 					<div className="bg-background absolute inset-0 z-10 flex items-center gap-2 px-4 md:hidden">
 						<div className="relative flex-1">
-							<Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+							<Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2" />
 							{/* Enter keeps the term and dismisses the keyboard, Escape or the X clears it. The browser's own clear button is hidden. */}
 							<Input
 								type="search"
@@ -143,7 +143,7 @@ export function Header() {
 									if (e.key === "Escape")
 										clearAndCloseSearch();
 								}}
-								className="h-10 pl-9 [&::-webkit-search-cancel-button]:hidden"
+								className="h-10 pl-8 [&::-webkit-search-cancel-button]:hidden"
 							/>
 						</div>
 						<Button

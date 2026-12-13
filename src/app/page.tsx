@@ -79,7 +79,7 @@ function EmptyState({
 	onAction: () => void;
 }) {
 	return (
-		<div className="flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-14 text-center">
+		<div className="flex flex-col items-center justify-center rounded-xl border border-dashed px-4 py-12 text-center">
 			<h3 className="max-w-full text-lg font-semibold break-words">
 				{title}
 			</h3>
@@ -92,7 +92,7 @@ function EmptyState({
 				variant="outline"
 				size="sm"
 				onClick={onAction}
-				className="mt-5 cursor-pointer"
+				className="mt-4 cursor-pointer"
 			>
 				{actionLabel}
 			</Button>
@@ -190,7 +190,7 @@ export default function Home() {
 				onGenreChange={setSelectedGenre}
 			/>
 
-			<div className="mt-6 mb-4 flex items-baseline gap-2.5">
+			<div className="mt-6 mb-4 flex items-baseline gap-2">
 				<h2 className="text-base font-semibold">{viewTitles[view]}</h2>
 				<span className="text-muted-foreground text-xs">
 					{visibleStations.length}

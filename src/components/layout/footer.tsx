@@ -7,7 +7,7 @@ export function Footer() {
 	return (
 		<footer className="bg-card mt-auto border-t">
 			<div className="container mx-auto px-4 py-8">
-				<div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[2fr_1fr_1fr] md:gap-12">
+				<div className="grid grid-cols-2 gap-8 md:grid-cols-[2fr_1fr_1fr] md:gap-12">
 					{/* Brand Section */}
 					<div className="col-span-2 md:col-span-1">
 						<div className="mb-4 flex items-baseline gap-2">
