@@ -95,7 +95,7 @@ export function RadioStationCard({
 
 				<div className="absolute top-2 right-2 z-10 flex flex-col items-end gap-2">
 					{station.featuredOrder !== undefined && (
-						<Badge className="font-semibold shadow-md">
+						<Badge className="bg-featured text-featured-foreground font-semibold shadow-md">
 							<Pin className="rotate-45 fill-current" />
 							Featured
 						</Badge>
