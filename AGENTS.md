@@ -1,0 +1,138 @@
+# Agents Guidelines
+
+## Project overview
+
+- Next.js 15 + App Router static export (`output: "export"`), React 19, TypeScript (strict), Tailwind CSS v4.
+- UI is built with shadcn/ui + Radix primitives (`src/components/ui/*`) and icons via `lucide-react`. Theming via `next-themes`, toasts via `sonner`, charts via `recharts`.
+- The app ships to GitHub Pages as pure static files (no Node runtime). This means:
+    - All routes must be pre-rendered at build time via `generateStaticParams()` for dynamic routes.
+    - No server-side runtime features (API routes, ISR, middleware).
+        - Images require `unoptimized: true` in `next.config.ts`.
+        - `sitemap.ts` and `robots.ts` use `export const dynamic = "force-static"`.
+
+## Repo layout
+
+- `src/app/*`: routes and layouts. `src/app/layout.tsx` wires global providers (`ThemeProvider`, `StationFiltersProvider`, `AudioPlayerProvider`), always-on UI (Header/Footer/PlayerBar/Toaster) and `PostHogAnalytics`.
+    - Static pages: `/about`, `/privacy`, `/terms`, `/survey-results` (index), plus `not-found.tsx`, `sitemap.ts`, `robots.ts`.
+    - Dynamic routes: `/station/[id]` (`layout.tsx` holds `generateStaticParams`, `generateMetadata` and JSON-LD, `page.tsx` renders), `/survey-results/[year]`.
+- `src/config/site.ts`: deployment target (`USE_CUSTOM_DOMAIN`, `CUSTOM_DOMAIN_URL`, `GITHUB_PAGES_URL`, `REPO_NAME`).
+- `src/components/*`: app components (`radio`, `survey-results`, `layout`, `ui`, `icons`, `illustrations`) plus root-level `theme-provider`, `theme-toggle`, `survey-toast`, `posthog-analytics`, `breakpoint-indicator`, `scrolling-text`.
+- `src/lib/*`: shared code.
+    - `src/lib/config.ts`: `siteUrl` (absolute URLs for metadata, sitemap, robots) and `basePath` (asset prefix), both derived from `src/config/site.ts`.
+    - `src/lib/data/*`: static data sources (stations + surveys).
+    - `src/lib/hooks/*`: client hooks (`audio-player`, `station-filters`, `use-debounce`, `use-favourites`, `use-listen-tracking`, `use-media-query`, `use-search-tracking`, `use-station-metadata`, `use-track-cover`).
+    - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`).
+    - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters).
+- `scripts/analyze-station-loudness.ts`: stream loudness analysis (`npm run loudness`).
+- OG images: `src/lib/og.tsx` holds the templates as JSX for `next/og`. The build renders them through `src/app/og.png/route.tsx` (site) and `src/app/og/[file]/route.tsx` (one per enabled station), so nothing generated is committed. `.github/assets/og.png` is a copy for the README. Refresh it from `out/og.png` after changing the site image.
+- `brand-identity/*`: the logo. `src/app/favicon.ico`, `icon.svg` and `apple-icon.png` are copies of its icon files, and `SiteLogo` (`src/components/icons/site-logo.tsx`) draws the mark in the footer and about page. The header and OG images show the name only. The about page also explains the logo with `LogoCross` (`src/components/illustrations/logo-cross.tsx`). `svg/` and `png/` hold the exported files and `README.md` shows them. Its three colours are site tokens (dark and light page backgrounds, muted grey). `brand-identity/archive/` holds explored directions and the steps to rebuild the files (`make-logo/final/rebuild.md`), and is not committed.
+- `docs/*`: design and audit notes.
+- `DESIGN.md`: design guidelines. Which colour, text size, radius, shadow, duration, layer and spacing step to use where. Read it before changing UI.
+
+## Core flows & patterns
+
+### Audio playback architecture
+
+- Audio playback is centralized in `src/lib/hooks/audio-player.tsx` (context provider + `useAudioPlayer`).
+    - A single `<audio>` element lives in the provider, shared across the entire app.
+    - UI controls live in `src/components/layout/player-bar.tsx` and station list/cards.
+    - Station ordering mechanism: Pages (like `src/app/page.tsx`) call `setStationsOrder([...])` to define next/prev navigation order. PlayerBar reads this to enable skip controls.
+    - State coordination: `currentStation` + `isPlaying` are global. All play buttons trigger `setStation(station)`, which auto-plays and updates `recentlyPlayed` in localStorage.
+    - Volume persistence: Volume is debounced and saved to localStorage (`playerVolume` key).
+
+### Analytics events
+
+- Custom PostHog events go through `captureEvent` in `src/lib/posthog.ts`, which types each event's properties. Outside production it logs `[analytics] <name>` to the console instead of sending.
+- PostHog is on the free plan: add an event only if it informs a decision, one per user action, never per keystroke, poll or timer. Check what autocapture already records first (`docs/analytics-baseline.md`).
+- Listening events come from `src/lib/hooks/use-listen-tracking.ts`, driven by the audio element's events in `audio-player.tsx`, and are keyed by station `id`:
+    - `station_played`: audio became audible (the element's `playing` event, not the click). `resumed` is true when the same station was paused just before.
+    - `listen_ended`: the listen stopped, with `seconds` and a `reason` of `pause`, `switch`, `ended`, `error` or `page_hide`. A tab killed without `pagehide` sends none.
+    - `stream_error`: the element's `error` event, with `media_error_code` (`MediaError.code`) and `was_playing`.
+- `station_searched` comes from `src/lib/hooks/use-search-tracking.ts`, called on the homepage: one event per search, with the `query` and the number of `results` shown. It is sent when the search ends (field cleared, a different search started or the page left), not while typing. A term counts once it stays unchanged for 1.5 seconds, and shorter or longer versions of the same word are one search, reported as the longest.
+
+### Live metadata polling
+
+- Live "now playing" metadata is implemented in `src/lib/hooks/use-station-metadata.ts`.
+    - Why disabled in dev? Streaming endpoints often have CORS restrictions and polling adds dev noise. A `process.env.NODE_ENV === "development"` guard skips fetching.
+    - Only runs when `station.metadata.isEnabled === true` and `currentSongUrl` is set in `src/lib/data/stations.ts`.
+    - Supported `currentSongMethod` values: `shoutcast`, `shoutcast-jsonp`, `icecast`, `voscast`, `radioco`, `radioking`, `zeno` (each parses the response differently, see `RadioStationMetadata` in `src/lib/types/radio.ts`).
+    - `shoutcast-jsonp` loads Shoutcast v2 `stats?sid=1&json=1` via a `<script>` tag with a `callback` param. Use it when a Shoutcast server has no CORS headers.
+    - `zeno` subscribes to a server-sent events stream instead of polling.
+    - `radioking` also returns the track's album `cover` (skipped when `default_cover` is true), shown via `StationArtwork`'s `cover` prop in the player bar and now-playing views, with the station image as a corner badge.
+    - Other methods poll every 60 seconds while `isPlaying === true`, skipping fetches while the tab is hidden.
+    - Stations without their own cover get one from the iTunes Search API via `src/lib/hooks/use-track-cover.ts`: one lookup per new title, cached for the visit, used only when both artist and track match (in either order, since Bay sends `Title - Artist`). Titles containing the station's own name (slogans between songs) are never searched. Lookups stop for the visit if Apple answers 403 or 429.
+
+### Station detail pages
+
+- Individual station pages live at `src/app/station/[id]/`.
+    - `layout.tsx` uses `generateStaticParams()` to pre-render a page for each station at build time, and emits per-station metadata and `RadioStation` JSON-LD.
+    - `page.tsx` displays station info (genres, location, FM frequency), survey rank and history, social links, related stations and an embedded player.
+    - Station `id` from `src/lib/data/stations.ts` becomes the route param (ex. `"bay"` -> `/station/bay`).
+
+### Survey data flow
+
+- Surveys are static, typed datasets in `src/lib/data/surveys/*`, accessed through helpers in `src/lib/data/surveys/index.ts` (`getSurveyById`, `getAllSurveys`, `getLatestSurvey`, `getRankedStations`, `getStationSurveyRank`, `getStationSurveyHistory`, `getSurveyStationLabel`).
+    - The dynamic route `src/app/survey-results/[year]/page.tsx` uses `generateStaticParams()` because the app is statically exported.
+    - To add a new survey: 1. Create `src/lib/data/surveys/<year>.ts` matching the `Survey` type from `src/lib/types/survey.ts`. 2. Register it in `src/lib/data/surveys/index.ts` in the `SURVEYS` record. 3. The year string (`meta.id`) becomes the route param (ex. `"2024"` -> `/survey-results/2024`).
+
+## Project-specific conventions
+
+### Import & component patterns
+
+- Prefer path aliases from `tsconfig.json` (`@/*`, `@/components/*`, `@/ui/*`, `@/lib/*`, `@/utils/*`, `@/hooks/*`) over relative imports.
+- Client boundaries: Add `"use client"` only when needed (hooks, state, effects). `src/app/layout.tsx` wraps providers at the root, so most page/component files can stay server components.
+- Use `cn()` from `src/lib/utils.ts` for conditional Tailwind classes (combines `clsx` + `tailwind-merge`).
+- shadcn/ui customization: Components in `src/components/ui/*` are meant to be edited directly (not treated as locked library code). Modify them to fit design needs.
+
+### Code style
+
+- Formatting is opinionated (`prettier.config.mjs`):
+    - Tabs (width 4), double quotes, semicolons, ES5 trailing commas.
+    - Sorted imports via `@ianvs/prettier-plugin-sort-imports`. Order: React -> Next -> third-party -> blank line -> types -> `@/config` -> `@/lib` -> `@/components/ui` -> `@/components` -> `@/styles` -> `@/app` -> blank line -> relative.
+    - Tailwind classes sorted via `prettier-plugin-tailwindcss`.
+- Tailwind v4:
+    - `src/app/globals.css` uses `@import "tailwindcss"` and `@import "tw-animate-css"` (no `tailwind.config.js`).
+    - Dark mode via `@custom-variant dark (&:is(.dark *))`. Theme tokens are defined inline via `@theme inline`.
+    - No JIT mode config needed (always on in v4).
+
+### Data conventions
+
+- Station images: Use `basePath` from `@/lib/config` for image URLs (ex. `${basePath}/images/stations/bay.jpg`).
+- Station metadata: Only enable (`metadata.isEnabled: true`) if the endpoint is verified working from a browser on another origin. Metadata is disabled in dev, so test with curl:
+    - Stream and metadata URLs must be `https://`. The site is served over HTTPS, so browsers block `http://` requests as mixed content (including JSONP scripts).
+    - Check CORS with `curl -i -H "Origin: https://example.com" <url>` and look for `Access-Control-Allow-Origin`.
+    - No CORS on Shoutcast: try `<server>/stats?sid=1&json=1&callback=cb`. If it returns `cb({...})`, use `shoutcast-jsonp`.
+    - Check the server type before picking a method: some stations labelled Shoutcast are actually Icecast/AzuraCast (`status-json.xsl`), and the metadata host may differ from the one in `streamUrl`.
+    - An empty title or a station slogan instead of a song means the station doesn't send song info. Leave metadata disabled with a `// No song metadata provided by station.` comment.
+- Station socials: Optional `socials` object on stations with `facebook`, `instagram`, `tiktok`, `youtube` URLs. Displayed on station detail pages.
+- Station descriptions: Optional `description` on stations, shown as the about paragraph on the station page and used as its meta description and JSON-LD `description`. Without one, the meta description falls back to a generic line and the page shows nothing. Write one to three sentences covering owner, launch year, format and platforms, following these rules:
+    - Only facts confirmed by a citable source. Leave out anything uncertain, inferred or conflicting rather than softening it.
+    - No programmes, presenters, ratings or people's names. They change often and would need upkeep.
+    - Dates to the year only.
+    - Nothing true of every station, such as being licensed or live around the clock.
+    - No sister outlets that aren't radio stations, such as TV channels or newspapers. Sister radio stations are fine.
+    - No language claims, since presenters and shows vary.
+    - Frequency and location come from the station's own data.
+- Survey years: The `meta.id` field must match the filename (ex. `2024.ts` -> `meta.id: "2024"`) and becomes the URL param.
+
+## Dev workflows
+
+- `npm run dev` - local dev
+- `npm run build` - builds + exports static site into `out/`
+- `npm run build:preview` - serves `out/` for a static preview
+- `npm run lint` - ESLint via `next lint`, including the `DESIGN.md` rules
+- `npm run format` / `npm run format:check` - Prettier
+- `npm run loudness` - analyse stream loudness (`scripts/analyze-station-loudness.ts`)
+- `npm run clean` - clears `.next/`, `out/`, and `node_modules/`
+
+There are no automated tests. Before calling a change done, run `npm run format:check` and `npm run build`, which also lints and type-checks. For a UI change, also check the page in a browser at phone and desktop widths, in light and dark.
+
+## Deployment / environment
+
+- GitHub Pages deploy is via `.github/workflows/deploy-gh-pages.yml` (Node 20, on push to `main`) and uploads `./out`.
+- Deployment target: `src/config/site.ts` toggles between the custom domain (`USE_CUSTOM_DOMAIN: true`, current) and the GitHub Pages subpath. The `basePath` formula (`/${REPO_NAME}` in production when not on the custom domain, else empty) is duplicated in `next.config.ts` and `src/lib/config.ts`. Keep both identical.
+- PostHog analytics is intentionally production-only (`process.env.NODE_ENV === "production"` check in `src/lib/posthog.ts`) and requires env vars, passed as repository secrets in the workflow:
+    - `NEXT_PUBLIC_POSTHOG_KEY`
+    - `NEXT_PUBLIC_POSTHOG_HOST` (defaults to `https://eu.i.posthog.com`)
+    - See `src/lib/posthog.ts` and `src/components/posthog-analytics.tsx` for implementation.
+- Build outputs: The `out/` directory is the static export target. It must contain a `.nojekyll` file (added by workflow) to prevent GitHub Pages from treating underscored files as Jekyll partials.
