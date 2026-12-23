@@ -67,7 +67,7 @@ Start listening at **[kolloxfm.com](https://kolloxfm.com)**
 
 ## Technologies Used
 
-- [Next.js 15](https://nextjs.org) - App Router
+- [Next.js 16](https://nextjs.org) - App Router
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [shadcn/ui](https://ui.shadcn.com)

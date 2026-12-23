@@ -174,7 +174,7 @@ The home hero, the station name and the 404 heading are deliberate variants of t
 
 ## Checks
 
-`npm run lint` enforces these rules through `no-restricted-syntax` in `eslint.config.mjs`. Each message names the section above to read. `next build` runs the same lint, so a violation stops the deploy.
+`npm run lint` enforces these rules through `no-restricted-syntax` in `eslint.config.mjs`. Each message names the section above to read. `npm run build` runs the same lint first, so a violation stops the deploy.
 
 Checked: colour literals, palette classes, opaque black and white, type sizes, radius, shadow, transitions and durations, z-index, and spacing steps.
 
