@@ -137,7 +137,7 @@ export const stations: RadioStation[] = [
 		id: "vibe-fm",
 		name: "Vibe FM",
 		fmFrequency: "88.7",
-		streamUrl: "https://vibefm.radioca.st/vibe_live",
+		streamUrl: "https://vibefm.radioca.st/vibe.mp3",
 		image: `${basePath}/images/stations/vibe.jpg`,
 		website: "https://vibe.mt",
 		location: "Santa Venera",
