@@ -44,6 +44,7 @@ import {
 	TikTokIcon,
 	YouTubeIcon,
 } from "@/components/icons/social";
+import { NetworkStations } from "@/components/radio/network-stations";
 import { RadioStationList } from "@/components/radio/radio-station-list";
 import { ScrollingText } from "@/components/scrolling-text";
 import { MostFollowedTrendChart } from "@/components/survey-results/charts/most-followed-trend-chart";
@@ -134,7 +135,9 @@ export default function StationPage() {
 			?.filter((p) => p.stationId === station.id)
 			.slice(0, 3) || [];
 
-	const similarStations = getSimilarStations(station, 4);
+	const similarStations = getSimilarStations(station, 4, {
+		skipNetwork: true,
+	});
 
 	const sharedGenres = station.genres?.length
 		? new Intl.ListFormat("en-GB", { type: "disjunction" }).format(
@@ -409,7 +412,7 @@ export default function StationPage() {
 			</div>
 
 			{station.description && (
-				<div className="container mx-auto px-4 py-6 md:py-8">
+				<div className="container mx-auto px-4 py-4 md:py-6">
 					<h2 className="mb-4 text-lg font-semibold">About</h2>
 					<p className="text-muted-foreground max-w-3xl leading-relaxed">
 						{station.description}
@@ -417,9 +420,11 @@ export default function StationPage() {
 				</div>
 			)}
 
+			<NetworkStations station={station} />
+
 			{/* Audience */}
 			{latestSurvey && latestSurveyRank && latestSurveyRow && (
-				<div className="container mx-auto px-4 py-6 md:py-8">
+				<div className="container mx-auto px-4 py-4 md:py-6">
 					<h2 className="mb-4 text-lg font-semibold">Audience</h2>
 					{/* prettier-ignore */}
 					<div className={cn("grid gap-3", showTrend && "lg:grid-cols-3")}> 
@@ -492,7 +497,7 @@ export default function StationPage() {
 
 			{/* Popular Shows */}
 			{popularShows.length > 0 && (
-				<div className="container mx-auto px-4 py-6 md:py-8">
+				<div className="container mx-auto px-4 py-4 md:py-6">
 					<h2 className="mb-4 text-lg font-semibold">
 						Popular Shows
 					</h2>
@@ -533,7 +538,7 @@ export default function StationPage() {
 
 			{/* Similar Stations */}
 			{similarStations.length > 0 && (
-				<div className="container mx-auto px-4 py-6 md:py-8">
+				<div className="container mx-auto px-4 py-4 md:py-6">
 					<div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
 						<h2 className="text-lg font-semibold">
 							Similar Stations

@@ -131,7 +131,7 @@ No other z-index values, apart from `z-0` and `-z-10` to order layers inside one
 
 ## Layout and spacing
 
-- Pages sit in `container mx-auto px-4`. Vertical padding is `py-8 md:py-12` for a standalone page and `py-6 md:py-8` for a section of a longer page.
+- Pages sit in `container mx-auto px-4`. Vertical padding is `py-8 md:py-12` for a standalone page and `py-6 md:py-8` for the band that opens a longer page. Each section stacked under that band takes `py-4 md:py-6`.
 - Reading-width content adds an inner `mx-auto max-w-3xl`.
 - Breakpoints are Tailwind's defaults.
 - Anything that must clear the player bar reads `--player-bar-height`. The fixed header and player bar pad with `env(safe-area-inset-*)`.
