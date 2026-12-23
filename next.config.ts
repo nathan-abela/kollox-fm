@@ -12,7 +12,6 @@ const nextConfig: NextConfig = {
 	images: {
 		unoptimized: true,
 	},
-	agentRules: false, // Stops `next dev` from adding its own instructions to AGENTS.md
 };
 
 export default nextConfig;
