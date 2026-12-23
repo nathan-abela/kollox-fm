@@ -59,7 +59,7 @@ One family, `font-sans`. Numbers that line up in columns get `tabular-nums`.
 | `text-xl`               | prose subheading, now-playing title                           |
 | `text-2xl`              | page-section `h2`, compact hero `h1`                          |
 | `text-3xl` / `text-4xl` | page `h1` (phone / `md` and up), big stat value               |
-| `text-5xl`              | station name at `lg` and up only                              |
+| `text-5xl`              | station name at `lg` and up, and in the landscape player      |
 | `text-6xl` and larger   | the 404 numerals only                                         |
 
 No arbitrary sizes (`text-[13px]`). Headings are `font-semibold`, page `h1` is `font-bold`, labels inside tiles are `font-medium`. Prose paragraphs get `leading-relaxed`.
@@ -142,7 +142,7 @@ No other z-index values, apart from `z-0` and `-z-10` to order layers inside one
 
 ## Icons
 
-Icons come from `lucide-react`. Standalone icons are 20px (`h-5 w-5`), icons inside controls or next to `text-sm` are 16px (`h-4 w-4`), icons inside badges are 12px (`h-3 w-3`).
+Icons come from `lucide-react`. Standalone icons are 20px (`h-5 w-5`), icons inside controls or next to `text-sm` are 16px (`h-4 w-4`), icons inside badges are 12px (`h-3 w-3`). The landscape player is the exception: its icons are 32-40px so they read at a glance from a car mount.
 
 Place an icon by its drawn shape, not its box. A 16px lucide icon is drawn about 1px inside its box, so the header search icon sits 10px in to look as far from the left edge as from the top and bottom.
 

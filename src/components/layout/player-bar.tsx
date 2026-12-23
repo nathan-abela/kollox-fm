@@ -1,6 +1,6 @@
 "use client";
 
-import { MouseEvent, useRef, useState } from "react";
+import { MouseEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
 	ChevronUp,
@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 
 import { useAudioPlayer } from "@/lib/hooks/audio-player";
+import { LANDSCAPE_PHONE_QUERY } from "@/lib/hooks/use-media-query";
+import { useMediaSession } from "@/lib/hooks/use-media-session";
 import { RadioStation } from "@/lib/types/radio";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,6 +39,7 @@ import { ScrollingText } from "@/components/scrolling-text";
  * Features:
  * - Station info with image, name, and location. Below `md` the whole block opens the now-playing drawer.
  * - Playback controls: previous, play/pause, next.
+ * - Turning a phone sideways while a station plays opens the drawer, turning it back closes it again.
  * - From `md`: expand button for the now-playing drawer, external link to the station's website, volume control.
  */
 export function PlayerBar() {
@@ -52,22 +55,39 @@ export function PlayerBar() {
 	} = useAudioPlayer();
 	const [drawerOpen, setDrawerOpen] = useState(false);
 	const drawerOpenerRef = useRef<HTMLElement | null>(null);
+	const openedByRotationRef = useRef(false);
+
+	const prevStation = getAdjacentStation(currentStation, stationsOrder, -1);
+	const nextStation = getAdjacentStation(currentStation, stationsOrder, 1);
+	useMediaSession(prevStation, nextStation);
+
+	useEffect(() => {
+		const landscapePhone = window.matchMedia(LANDSCAPE_PHONE_QUERY);
+		const handleRotation = () => {
+			if (landscapePhone.matches && isPlaying && !drawerOpen) {
+				drawerOpenerRef.current = null;
+				openedByRotationRef.current = true;
+				setDrawerOpen(true);
+			} else if (!landscapePhone.matches && openedByRotationRef.current) {
+				openedByRotationRef.current = false;
+				setDrawerOpen(false);
+			}
+		};
+
+		landscapePhone.addEventListener("change", handleRotation);
+		return () =>
+			landscapePhone.removeEventListener("change", handleRotation);
+	}, [isPlaying, drawerOpen]);
 
 	const openDrawer = (e: MouseEvent<HTMLElement>) => {
 		drawerOpenerRef.current = e.currentTarget;
+		openedByRotationRef.current = false;
 		setDrawerOpen(true);
 	};
 
 	if (!currentStation) {
 		return null;
 	}
-
-	// prettier-ignore
-	const prevIdx = getRelativeStationIndex(currentStation.id, stationsOrder, -1);
-	// prettier-ignore
-	const nextIdx = getRelativeStationIndex(currentStation.id, stationsOrder, 1);
-	const prevStation = prevIdx === null ? null : stationsOrder[prevIdx];
-	const nextStation = nextIdx === null ? null : stationsOrder[nextIdx];
 
 	const songOrLocation = currentSong?.toLowerCase() ?? currentStation.location; // prettier-ignore
 
@@ -300,20 +320,16 @@ function SkipPreview({
 }
 
 /**
- * Returns the index of the next station in the list based on the current station ID and direction.
- * If the current station is not found, returns null.
- *
- * @param currentId - The ID of the current station.
- * @param stations - The list of radio stations.
- * @param direction - 1 for next, -1 for previous.
- * @returns The index of the next station or null if not found.
+ * Returns the station after (`1`) or before (`-1`) the current one, wrapping
+ * around the list. Null when the current station isn't in the list or is the
+ * only one in it.
  */
-function getRelativeStationIndex(
-	currentId: string,
+function getAdjacentStation(
+	current: RadioStation | null,
 	stations: RadioStation[],
 	direction: 1 | -1
-): number | null {
-	const idx = stations.findIndex((s) => s.id === currentId);
-	if (idx === -1) return null;
-	return (idx + direction + stations.length) % stations.length;
+): RadioStation | null {
+	const idx = stations.findIndex((s) => s.id === current?.id);
+	if (idx === -1 || stations.length === 1) return null;
+	return stations[(idx + direction + stations.length) % stations.length];
 }

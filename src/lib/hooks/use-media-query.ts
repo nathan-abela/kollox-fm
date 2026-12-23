@@ -3,6 +3,13 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 /**
+ * A phone on its side. Tablets are taller, laptops have a precise pointer and
+ * an upright phone is narrower, even with its keyboard open.
+ */
+export const LANDSCAPE_PHONE_QUERY =
+	"(width >= 35rem) and (height < 31.25rem) and (pointer: coarse)";
+
+/**
  * Whether a CSS media query currently matches. False during server
  * rendering and the first client render.
  */
