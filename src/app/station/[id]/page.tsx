@@ -44,6 +44,7 @@ import {
 	TikTokIcon,
 	YouTubeIcon,
 } from "@/components/icons/social";
+import { NetworkStations } from "@/components/radio/network-stations";
 import { RadioStationList } from "@/components/radio/radio-station-list";
 import { ScrollingText } from "@/components/scrolling-text";
 import { MostFollowedTrendChart } from "@/components/survey-results/charts/most-followed-trend-chart";
@@ -134,7 +135,9 @@ export default function StationPage() {
 			?.filter((p) => p.stationId === station.id)
 			.slice(0, 3) || [];
 
-	const similarStations = getSimilarStations(station, 4);
+	const similarStations = getSimilarStations(station, 4, {
+		skipNetwork: true,
+	});
 
 	const sharedGenres = station.genres?.length
 		? new Intl.ListFormat("en-GB", { type: "disjunction" }).format(
@@ -416,6 +419,8 @@ export default function StationPage() {
 					</p>
 				</div>
 			)}
+
+			<NetworkStations station={station} />
 
 			{/* Audience */}
 			{latestSurvey && latestSurveyRank && latestSurveyRow && (

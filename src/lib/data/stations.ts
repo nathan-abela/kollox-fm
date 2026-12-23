@@ -26,21 +26,41 @@ export function describeStation(station: RadioStation): {
 }
 
 /**
+ * The other stations of `station`'s network, playable ones first. Disabled
+ * ones are kept, so a network that is off air still links its pages.
+ */
+export function getNetworkStations(station: RadioStation): RadioStation[] {
+	if (!station.network) return [];
+	const networkStations = stations.filter(
+		(s) => s.id !== station.id && s.network === station.network
+	);
+	return [
+		...networkStations.filter((s) => s.isEnabled !== false),
+		...networkStations.filter((s) => s.isEnabled === false),
+	];
+}
+
+/**
  * Enabled stations that share a genre with `station`, those sharing the most
- * genres first.
+ * genres first. `skipNetwork` leaves out the stations of its network, for
+ * pages that already list them.
  */
 export function getSimilarStations(
 	station: RadioStation,
-	count: number
+	count: number,
+	{ skipNetwork = false }: { skipNetwork?: boolean } = {}
 ): RadioStation[] {
 	const sharedGenres = (s: RadioStation) =>
 		s.genres?.filter((g) => station.genres?.includes(g)).length ?? 0;
+	const inSameNetwork = (s: RadioStation) =>
+		station.network !== undefined && s.network === station.network;
 	return stations
 		.filter(
 			(s) =>
 				s.id !== station.id &&
 				s.isEnabled !== false &&
-				sharedGenres(s) > 0
+				sharedGenres(s) > 0 &&
+				!(skipNetwork && inSameNetwork(s))
 		)
 		.sort((a, b) => sharedGenres(b) - sharedGenres(a))
 		.slice(0, count);
@@ -50,6 +70,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "bay-fm",
 		name: "89.7 Bay",
+		network: "Bay",
 		fmFrequency: "89.7",
 		streamUrl: "https://stream.v3.network/proxy/897bay/stream.mp3",
 		image: `${basePath}/images/stations/bay.jpg`,
@@ -75,6 +96,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "bay-easy",
 		name: "Bay Easy",
+		network: "Bay",
 		fmFrequency: "100.2",
 		streamUrl: "https://stream.v3.network/proxy/easy/stream.mp3",
 		image: `${basePath}/images/stations/bay_easy.jpg`,
@@ -99,6 +121,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "bay-retro",
 		name: "Bay Retro",
+		network: "Bay",
 		streamUrl: "https://stream.v3.network/proxy/retro/stream.mp3",
 		image: `${basePath}/images/stations/bay_retro.jpg`,
 		website: "https://bay.com.mt",
@@ -119,6 +142,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "bay-pride",
 		name: "Bay Pride",
+		network: "Bay",
 		isEnabled: false,
 		streamUrl: "https://stream.v3.network/proxy/baypride/stream.mp3",
 		image: `${basePath}/images/stations/bay_pride.jpg`,
@@ -161,6 +185,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "magic-malta",
 		name: "Magic Malta",
+		network: "Magic",
 		fmFrequency: "91.7",
 		streamUrl: "https://s46.myradiostream.com:6076/listen.mp3",
 		image: `${basePath}/images/stations/magic_malta.jpg`,
@@ -342,6 +367,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "smooth-radio",
 		name: "Smooth Radio",
+		network: "Smooth",
 		streamUrl: "https://s3.voscast.com:9259/default",
 		image: `${basePath}/images/stations/smooth_radio.jpg`,
 		website: "https://smooth.com.mt",
@@ -362,6 +388,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "smooth-breeze",
 		name: "Smooth Breeze",
+		network: "Smooth",
 		streamUrl: "https://s1.voscast.com:11085/default",
 		image: `${basePath}/images/stations/smooth_breeze.jpg`,
 		website: "https://smooth.com.mt/breeze",
@@ -523,6 +550,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm",
 		name: "Buzz FM",
+		network: "Buzz FM",
 		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/xwki3b2h2obvv",
 		image: `${basePath}/images/stations/buzz_fm.jpg`,
@@ -545,6 +573,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-trance",
 		name: "Buzz FM Trance",
+		network: "Buzz FM",
 		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/cw0dbcx67tbtv",
 		image: `${basePath}/images/stations/buzz_fm_trance.jpg`,
@@ -567,6 +596,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-rock",
 		name: "Buzz FM Rock",
+		network: "Buzz FM",
 		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/phcdaasfpaovv",
 		image: `${basePath}/images/stations/buzz_fm_rock.jpg`,
@@ -589,6 +619,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-divas",
 		name: "Buzz FM Divas",
+		network: "Buzz FM",
 		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/soo2ygvbeouvv",
 		image: `${basePath}/images/stations/buzz_fm_divas.jpg`,
@@ -611,6 +642,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-nonstop-80s",
 		name: "Buzz FM Nonstop 80s",
+		network: "Buzz FM",
 		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/elgpl9iqbhqtv",
 		image: `${basePath}/images/stations/buzz_fm_nonstop_80s.jpg`,
@@ -633,6 +665,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "buzz-fm-country",
 		name: "Buzz FM Country",
+		network: "Buzz FM",
 		isEnabled: false,
 		streamUrl: "https://stream.zeno.fm/pwunai6sotrvv",
 		image: `${basePath}/images/stations/buzz_fm_country.jpg`,
@@ -655,6 +688,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105",
 		name: "Radio 105",
+		network: "Radio 105",
 		fmFrequency: "105.0",
 		streamUrl: "https://radio105-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105.jpg`,
@@ -679,6 +713,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-retro",
 		name: "Radio 105 Retro",
+		network: "Radio 105",
 		streamUrl: "https://retro-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_retro.jpg`,
 		website: "https://radio105.mt",
@@ -700,6 +735,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-sixties",
 		name: "Radio 105 Sixties",
+		network: "Radio 105",
 		streamUrl: "https://sixties-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_sixties.jpg`,
 		website: "https://radio105.mt",
@@ -721,6 +757,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-nineties",
 		name: "Radio 105 Nineties",
+		network: "Radio 105",
 		streamUrl: "https://nineties-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_nineties.jpg`,
 		website: "https://radio105.mt",
@@ -742,6 +779,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-rock",
 		name: "Radio 105 Rock",
+		network: "Radio 105",
 		streamUrl: "https://rock-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_rock.jpg`,
 		website: "https://radio105.mt",
@@ -763,6 +801,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-urban",
 		name: "Radio 105 Urban",
+		network: "Radio 105",
 		streamUrl: "https://urban-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_urban.jpg`,
 		website: "https://radio105.mt",
@@ -784,6 +823,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-cuore",
 		name: "Radio 105 Cuore",
+		network: "Radio 105",
 		streamUrl: "https://cuore-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_cuore.jpg`,
 		website: "https://radio105.mt",
@@ -805,6 +845,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-mellow",
 		name: "Radio 105 Mellow",
+		network: "Radio 105",
 		streamUrl: "https://mellow-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_mellow.jpg`,
 		website: "https://radio105.mt",
@@ -826,6 +867,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-maltin",
 		name: "Radio 105 Maltin",
+		network: "Radio 105",
 		streamUrl: "https://maltin-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_maltin.jpg`,
 		website: "https://radio105.mt",
@@ -847,6 +889,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-reggae",
 		name: "Radio 105 Reggae",
+		network: "Radio 105",
 		streamUrl: "https://reggae-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_reggae.jpg`,
 		website: "https://radio105.mt",
@@ -868,6 +911,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-country",
 		name: "Radio 105 Country",
+		network: "Radio 105",
 		streamUrl: "https://country-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_country.jpg`,
 		website: "https://radio105.mt",
@@ -889,6 +933,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-eurovision",
 		name: "Radio 105 Eurovision",
+		network: "Radio 105",
 		streamUrl: "https://eurovision-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_eurovision.jpg`,
 		website: "https://radio105.mt",
@@ -910,6 +955,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radio-105-christmas",
 		name: "Radio 105 Christmas",
+		network: "Radio 105",
 		featuredOrder: 3,
 		streamUrl: "https://xmas-radio105network.radioca.st/stream",
 		image: `${basePath}/images/stations/radio_105_christmas.jpg`,
@@ -974,6 +1020,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "bay-xmas",
 		name: "Bay Xmas",
+		network: "Bay",
 		isEnabled: true,
 		featuredOrder: 1,
 		streamUrl: "https://stream.v3.network/proxy/bayxmas/stream.mp3",
@@ -991,6 +1038,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "magic-christmas",
 		name: "Magic Christmas",
+		network: "Magic",
 		isEnabled: true,
 		featuredOrder: 2,
 		streamUrl: "https://s40.myradiostream.com:24046/stream",

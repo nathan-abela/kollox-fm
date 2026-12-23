@@ -66,7 +66,8 @@
 
 - Individual station pages live at `src/app/station/[id]/`.
     - `layout.tsx` uses `generateStaticParams()` to pre-render a page for each station at build time, and emits per-station metadata and `RadioStation` JSON-LD.
-    - `page.tsx` displays station info (genres, location, FM frequency), survey rank and history, social links, related stations and an embedded player.
+    - `page.tsx` displays station info (genres, location, FM frequency), survey rank and history, social links, network stations, similar stations and an embedded player.
+    - Network stations come from `NetworkStations` (`src/components/radio/network-stations.tsx`), which lists every other station with the same `network` under "More from <network>". Disabled ones are greyed out and still link to their page. Similar Stations leaves the network out on this page, so no station appears twice.
     - Station `id` from `src/lib/data/stations.ts` becomes the route param (ex. `"bay"` -> `/station/bay`).
 
 ### Survey data flow
@@ -104,13 +105,14 @@
     - No CORS on Shoutcast: try `<server>/stats?sid=1&json=1&callback=cb`. If it returns `cb({...})`, use `shoutcast-jsonp`.
     - Check the server type before picking a method: some stations labelled Shoutcast are actually Icecast/AzuraCast (`status-json.xsl`), and the metadata host may differ from the one in `streamUrl`.
     - An empty title or a station slogan instead of a song means the station doesn't send song info. Leave metadata disabled with a `// No song metadata provided by station.` comment.
+- Station networks: Optional `network` on stations that share a public brand with other stations (ex. `"Bay"`, `"Radio 105"`). The value is printed as the section heading, so it is the brand name, not the company that owns the stations. Set it only where the stations' own websites show the shared brand, and add a new brand to `StationNetwork` in `src/lib/types/radio.ts`. Code, data and docs say "network". "Sister station" is for description prose only.
 - Station socials: Optional `socials` object on stations with `facebook`, `instagram`, `tiktok`, `youtube` URLs. Displayed on station detail pages.
 - Station descriptions: Optional `description` on stations, shown as the about paragraph on the station page and used as its meta description and JSON-LD `description`. Without one, the meta description falls back to a generic line and the page shows nothing. Write one to three sentences covering owner, launch year, format and platforms, following these rules:
     - Only facts confirmed by a citable source. Leave out anything uncertain, inferred or conflicting rather than softening it.
     - No programmes, presenters, ratings or people's names. They change often and would need upkeep.
     - Dates to the year only.
     - Nothing true of every station, such as being licensed or live around the clock.
-    - No sister outlets that aren't radio stations, such as TV channels or newspapers. Sister radio stations are fine.
+    - No other outlets of the same owner that aren't radio stations, such as TV channels or newspapers. The owner's other radio stations are fine.
     - No language claims, since presenters and shows vary.
     - Frequency and location come from the station's own data.
 - Survey years: The `meta.id` field must match the filename (ex. `2024.ts` -> `meta.id: "2024"`) and becomes the URL param.

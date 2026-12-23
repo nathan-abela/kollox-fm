@@ -3,6 +3,7 @@
  *
  * @property id - Unique identifier for the radio station.
  * @property name - The display name of the radio station.
+ * @property network - (Optional) The brand the station shares with other stations.
  * @property isEnabled - (Optional) Whether the station is enabled.
  * @property featuredOrder - (Optional) Pins the station to the top of the list as featured, in ascending order.
  * @property fmFrequency - (Optional) The FM frequency of the station.
@@ -24,6 +25,7 @@
 export interface RadioStation {
 	id: string;
 	name: string;
+	network?: StationNetwork;
 	isEnabled?: boolean;
 	featuredOrder?: number;
 	fmFrequency?: string;
@@ -39,6 +41,17 @@ export interface RadioStation {
 	metadata?: RadioStationMetadata;
 	socials?: RadioStationSocials;
 }
+
+/**
+ * A brand shared by several stations, printed as "More from <network>" on their
+ * pages. It is the public brand, not the company that owns the stations.
+ */
+export type StationNetwork =
+	| "Bay"
+	| "Buzz FM"
+	| "Magic"
+	| "Radio 105"
+	| "Smooth";
 
 /**
  * Metadata information for a radio station.
