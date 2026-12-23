@@ -2,7 +2,7 @@
 
 ## Project overview
 
-- Next.js 15 + App Router static export (`output: "export"`), React 19, TypeScript (strict), Tailwind CSS v4.
+- Next.js 16 + App Router static export (`output: "export"`), React 19, TypeScript (strict), Tailwind CSS v4.
 - UI is built with shadcn/ui + Radix primitives (`src/components/ui/*`) and icons via `lucide-react`. Theming via `next-themes`, toasts via `sonner`, charts via `recharts`.
 - The app ships to GitHub Pages as pure static files (no Node runtime). This means:
     - All routes must be pre-rendered at build time via `generateStaticParams()` for dynamic routes.
@@ -120,7 +120,7 @@
 - `npm run dev` - local dev
 - `npm run build` - builds + exports static site into `out/`
 - `npm run build:preview` - serves `out/` for a static preview
-- `npm run lint` - ESLint via `next lint`, including the `DESIGN.md` rules
+- `npm run lint` - ESLint on `src`, including the `DESIGN.md` rules
 - `npm run format` / `npm run format:check` - Prettier
 - `npm run loudness` - analyse stream loudness (`scripts/analyze-station-loudness.ts`)
 - `npm run clean` - clears `.next/`, `out/`, and `node_modules/`
@@ -136,3 +136,11 @@ There are no automated tests. Before calling a change done, run `npm run format:
     - `NEXT_PUBLIC_POSTHOG_HOST` (defaults to `https://eu.i.posthog.com`)
     - See `src/lib/posthog.ts` and `src/components/posthog-analytics.tsx` for implementation.
 - Build outputs: The `out/` directory is the static export target. It must contain a `.nojekyll` file (added by workflow) to prevent GitHub Pages from treating underscored files as Jekyll partials.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
