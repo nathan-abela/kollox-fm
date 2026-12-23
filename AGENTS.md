@@ -129,7 +129,7 @@ There are no automated tests. Before calling a change done, run `npm run format:
 
 ## Deployment / environment
 
-- GitHub Pages deploy is via `.github/workflows/deploy-gh-pages.yml` (Node 20, on push to `main`) and uploads `./out`.
+- GitHub Pages deploy is via `.github/workflows/deploy-gh-pages.yml` (Node 24, on push to `main`) and uploads `./out`.
 - Deployment target: `src/config/site.ts` toggles between the custom domain (`USE_CUSTOM_DOMAIN: true`, current) and the GitHub Pages subpath. The `basePath` formula (`/${REPO_NAME}` in production when not on the custom domain, else empty) is duplicated in `next.config.ts` and `src/lib/config.ts`. Keep both identical.
 - PostHog analytics is intentionally production-only (`process.env.NODE_ENV === "production"` check in `src/lib/posthog.ts`) and requires env vars, passed as repository secrets in the workflow:
     - `NEXT_PUBLIC_POSTHOG_KEY`
