@@ -89,8 +89,8 @@ export function NowPlayingDesktop({
 							<DrawerTitle className="text-4xl lg:text-5xl">
 								{station.name}
 							</DrawerTitle>
-							{song && (
-								<p className="text-lg font-medium text-balance capitalize">
+							{station.metadata?.isEnabled && (
+								<p className="min-h-lh text-lg font-medium text-balance capitalize">
 									{song}
 								</p>
 							)}

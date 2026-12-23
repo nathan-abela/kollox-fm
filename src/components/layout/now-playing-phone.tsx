@@ -103,8 +103,8 @@ export function NowPlayingPhone({
 								<DrawerTitle className="text-2xl">
 									{station.name}
 								</DrawerTitle>
-								{song && (
-									<p className="text-lg font-medium text-balance capitalize">
+								{station.metadata?.isEnabled && (
+									<p className="min-h-lh text-lg font-medium text-balance capitalize">
 										{song}
 									</p>
 								)}
@@ -178,10 +178,10 @@ export function NowPlayingPhone({
 										? "Loading"
 										: "Stopped"}
 							</p>
-							{song && (
+							{station.metadata?.isEnabled && (
 								<ScrollingText
-									text={song}
-									className="mt-1 font-medium capitalize"
+									text={song ?? ""}
+									className="mt-1 min-h-lh font-medium capitalize"
 								/>
 							)}
 							<LiveBars

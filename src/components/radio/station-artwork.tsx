@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  *
  * A `cover` (the current track's album art) takes the main spot while set,
  * with the station image as a corner badge so the station stays recognisable.
- * Falls back to the station image alone if the cover fails to load.
+ * The station image stays in place until the cover has loaded.
  */
 export function StationArtwork({
 	station,
@@ -26,9 +26,10 @@ export function StationArtwork({
 	className?: string;
 	iconClassName?: string;
 }) {
-	const [failedImages, setFailedImages] = useState<string[]>([]);
-	const showCover = !!cover && !failedImages.includes(cover);
-	const src = showCover ? cover : station.image;
+	const [failedImage, setFailedImage] = useState<string | null>(null);
+	const [loadedCover, setLoadedCover] = useState<string | null>(null);
+	const hasStationImage = failedImage !== station.image;
+	const showCover = !!cover && cover === loadedCover;
 
 	return (
 		<div
@@ -37,28 +38,35 @@ export function StationArtwork({
 				className
 			)}
 		>
-			{failedImages.includes(src) ? (
-				<RadioTower className={cn("size-5", iconClassName)} />
-			) : (
+			{hasStationImage ? (
 				<Image
-					key={src}
-					src={src}
-					alt={showCover ? "Album cover" : station.name}
+					key={station.image}
+					src={station.image}
+					alt={showCover ? "" : station.name}
 					fill
 					className="object-cover"
-					onError={() => setFailedImages((prev) => [...prev, src])}
+					onError={() => setFailedImage(station.image)}
+				/>
+			) : (
+				<RadioTower className={cn("size-5", iconClassName)} />
+			)}
+			{cover && (
+				<Image
+					key={cover}
+					src={cover}
+					alt="Album cover"
+					fill
+					className={cn("object-cover", !showCover && "invisible")}
+					onLoad={() => setLoadedCover(cover)}
 				/>
 			)}
-			{showCover && !failedImages.includes(station.image) && (
+			{showCover && hasStationImage && (
 				<div className="absolute right-[6%] bottom-[6%] aspect-square w-[36%] max-w-20 overflow-hidden rounded-[22%] shadow-md ring-1 ring-black/10">
 					<Image
 						src={station.image}
 						alt={station.name}
 						fill
 						className="object-cover"
-						onError={() =>
-							setFailedImages((prev) => [...prev, station.image])
-						}
 					/>
 				</div>
 			)}
