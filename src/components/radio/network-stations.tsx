@@ -16,7 +16,7 @@ export function NetworkStations({ station }: { station: RadioStation }) {
 	if (networkStations.length === 0) return null;
 
 	return (
-		<section className="container mx-auto px-4 py-6 md:py-8">
+		<section className="container mx-auto px-4 py-4 md:py-6">
 			<h2 className="mb-4 text-lg font-semibold">
 				More from {station.network}
 			</h2>
