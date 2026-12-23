@@ -1,6 +1,6 @@
 "use client";
 
-import { MouseEvent, useRef, useState } from "react";
+import { MouseEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
 	ChevronUp,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { useAudioPlayer } from "@/lib/hooks/audio-player";
+import { LANDSCAPE_PHONE_QUERY } from "@/lib/hooks/use-media-query";
 import { RadioStation } from "@/lib/types/radio";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,6 +38,7 @@ import { ScrollingText } from "@/components/scrolling-text";
  * Features:
  * - Station info with image, name, and location. Below `md` the whole block opens the now-playing drawer.
  * - Playback controls: previous, play/pause, next.
+ * - Turning a phone sideways while a station plays opens the drawer, turning it back closes it again.
  * - From `md`: expand button for the now-playing drawer, external link to the station's website, volume control.
  */
 export function PlayerBar() {
@@ -52,9 +54,29 @@ export function PlayerBar() {
 	} = useAudioPlayer();
 	const [drawerOpen, setDrawerOpen] = useState(false);
 	const drawerOpenerRef = useRef<HTMLElement | null>(null);
+	const openedByRotationRef = useRef(false);
+
+	useEffect(() => {
+		const landscapePhone = window.matchMedia(LANDSCAPE_PHONE_QUERY);
+		const handleRotation = () => {
+			if (landscapePhone.matches && isPlaying && !drawerOpen) {
+				drawerOpenerRef.current = null;
+				openedByRotationRef.current = true;
+				setDrawerOpen(true);
+			} else if (!landscapePhone.matches && openedByRotationRef.current) {
+				openedByRotationRef.current = false;
+				setDrawerOpen(false);
+			}
+		};
+
+		landscapePhone.addEventListener("change", handleRotation);
+		return () =>
+			landscapePhone.removeEventListener("change", handleRotation);
+	}, [isPlaying, drawerOpen]);
 
 	const openDrawer = (e: MouseEvent<HTMLElement>) => {
 		drawerOpenerRef.current = e.currentTarget;
+		openedByRotationRef.current = false;
 		setDrawerOpen(true);
 	};
 

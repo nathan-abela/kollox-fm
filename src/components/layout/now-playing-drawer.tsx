@@ -10,10 +10,14 @@ import {
 
 import { useAudioPlayer } from "@/lib/hooks/audio-player";
 import { useFavourites } from "@/lib/hooks/use-favourites";
-import { useMediaQuery } from "@/lib/hooks/use-media-query";
+import {
+	LANDSCAPE_PHONE_QUERY,
+	useMediaQuery,
+} from "@/lib/hooks/use-media-query";
 import { RadioStation } from "@/lib/types/radio";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
 import { NowPlayingDesktop } from "@/components/layout/now-playing-desktop";
+import { NowPlayingLandscape } from "@/components/layout/now-playing-landscape";
 import { NowPlayingPhone } from "@/components/layout/now-playing-phone";
 
 const MD_QUERY = "(min-width: 48rem)";
@@ -25,9 +29,11 @@ const PHONE_SNAP_POINTS: (string | number)[] = ["448px", 1];
 /**
  * Now-playing view opened from the player bar. On phones it opens as a half
  * sheet that drags up to a full screen; from `md` it opens full screen
- * straight away. Owns the drawer shell: snap points, focus, keyboard
- * shortcuts (← → station, R random, F favourite, M mute, Esc close) and
- * closing by swipe, Escape, the close button or a station link.
+ * straight away. A phone on its side gets its own full-screen layout, which
+ * ignores swipes so a loose tap cannot close it. Owns the drawer shell: snap
+ * points, focus, keyboard shortcuts (← → station, R random, F favourite,
+ * M mute, Esc close) and closing by swipe, Escape, the close button or a
+ * station link.
  */
 export function NowPlayingDrawer({
 	open,
@@ -45,7 +51,8 @@ export function NowPlayingDrawer({
 }) {
 	const { currentStation, isLoading, setStation, playRandomStation, toggleMute } = useAudioPlayer(); // prettier-ignore
 	const { toggleFavourite } = useFavourites();
-	const isPhone = !useMediaQuery(MD_QUERY);
+	const isLandscapePhone = useMediaQuery(LANDSCAPE_PHONE_QUERY);
+	const isPhone = !useMediaQuery(MD_QUERY) && !isLandscapePhone;
 	const hasMouse = useMediaQuery(MOUSE_QUERY);
 	const [snap, setSnap] = useState<string | number | null>(PHONE_SNAP_POINTS[0]); // prettier-ignore
 	const playButtonRef = useRef<HTMLButtonElement>(null);
@@ -59,7 +66,7 @@ export function NowPlayingDrawer({
 				setActiveSnapPoint: setSnap,
 				fadeFromIndex: 0,
 			}
-		: {};
+		: { handleOnly: isLandscapePhone };
 
 	const close = () => onOpenChange(false);
 	const handleOpenChange = (next: boolean) => {
@@ -89,9 +96,9 @@ export function NowPlayingDrawer({
 	};
 
 	return (
-		// Keyed on the breakpoint: vaul cannot switch snap points on and off while open
+		// Keyed on the layout: vaul cannot switch snap points on and off while open
 		<Drawer
-			key={isPhone ? "phone" : "desktop"}
+			key={isLandscapePhone ? "landscape" : isPhone ? "phone" : "desktop"}
 			open={open}
 			onOpenChange={handleOpenChange}
 			{...snapProps}
@@ -116,7 +123,14 @@ export function NowPlayingDrawer({
 					}
 				}}
 			>
-				{isPhone ? (
+				{isLandscapePhone ? (
+					<NowPlayingLandscape
+						station={currentStation}
+						prevStation={prevStation}
+						nextStation={nextStation}
+						playButtonRef={playButtonRef}
+					/>
+				) : isPhone ? (
 					<NowPlayingPhone
 						station={currentStation}
 						full={snap === 1}

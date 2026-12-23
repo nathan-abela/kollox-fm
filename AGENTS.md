@@ -20,7 +20,7 @@
 - `src/lib/*`: shared code.
     - `src/lib/config.ts`: `siteUrl` (absolute URLs for metadata, sitemap, robots) and `basePath` (asset prefix), both derived from `src/config/site.ts`.
     - `src/lib/data/*`: static data sources (stations + surveys).
-    - `src/lib/hooks/*`: client hooks (`audio-player`, `station-filters`, `use-debounce`, `use-favourites`, `use-listen-tracking`, `use-media-query`, `use-search-tracking`, `use-station-metadata`, `use-track-cover`).
+    - `src/lib/hooks/*`: client hooks (`audio-player`, `station-filters`, `use-debounce`, `use-favourites`, `use-listen-tracking`, `use-media-query`, `use-search-tracking`, `use-station-metadata`, `use-track-cover`, `use-wake-lock`).
     - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`).
     - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters).
 - `scripts/analyze-station-loudness.ts`: stream loudness analysis (`npm run loudness`).
@@ -36,6 +36,7 @@
 - Audio playback is centralized in `src/lib/hooks/audio-player.tsx` (context provider + `useAudioPlayer`).
     - A single `<audio>` element lives in the provider, shared across the entire app.
     - UI controls live in `src/components/layout/player-bar.tsx` and station list/cards.
+    - The now-playing drawer (`src/components/layout/now-playing-drawer.tsx`) has three layouts: phone, desktop and landscape phone (`now-playing-landscape.tsx`, matched by `LANDSCAPE_PHONE_QUERY` on height and touch, since a phone on its side can be wider than `md`). Turning a phone sideways while a station plays opens it, turning it back closes it.
     - Station ordering mechanism: Pages (like `src/app/page.tsx`) call `setStationsOrder([...])` to define next/prev navigation order. PlayerBar reads this to enable skip controls.
     - State coordination: `currentStation` + `isPlaying` are global. All play buttons trigger `setStation(station)`, which auto-plays and updates `recentlyPlayed` in localStorage.
     - Volume persistence: Volume is debounced and saved to localStorage (`playerVolume` key).
