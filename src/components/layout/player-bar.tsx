@@ -15,6 +15,7 @@ import {
 
 import { useAudioPlayer } from "@/lib/hooks/audio-player";
 import { LANDSCAPE_PHONE_QUERY } from "@/lib/hooks/use-media-query";
+import { useMediaSession } from "@/lib/hooks/use-media-session";
 import { RadioStation } from "@/lib/types/radio";
 import { Button } from "@/components/ui/button";
 import {
@@ -56,6 +57,10 @@ export function PlayerBar() {
 	const drawerOpenerRef = useRef<HTMLElement | null>(null);
 	const openedByRotationRef = useRef(false);
 
+	const prevStation = getAdjacentStation(currentStation, stationsOrder, -1);
+	const nextStation = getAdjacentStation(currentStation, stationsOrder, 1);
+	useMediaSession(prevStation, nextStation);
+
 	useEffect(() => {
 		const landscapePhone = window.matchMedia(LANDSCAPE_PHONE_QUERY);
 		const handleRotation = () => {
@@ -83,13 +88,6 @@ export function PlayerBar() {
 	if (!currentStation) {
 		return null;
 	}
-
-	// prettier-ignore
-	const prevIdx = getRelativeStationIndex(currentStation.id, stationsOrder, -1);
-	// prettier-ignore
-	const nextIdx = getRelativeStationIndex(currentStation.id, stationsOrder, 1);
-	const prevStation = prevIdx === null ? null : stationsOrder[prevIdx];
-	const nextStation = nextIdx === null ? null : stationsOrder[nextIdx];
 
 	const songOrLocation = currentSong?.toLowerCase() ?? currentStation.location; // prettier-ignore
 
@@ -322,20 +320,16 @@ function SkipPreview({
 }
 
 /**
- * Returns the index of the next station in the list based on the current station ID and direction.
- * If the current station is not found, returns null.
- *
- * @param currentId - The ID of the current station.
- * @param stations - The list of radio stations.
- * @param direction - 1 for next, -1 for previous.
- * @returns The index of the next station or null if not found.
+ * Returns the station after (`1`) or before (`-1`) the current one, wrapping
+ * around the list. Null when the current station isn't in the list or is the
+ * only one in it.
  */
-function getRelativeStationIndex(
-	currentId: string,
+function getAdjacentStation(
+	current: RadioStation | null,
 	stations: RadioStation[],
 	direction: 1 | -1
-): number | null {
-	const idx = stations.findIndex((s) => s.id === currentId);
-	if (idx === -1) return null;
-	return (idx + direction + stations.length) % stations.length;
+): RadioStation | null {
+	const idx = stations.findIndex((s) => s.id === current?.id);
+	if (idx === -1 || stations.length === 1) return null;
+	return stations[(idx + direction + stations.length) % stations.length];
 }

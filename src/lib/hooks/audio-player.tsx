@@ -289,7 +289,20 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 		};
 
 		const handlePlaying = () => startListen(currentStation.id);
-		const handlePause = () => endListen("pause");
+		const handlePause = () => {
+			endListen("pause");
+
+			// The phone can pause the audio itself, ex. for a call or when
+			// headphones are unplugged. Nothing is loaded yet when the event
+			// is left over from switching stations.
+			const element = activeAudioRef.current;
+			if (
+				element?.paused &&
+				element.readyState > HTMLMediaElement.HAVE_NOTHING
+			) {
+				setIsPlaying(false);
+			}
+		};
 		const handleEnded = () => endListen("ended");
 
 		activeAudioRef.current.addEventListener("canplay", handleCanPlay);
