@@ -8,12 +8,12 @@
     - All routes must be pre-rendered at build time via `generateStaticParams()` for dynamic routes.
     - No server-side runtime features (API routes, ISR, middleware).
         - Images require `unoptimized: true` in `next.config.ts`.
-        - `sitemap.ts` and `robots.ts` use `export const dynamic = "force-static"`.
+        - `sitemap.ts`, `robots.ts` and `manifest.ts` use `export const dynamic = "force-static"`.
 
 ## Repo layout
 
 - `src/app/*`: routes and layouts. `src/app/layout.tsx` wires global providers (`ThemeProvider`, `StationFiltersProvider`, `AudioPlayerProvider`), always-on UI (Header/Footer/PlayerBar/Toaster) and `PostHogAnalytics`.
-    - Static pages: `/about`, `/privacy`, `/terms`, `/survey-results` (index), plus `not-found.tsx`, `sitemap.ts`, `robots.ts`.
+    - Static pages: `/about`, `/privacy`, `/terms`, `/survey-results` (index), plus `not-found.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts`.
     - Dynamic routes: `/station/[id]` (`layout.tsx` holds `generateStaticParams`, `generateMetadata` and JSON-LD, `page.tsx` renders), `/survey-results/[year]`.
 - `src/config/site.ts`: deployment target (`USE_CUSTOM_DOMAIN`, `CUSTOM_DOMAIN_URL`, `GITHUB_PAGES_URL`, `REPO_NAME`).
 - `src/components/*`: app components (`radio`, `survey-results`, `layout`, `ui`, `icons`, `illustrations`) plus root-level `theme-provider`, `theme-toggle`, `survey-toast`, `posthog-analytics`, `breakpoint-indicator`, `scrolling-text`.
@@ -24,6 +24,7 @@
     - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`).
     - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters).
 - `scripts/analyze-station-loudness.ts`: stream loudness analysis (`npm run loudness`).
+- Installing: `src/app/manifest.ts` lets phones and desktop browsers install the site as an app. There is no service worker, so nothing works offline. Every PostHog event carries `is_installed_app`, set in `initPostHog`, which tells those visits apart without an event of its own. Its icons in `public/images/icons/` are drawn from `brand-identity/svg/icon.svg`. The maskable one fills the square and has a smaller mark, so Android can crop it to any shape. `ThemeColor` (`src/components/theme-color.tsx`) matches the phone's status bar to the theme.
 - OG images: `src/lib/og.tsx` holds the templates as JSX for `next/og`. The build renders them through `src/app/og.png/route.tsx` (site) and `src/app/og/[file]/route.tsx` (one per enabled station), so nothing generated is committed. `.github/assets/og.png` is a copy for the README. Refresh it from `out/og.png` after changing the site image.
 - `brand-identity/*`: the logo. `src/app/favicon.ico`, `icon.svg` and `apple-icon.png` are copies of its icon files, and `SiteLogo` (`src/components/icons/site-logo.tsx`) draws the mark in the footer and about page. The header and OG images show the name only. The about page also explains the logo with `LogoCross` (`src/components/illustrations/logo-cross.tsx`). `svg/` and `png/` hold the exported files and `README.md` shows them. Its three colours are site tokens (dark and light page backgrounds, muted grey). `brand-identity/archive/` holds explored directions and the steps to rebuild the files (`make-logo/final/rebuild.md`), and is not committed.
 - `docs/*`: design and audit notes.

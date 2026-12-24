@@ -12,6 +12,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { PlayerBar } from "@/components/layout/player-bar";
 import { PostHogAnalytics } from "@/components/posthog-analytics";
+import { ThemeColor } from "@/components/theme-color";
 import { ThemeProvider } from "@/components/theme-provider";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -67,6 +68,7 @@ export default function RootLayout({
 					enableSystem={false}
 					disableTransitionOnChange
 				>
+					<ThemeColor />
 					<StationFiltersProvider>
 						<AudioPlayerProvider>
 							<TooltipProvider>

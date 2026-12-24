@@ -20,3 +20,6 @@ export const siteUrl = USE_CUSTOM_DOMAIN ? CUSTOM_DOMAIN_URL : GITHUB_PAGES_URL;
 
 /** The base path prefix for assets (empty for custom domain, `/repo-name` for GitHub Pages). */
 export const basePath = isProd && !USE_CUSTOM_DOMAIN ? `/${REPO_NAME}` : "";
+
+/** `--background` of each theme in `globals.css`, for places that need a plain hex value. */
+export const themeColors = { dark: "#0a0b0d", light: "#f7f8fa" } as const;
