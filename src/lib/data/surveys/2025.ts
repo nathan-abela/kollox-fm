@@ -14,6 +14,7 @@ export const survey2025: Survey = {
 		notes: [
 			"Figures and metrics are from the Broadcasting Authority - Audience Survey September 2025.",
 			"Extrapolated to Malta population 12+ where indicated.",
+			"Daily figures are the average audience per half-hour across the day, not the number of people who listened that day.",
 		],
 		rawSourcePath: `${basePath}/reports/2025_BA_Audience_Survey_Radio_Listening_Report.pdf`,
 	},
@@ -42,7 +43,7 @@ export const survey2025: Survey = {
 			weeklySharePct: 13.7,
 			stationListeners: 44883,
 			dailyListeners: {
-				"2025-09-14": 4789,
+				"2025-09-14": 4821,
 				"2025-09-15": 7663,
 				"2025-09-16": 6865,
 				"2025-09-17": 7663,
@@ -78,7 +79,7 @@ export const survey2025: Survey = {
 			weeklySharePct: 12.9,
 			stationListeners: 39629,
 			dailyListeners: {
-				"2025-09-14": 2810,
+				"2025-09-14": 4789,
 				"2025-09-15": 7727,
 				"2025-09-16": 7791,
 				"2025-09-17": 6897,
@@ -92,15 +93,6 @@ export const survey2025: Survey = {
 			label: "No radio",
 			mostFollowedPct: 17.5,
 			stationListeners: 57801,
-			dailyListeners: {
-				"2025-09-14": 0,
-				"2025-09-15": 0,
-				"2025-09-16": 0,
-				"2025-09-17": 0,
-				"2025-09-18": 0,
-				"2025-09-19": 0,
-				"2025-09-20": 0,
-			},
 		},
 		{
 			id: "bay-fm",
@@ -126,16 +118,16 @@ export const survey2025: Survey = {
 			fmFrequency: "91.7",
 			location: "Pieta",
 			mostFollowedPct: 9.9,
-			weeklySharePct: 2.0,
+			weeklySharePct: 8.1,
 			stationListeners: 32842,
 			dailyListeners: {
-				"2025-09-14": 479,
-				"2025-09-15": 1181,
-				"2025-09-16": 1373,
-				"2025-09-17": 1149,
-				"2025-09-18": 1022,
-				"2025-09-19": 1022,
-				"2025-09-20": 734,
+				"2025-09-14": 2810,
+				"2025-09-15": 5013,
+				"2025-09-16": 4470,
+				"2025-09-17": 4789,
+				"2025-09-18": 4566,
+				"2025-09-19": 4055,
+				"2025-09-20": 2810,
 			},
 		},
 		{
@@ -147,7 +139,7 @@ export const survey2025: Survey = {
 			weeklySharePct: 9.3,
 			stationListeners: 24741,
 			dailyListeners: {
-				"2025-09-14": 4821,
+				"2025-09-14": 4279,
 				"2025-09-15": 5300,
 				"2025-09-16": 5364,
 				"2025-09-17": 4215,
@@ -339,7 +331,7 @@ export const survey2025: Survey = {
 		{
 			timeband: "07:00-07:30",
 			listeners: 163113,
-			topStationId: "one-radio",
+			topStationId: "calypso-radio",
 		},
 	],
 	programmes: [

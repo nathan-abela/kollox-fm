@@ -14,6 +14,7 @@ export const survey2024: Survey = {
 		notes: [
 			"Figures and metrics are from the Broadcasting Authority - Audience Survey July 2024.",
 			"Extrapolated to Malta population 12+ where indicated.",
+			"Daily figures are the average audience per half-hour across the day, not the number of people who listened that day.",
 		],
 		rawSourcePath: `${basePath}/reports/2024_BA_Audience_Survey_Radio_Listening_Report.pdf`,
 	},
@@ -92,22 +93,13 @@ export const survey2024: Survey = {
 			label: "No radio",
 			mostFollowedPct: 11.7,
 			stationListeners: 35688,
-			dailyListeners: {
-				"2024-07-21": 0,
-				"2024-07-22": 0,
-				"2024-07-23": 0,
-				"2024-07-24": 0,
-				"2024-07-25": 0,
-				"2024-07-26": 0,
-				"2024-07-27": 0,
-			},
 		},
 		{
 			id: "bay-fm",
 			label: "89.7 Bay",
 			fmFrequency: "89.7",
 			location: "St. Julian's",
-			mostFollowedPct: 10.9,
+			mostFollowedPct: 11.3,
 			weeklySharePct: 6.1,
 			stationListeners: 34374,
 			dailyListeners: {
@@ -224,7 +216,7 @@ export const survey2024: Survey = {
 				"2024-07-23": 1149,
 				"2024-07-24": 1054,
 				"2024-07-25": 543,
-				"2024-07-26": 440,
+				"2024-07-26": 447,
 				"2024-07-27": 0,
 			},
 		},
@@ -254,7 +246,7 @@ export const survey2024: Survey = {
 			stationListeners: 3503,
 			dailyListeners: {
 				"2024-07-21": 0,
-				"2024-07-22": 227,
+				"2024-07-22": 224,
 				"2024-07-23": 192,
 				"2024-07-24": 447,
 				"2024-07-25": 128,
@@ -285,8 +277,8 @@ export const survey2024: Survey = {
 			label: "Radju Malta 2",
 			fmFrequency: "105.9",
 			location: "Pieta",
-			mostFollowedPct: 0.2,
-			weeklySharePct: 0.2,
+			mostFollowedPct: 0.1,
+			weeklySharePct: 0.02,
 			stationListeners: 438,
 			dailyListeners: {
 				"2024-07-21": 32,
@@ -357,7 +349,7 @@ export const survey2024: Survey = {
 		{
 			timeband: "07:00-07:30",
 			listeners: 167053,
-			topStationId: "one-radio",
+			topStationId: "calypso-radio",
 		},
 	],
 	programmes: [
@@ -1264,7 +1256,7 @@ export const survey2024: Survey = {
 		{
 			id: "quddiesa-ruzarju",
 			name: "Quddiesa tal-Jum / Ruzarju (various)",
-			stationId: "radju-malta",
+			stationId: null,
 			totalRespondents: 2,
 			percentage: 0.1,
 			ageDemographics: {
@@ -1344,7 +1336,7 @@ export const survey2024: Survey = {
 		{
 			id: "super-spencer",
 			name: "Super Spencer - DJ Spencer",
-			stationId: "campus-fm",
+			stationId: "calypso-radio",
 			totalRespondents: 1,
 			percentage: 0.1,
 			ageDemographics: {

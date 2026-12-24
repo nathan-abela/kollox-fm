@@ -14,6 +14,7 @@ export const survey2023: Survey = {
 		notes: [
 			"Figures and metrics are from the Broadcasting Authority - Audience Survey July 2023.",
 			"Extrapolated to Malta population 12+ where indicated.",
+			"Daily figures are the average audience per half-hour across the day, not the number of people who listened that day.",
 		],
 		rawSourcePath: `${basePath}/reports/2023_BA_Audience_Survey_Radio_Listening_Report.pdf`,
 	},
@@ -198,7 +199,7 @@ export const survey2023: Survey = {
 		{
 			id: "bay-easy",
 			label: "Bay Easy",
-			fmFrequency: "100.2",
+			fmFrequency: "DAB+",
 			location: "St. Julian's",
 			mostFollowedPct: 2.3,
 			weeklySharePct: 1.87,
@@ -306,15 +307,6 @@ export const survey2023: Survey = {
 			label: "No radio",
 			mostFollowedPct: 15.7,
 			stationListeners: 46416,
-			dailyListeners: {
-				"2023-07-23": 0,
-				"2023-07-24": 0,
-				"2023-07-25": 0,
-				"2023-07-26": 0,
-				"2023-07-27": 0,
-				"2023-07-28": 0,
-				"2023-07-29": 0,
-			},
 		},
 	],
 	timebands: [
