@@ -5,7 +5,7 @@ import { survey2018 } from "@/lib/data/surveys/2018";
 import { survey2019 } from "@/lib/data/surveys/2019";
 import { survey2020 } from "@/lib/data/surveys/2020";
 import { survey2021 } from "@/lib/data/surveys/2021";
-import { survey2022 } from "@/lib/data/surveys/2022";
+import { report2022 } from "@/lib/data/surveys/2022";
 import { report2023 } from "@/lib/data/surveys/2023";
 import { report2024 } from "@/lib/data/surveys/2024";
 import { report2025 } from "@/lib/data/surveys/2025";
@@ -25,7 +25,7 @@ const SURVEYS: Record<string, Survey> = {
 	[survey2019.meta.id]: survey2019 as Survey,
 	[survey2020.meta.id]: survey2020 as Survey,
 	[survey2021.meta.id]: survey2021 as Survey,
-	[survey2022.meta.id]: survey2022 as Survey,
+	[report2022.id]: toSurvey(report2022),
 	[report2023.id]: toSurvey(report2023),
 	[report2024.id]: toSurvey(report2024),
 	[report2025.id]: toSurvey(report2025),

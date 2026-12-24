@@ -78,7 +78,7 @@
 
 - Surveys are static, typed datasets in `src/lib/data/surveys/*`, accessed through helpers in `src/lib/data/surveys/index.ts` (`getSurveyById`, `getAllSurveys`, `getLatestSurvey`, `getRankedStations`, `getStationSurveyRank`, `getStationSurveyHistory`, `getSurveyStationLabel`).
     - The dynamic route `src/app/survey-results/[year]/page.tsx` uses `generateStaticParams()` because the app is statically exported.
-    - 2023 onwards are stored as the report's own tables (`SurveyReport` in `src/lib/types/survey-report.ts`), and `toSurvey` in `src/lib/survey-from-report.ts` turns them into the `Survey` shape the pages read. 2015 to 2022 are still written as `Survey` and move over later.
+    - 2022 onwards are stored as the report's own tables (`SurveyReport` in `src/lib/types/survey-report.ts`), and `toSurvey` in `src/lib/survey-from-report.ts` turns them into the `Survey` shape the pages read. 2015 to 2021 are still written as `Survey` and move over later.
     - Store what the report prints and work out the rest, such as rank and leader. A blank or "-" is `null`, which means too few to show, not zero.
     - `reach` is who named the station among up to three heard the day before, not a favourite station. `averageAudience` is listeners per half-hour, not listeners that day.
     - Half-hour audiences are in `half-hours/<year>.ts`. Import those files only from the page that shows them, since `surveys/index.ts` ships to every visitor.
@@ -123,7 +123,7 @@
     - No other outlets of the same owner that aren't radio stations, such as TV channels or newspapers. The owner's other radio stations are fine.
     - No language claims, since presenters and shows vary.
     - Frequency and location come from the station's own data.
-- Survey years: The `id` (`meta.id` up to 2022) must match the filename (ex. `2025.ts` -> `id: "2025"`) and becomes the URL param.
+- Survey years: The `id` (`meta.id` up to 2021) must match the filename (ex. `2025.ts` -> `id: "2025"`) and becomes the URL param.
 
 ## Dev workflows
 
