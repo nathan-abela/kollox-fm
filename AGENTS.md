@@ -38,6 +38,10 @@
     - A single `<audio>` element lives in the provider, shared across the entire app.
     - UI controls live in `src/components/layout/player-bar.tsx` and station list/cards.
     - The now-playing drawer (`src/components/layout/now-playing-drawer.tsx`) has three layouts: phone, desktop and landscape phone (`now-playing-landscape.tsx`, matched by `LANDSCAPE_PHONE_QUERY` on height and touch, since a phone on its side can be wider than `md`). Turning a phone sideways while a station plays opens it, turning it back closes it. While open it has a history entry of its own, so the Back button closes it (`use-back-to-close.ts`).
+    - The bars in the phone and desktop drawers (`SoundBars`) follow the real sound, read from the side in `src/lib/audio-tap.ts` so playback never depends on it. Where the sound cannot be read they fall back to the decorative `LiveBars` animation:
+        - Every browser on iPhone and iPad, and Safari on Mac: no `captureStream()`. Do not route playback through Web Audio to get around it, since Safari can go silent in the background.
+        - Firefox before version 149, for the same reason.
+        - Stations marked `corsBlocked`, in every browser.
     - The lock screen, notification and car controls come from the Media Session API in `src/lib/hooks/use-media-session.ts`, called by `PlayerBar`. They follow the same station order as the skip buttons.
     - Station ordering mechanism: Pages (like `src/app/page.tsx`) call `setStationsOrder([...])` to define next/prev navigation order. PlayerBar reads this to enable skip controls.
     - State coordination: `currentStation` + `isPlaying` are global. All play buttons trigger `setStation(station)`, which auto-plays and updates `recentlyPlayed` in localStorage.
@@ -108,6 +112,7 @@
     - No CORS on Shoutcast: try `<server>/stats?sid=1&json=1&callback=cb`. If it returns `cb({...})`, use `shoutcast-jsonp`.
     - Check the server type before picking a method: some stations labelled Shoutcast are actually Icecast/AzuraCast (`status-json.xsl`), and the metadata host may differ from the one in `streamUrl`.
     - An empty title or a station slogan instead of a song means the station doesn't send song info. Leave metadata disabled with a `// No song metadata provided by station.` comment.
+- Station `corsBlocked`: Set it on stations whose stream does not send CORS headers for the site. They play without `crossOrigin` and keep the decorative bars in the now-playing drawer. A station missing the flag still plays, after one failed attempt.
 - Station networks: Optional `network` on stations that share a public brand with other stations (ex. `"Bay"`, `"Radio 105"`). The value is printed as the section heading, so it is the brand name, not the company that owns the stations. Set it only where the stations' own websites show the shared brand, and add a new brand to `StationNetwork` in `src/lib/types/radio.ts`. Code, data and docs say "network". "Sister station" is for description prose only.
 - Station socials: Optional `socials` object on stations with `facebook`, `instagram`, `tiktok`, `youtube` URLs. Displayed on station detail pages.
 - Station descriptions: Optional `description` on stations, shown as the about paragraph on the station page and used as its meta description and JSON-LD `description`. Without one, the meta description falls back to a generic line and the page shows nothing. Write one to three sentences covering owner, launch year, format and platforms, following these rules:

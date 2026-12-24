@@ -222,6 +222,7 @@ export const stations: RadioStation[] = [
 			instagram: "https://instagram.com/pureradiomalta",
 		},
 		lufs: -10.5,
+		corsBlocked: true, // Sends the headers, but timed out in one check.
 	},
 	{
 		id: "smash-radio",
@@ -243,6 +244,7 @@ export const stations: RadioStation[] = [
 			youtube: "https://youtube.com/smashmalta",
 		},
 		lufs: -11.0,
+		corsBlocked: true,
 	},
 	{
 		id: "calypso-radio",
@@ -996,6 +998,7 @@ export const stations: RadioStation[] = [
 			instagram: "https://www.instagram.com/fantasyradiomalta",
 		},
 		lufs: -11.0,
+		corsBlocked: true,
 	},
 	// Seasonal/ Special Stations
 	{
