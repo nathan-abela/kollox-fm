@@ -399,6 +399,12 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 		setStation(others[Math.floor(Math.random() * others.length)]);
 	}, [stationsOrder, currentStation, setStation]);
 
+	// Moving the slider is a request to hear something, so it also unmutes
+	const changeVolume = useCallback((newVolume: number) => {
+		setVolume(newVolume);
+		setIsMuted(false);
+	}, []);
+
 	// Toggles the mute state
 	const toggleMute = useCallback(() => {
 		setIsMuted((prev) => !prev);
@@ -459,7 +465,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 				setStation,
 				playRandomStation,
 				togglePlayPause,
-				setVolume,
+				setVolume: changeVolume,
 				toggleMute,
 				clearRecentlyPlayed,
 				setStationsOrder,
