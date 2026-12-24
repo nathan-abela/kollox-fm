@@ -14,7 +14,7 @@ export const survey2018: Survey = {
 		notes: [
 			"Figures and metrics are from the Broadcasting Authority - Audience Survey October 2018.",
 			"Extrapolated to Malta population 12+ where indicated.",
-			"Daily listener figures represent average daily audience per station across the assessment week.",
+			"Daily figures are the average audience per half-hour across the day, not the number of people who listened that day.",
 			"Age brackets 31-50 and 51-70 are combined in this report; mapped to age31to40 and age51to60 respectively.",
 			"Programme preference data is not available for this survey period.",
 		],

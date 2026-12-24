@@ -19,7 +19,7 @@ export const survey2016: Survey = {
 		notes: [
 			"Figures and metrics are from the Broadcasting Authority - Audience Survey October 2016.",
 			"Extrapolated to Malta population 12+ where indicated.",
-			"Daily listener figures represent average daily audience per station across the assessment week.",
+			"Daily figures are the average audience per half-hour across the day, not the number of people who listened that day.",
 			"Age brackets 31-50 and 51-70 are combined in this report; mapped to age31to40 and age51to60 respectively.",
 			"age41to50 and age61to70 are not separately reported for this period and are set to null.",
 			"Demographic counts are estimated from percentages using the radio listening population (186,593) as the denominator, as raw counts are not reported per station for this survey period.",

@@ -11,7 +11,7 @@ const oldestYear = surveyYears[surveyYears.length - 1];
 
 export const metadata: Metadata = {
 	title: "Malta Radio Audience Survey Results",
-	description: `Broadcasting Authority radio audience survey results for Malta from ${oldestYear} to ${newestYear}: most followed stations, daily reach, and popular programmes.`,
+	description: `Broadcasting Authority radio audience survey results for Malta from ${oldestYear} to ${newestYear}: most followed stations, daily audience, and popular programmes.`,
 };
 
 export default function SurveyResults() {

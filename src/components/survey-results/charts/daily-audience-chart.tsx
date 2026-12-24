@@ -347,7 +347,7 @@ export function DailyAudienceChart({
 								}).format(value)
 							}
 							label={{
-								value: "Daily Listeners",
+								value: "Average audience per half-hour",
 								angle: -90,
 								position: "insideLeft",
 								style: { textAnchor: "middle" },
@@ -376,9 +376,10 @@ export function DailyAudienceChart({
 
 			<CardFooter>
 				<p className="text-muted-foreground text-xs italic">
-					Daily listener counts from Broadcasting Authority survey
-					{surveyWeek && ` (${surveyWeek})`}. Top {DEFAULT_TOP_COUNT}{" "}
-					stations shown by default.
+					Average audience per half-hour on each day
+					{surveyWeek && ` (${surveyWeek})`}, not everyone who
+					listened that day. Top {DEFAULT_TOP_COUNT} stations shown by
+					default.
 				</p>
 			</CardFooter>
 		</Card>

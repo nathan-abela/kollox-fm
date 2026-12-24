@@ -129,10 +129,10 @@ export const WeeklyAveragesTable: React.FC<WeeklyAveragesTableProps> = ({
 			<CardHeader>
 				<CardTitle className="flex items-center gap-2 text-lg font-semibold">
 					<TableIcon className="text-muted-foreground h-5 w-5" />
-					Weekly Average Listeners
+					Weekly Average Audience
 				</CardTitle>
 				<CardDescription>
-					Average daily listeners calculated across all surveyed days.
+					Average audience per half-hour across the survey week.
 				</CardDescription>
 			</CardHeader>
 
@@ -162,7 +162,7 @@ export const WeeklyAveragesTable: React.FC<WeeklyAveragesTableProps> = ({
 								className="hover:bg-accent cursor-pointer rounded-sm px-2"
 								onClick={() => handleSort("average")}
 							>
-								Weekly Avg. Listeners
+								Average audience
 								{renderSortIcon("average")}
 							</TableHead>
 							<TableHead
