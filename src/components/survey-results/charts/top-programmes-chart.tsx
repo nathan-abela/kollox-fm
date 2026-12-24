@@ -13,6 +13,7 @@ import {
 
 import { getSurveyStationLabel } from "@/lib/data/surveys";
 import { useIsPhone } from "@/lib/hooks/use-media-query";
+import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,7 +52,7 @@ const ProgrammeTooltip = ({ active, payload }: ProgrammeTooltipProps) => {
 				{data.percentage.toFixed(1)}% preference
 			</p>
 			<p className="text-muted-foreground text-xs">
-				{data.totalRespondents} respondents
+				Named by {formatNumber(data.totalRespondents)} people
 			</p>
 		</div>
 	);
@@ -183,8 +184,11 @@ export function TopProgrammesChart({ survey }: { survey: Survey }) {
 					</div>
 				)}
 				<p className="text-muted-foreground text-xs italic">
-					Based on {formatNumber(survey.meta.sampleRadioListeners)}{" "}
-					respondents who are radio listeners.
+					Percentages are of people who{" "}
+					{isShareOfListeners(survey.meta.id)
+						? "listen to local radio"
+						: "named a specific programme"}
+					.
 				</p>
 			</CardContent>
 		</Card>

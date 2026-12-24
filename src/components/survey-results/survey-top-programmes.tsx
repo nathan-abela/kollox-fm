@@ -66,7 +66,7 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 								</p>
 								{/* prettier-ignore */}
 								<p className="text-muted-foreground text-sm">
-									{formatNumber(programme.totalRespondents) ?? 0} votes
+									Named by {formatNumber(programme.totalRespondents) ?? 0}
 								</p>
 							</div>
 						</div>
@@ -88,7 +88,7 @@ export function SurveyTopProgrammes({ survey }: { survey: Survey }) {
 						</p>
 						{/* prettier-ignore */}
 						<p className="text-muted-foreground text-sm">
-							{formatNumber(noPreferredProgramme.totalRespondents) ?? 0} respondents
+							{formatNumber(noPreferredProgramme.totalRespondents) ?? 0} people
 						</p>
 
 						<div className="bg-muted my-4 h-px w-16" />
