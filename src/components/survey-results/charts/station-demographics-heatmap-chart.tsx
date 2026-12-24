@@ -4,7 +4,9 @@ import { useMemo, useState } from "react";
 import { Radio } from "lucide-react";
 
 import { getSurveyStationLabel } from "@/lib/data/surveys";
+import { getAgeBrackets } from "@/lib/survey-format";
 import type { AgeDemographics, Survey } from "@/lib/types/survey";
+import { cn } from "@/lib/utils";
 import {
 	Card,
 	CardContent,
@@ -14,20 +16,6 @@ import {
 } from "@/components/ui/card";
 
 type AgeBracketKey = keyof AgeDemographics;
-
-/**
- * Age brackets configuration in display order (left to right in heatmap columns).
- * Combines type-safe keys with human-readable labels.
- */
-const AGE_BRACKETS = [
-	{ key: "age12to20", label: "12-20" },
-	{ key: "age21to30", label: "21-30" },
-	{ key: "age31to40", label: "31-40" },
-	{ key: "age41to50", label: "41-50" },
-	{ key: "age51to60", label: "51-60" },
-	{ key: "age61to70", label: "61-70" },
-	{ key: "age71plus", label: "71+" },
-] as const;
 
 /**
  * Returns the appropriate heatmap color CSS variable based on normalized intensity.
@@ -69,6 +57,15 @@ export function StationDemographicsHeatmapChart({
 	const [activeStation, setActiveStation] = useState<string | null>(null);
 	const [activeAge, setActiveAge] = useState<string | null>(null);
 
+	const ageBrackets = useMemo(
+		() => getAgeBrackets(survey.meta.id),
+		[survey.meta.id]
+	);
+	const gridColumns =
+		ageBrackets.length === 5
+			? "grid-cols-[112px_repeat(5,minmax(44px,1fr))] sm:grid-cols-[160px_repeat(5,1fr)]"
+			: "grid-cols-[112px_repeat(7,minmax(44px,1fr))] sm:grid-cols-[160px_repeat(7,1fr)]";
+
 	const { heatmapData, maxValue } = useMemo(() => {
 		if (!survey?.programmes) return { heatmapData: [], maxValue: 0 };
 
@@ -103,7 +100,7 @@ export function StationDemographicsHeatmapChart({
 			stationData.count++;
 
 			// Sum age demographics across all station programmes
-			AGE_BRACKETS.forEach(({ key }) => {
+			ageBrackets.forEach(({ key }) => {
 				const pct = p.ageDemographics?.[key]?.percentage || 0;
 				stationData.demographics[key] += pct;
 			});
@@ -112,7 +109,7 @@ export function StationDemographicsHeatmapChart({
 		// All stations with programme data, sorted by total percentage
 		const stations = Array.from(stationMap.entries())
 			.map(([station, data]) => {
-				const total = AGE_BRACKETS.reduce(
+				const total = ageBrackets.reduce(
 					(sum, { key }) => sum + data.demographics[key],
 					0
 				);
@@ -123,7 +120,7 @@ export function StationDemographicsHeatmapChart({
 		// Find maximum value across all cells for color intensity scaling
 		let maxValue = 0;
 		stations.forEach(({ data }) => {
-			AGE_BRACKETS.forEach(({ key }) => {
+			ageBrackets.forEach(({ key }) => {
 				maxValue = Math.max(maxValue, data.demographics[key]);
 			});
 		});
@@ -132,14 +129,14 @@ export function StationDemographicsHeatmapChart({
 		const heatmapData = stations.map(({ station, data }) => ({
 			station: getSurveyStationLabel(survey, station) ?? station,
 			programmeCount: data.count,
-			demographics: AGE_BRACKETS.map(({ key, label }) => ({
+			demographics: ageBrackets.map(({ key, label }) => ({
 				age: label,
 				value: data.demographics[key],
 			})),
 		}));
 
 		return { heatmapData, maxValue };
-	}, [survey]);
+	}, [survey, ageBrackets]);
 
 	return (
 		<Card data-slot="station-demographics-heatmap-chart">
@@ -157,11 +154,11 @@ export function StationDemographicsHeatmapChart({
 				<div className="overflow-x-auto">
 					<div className="min-w-full">
 						{/* Header row with age brackets */}
-						<div className="mb-2 grid grid-cols-[112px_repeat(7,minmax(44px,1fr))] gap-2 sm:grid-cols-[160px_repeat(7,1fr)]">
+						<div className={cn("mb-2 grid gap-2", gridColumns)}>
 							<div className="bg-card text-muted-foreground sticky left-0 z-10 -mr-2 pr-2 text-xs font-medium">
 								Station
 							</div>
-							{AGE_BRACKETS.map(({ key, label }) => (
+							{ageBrackets.map(({ key, label }) => (
 								<div
 									key={key}
 									className={`text-center text-xs font-medium transition-colors ${
@@ -180,7 +177,7 @@ export function StationDemographicsHeatmapChart({
 							{heatmapData.map((stationData) => (
 								<div
 									key={stationData.station}
-									className="grid grid-cols-[112px_repeat(7,minmax(44px,1fr))] gap-2 sm:grid-cols-[160px_repeat(7,1fr)]"
+									className={cn("grid gap-2", gridColumns)}
 								>
 									{/* Station name and programme count; the solid wrapper covers the column gap so scrolled cells don't show through */}
 									<div className="bg-card sticky left-0 z-10 -mr-2 flex pr-2">

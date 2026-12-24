@@ -22,7 +22,7 @@
     - `src/lib/data/*`: static data sources (stations + surveys).
     - `src/lib/hooks/*`: client hooks (`audio-player`, `station-filters`, `use-debounce`, `use-favourites`, `use-listen-tracking`, `use-media-query`, `use-media-session`, `use-search-tracking`, `use-station-metadata`, `use-track-cover`, `use-wake-lock`).
     - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`).
-    - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters).
+    - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters), `src/lib/survey-format.ts` (what changed between survey years: age brackets and what "most followed" is a share of).
 - `scripts/analyze-station-loudness.ts`: stream loudness analysis (`npm run loudness`).
 - Installing: `src/app/manifest.ts` lets phones and desktop browsers install the site as an app. There is no service worker, so nothing works offline. Every PostHog event carries `is_installed_app`, set in `initPostHog`, which tells those visits apart without an event of its own. Its icons in `public/images/icons/` are drawn from `brand-identity/svg/icon.svg`. The maskable one fills the square and has a smaller mark, so Android can crop it to any shape. `ThemeColor` (`src/components/theme-color.tsx`) matches the phone's status bar to the theme.
 - OG images: `src/lib/og.tsx` holds the templates as JSX for `next/og`. The build renders them through `src/app/og.png/route.tsx` (site) and `src/app/og/[file]/route.tsx` (one per enabled station), so nothing generated is committed. `.github/assets/og.png` is a copy for the README. Refresh it from `out/og.png` after changing the site image.

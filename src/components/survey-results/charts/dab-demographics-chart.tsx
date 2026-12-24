@@ -13,6 +13,7 @@ import {
 } from "recharts";
 
 import { useIsPhone } from "@/lib/hooks/use-media-query";
+import { getAgeBrackets } from "@/lib/survey-format";
 import type { DabOwnership } from "@/lib/types/survey";
 import {
 	Card,
@@ -30,6 +31,7 @@ import {
 
 interface DabDemographicsChartProps {
 	dabOwnership: DabOwnership;
+	surveyId: string;
 }
 
 const COMPACT_NUMBER = new Intl.NumberFormat("en-US", {
@@ -39,22 +41,13 @@ const COMPACT_NUMBER = new Intl.NumberFormat("en-US", {
 
 export function DabDemographicsChart({
 	dabOwnership,
+	surveyId,
 }: DabDemographicsChartProps) {
 	const isPhone = useIsPhone();
 	const usage = dabOwnership.usage;
 
 	const ageData = useMemo(() => {
-		const ageGroups = [
-			{ label: "12-20", key: "age12to20" as const },
-			{ label: "21-30", key: "age21to30" as const },
-			{ label: "31-40", key: "age31to40" as const },
-			{ label: "41-50", key: "age41to50" as const },
-			{ label: "51-60", key: "age51to60" as const },
-			{ label: "61-70", key: "age61to70" as const },
-			{ label: "71+", key: "age71plus" as const },
-		];
-
-		return ageGroups.map(({ label, key }) => ({
+		return getAgeBrackets(surveyId).map(({ label, key }) => ({
 			ageGroup: label,
 			...Object.fromEntries(
 				usage.map((u) => [
@@ -63,7 +56,7 @@ export function DabDemographicsChart({
 				])
 			),
 		}));
-	}, [usage]);
+	}, [usage, surveyId]);
 
 	const genderData = useMemo(() => {
 		const genders = [

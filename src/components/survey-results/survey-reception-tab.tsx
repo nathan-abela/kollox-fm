@@ -33,7 +33,10 @@ export function SurveyReceptionTab({ survey }: { survey: Survey }) {
 			{hasDabOwnership && (
 				<>
 					<DabOwnershipOverview dabOwnership={survey.dabOwnership!} />
-					<DabDemographicsChart dabOwnership={survey.dabOwnership!} />
+					<DabDemographicsChart
+						dabOwnership={survey.dabOwnership!}
+						surveyId={survey.meta.id}
+					/>
 				</>
 			)}
 		</>

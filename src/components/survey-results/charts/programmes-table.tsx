@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { getSurveyStationLabel } from "@/lib/data/surveys";
+import { getAgeBrackets } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -39,6 +40,7 @@ type SortKey = "programme" | "station" | "percentage" | "respondents";
  * @param props.survey - Survey edition whose programmes and station labels are shown
  */
 export function ProgrammesTable({ survey }: { survey: Survey }) {
+	const ageBrackets = getAgeBrackets(survey.meta.id);
 	const [searchQuery, setSearchQuery] = useState("");
 	const [sortBy, setSortBy] = useState<{
 		key: SortKey;
@@ -177,31 +179,18 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 									className="hover:bg-accent cursor-pointer rounded-sm px-2 text-right"
 									onClick={() => handleSort("respondents")}
 								>
-									Respondents
+									Named by
 									{renderSortIcon("respondents")}
 								</TableHead>
 
-								<TableHead className="hidden text-center md:table-cell">
-									Age 12-20
-								</TableHead>
-								<TableHead className="hidden text-center md:table-cell">
-									Age 21-30
-								</TableHead>
-								<TableHead className="hidden text-center md:table-cell">
-									Age 31-40
-								</TableHead>
-								<TableHead className="hidden text-center md:table-cell">
-									Age 41-50
-								</TableHead>
-								<TableHead className="hidden text-center md:table-cell">
-									Age 51-60
-								</TableHead>
-								<TableHead className="hidden text-center md:table-cell">
-									Age 61-70
-								</TableHead>
-								<TableHead className="hidden text-center md:table-cell">
-									Age 71+
-								</TableHead>
+								{ageBrackets.map(({ key, label }) => (
+									<TableHead
+										key={key}
+										className="hidden text-center md:table-cell"
+									>
+										Age {label}
+									</TableHead>
+								))}
 
 								<TableHead className="hidden text-center md:table-cell">
 									Male %
@@ -216,7 +205,7 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 							{filteredProgrammes.length === 0 ? (
 								<TableRow>
 									<TableCell
-										colSpan={15}
+										colSpan={7 + ageBrackets.length}
 										className="text-muted-foreground h-32 text-center"
 									>
 										No programmes found matching &quot;
@@ -245,52 +234,26 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 										</TableCell>
 
 										<TableCell className="text-right tabular-nums">
-											{programme.totalRespondents}
+											{formatNumber(
+												programme.totalRespondents
+											)}
 										</TableCell>
 
-										{/* Age demographics */}
-										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
-											{programme.ageDemographics
-												?.age12to20.percentage
-												? `${programme.ageDemographics.age12to20.percentage.toFixed(1)}%`
-												: "-"}
-										</TableCell>
-										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
-											{programme.ageDemographics
-												?.age21to30.percentage
-												? `${programme.ageDemographics.age21to30.percentage.toFixed(1)}%`
-												: "-"}
-										</TableCell>
-										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
-											{programme.ageDemographics
-												?.age31to40.percentage
-												? `${programme.ageDemographics.age31to40.percentage.toFixed(1)}%`
-												: "-"}
-										</TableCell>
-										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
-											{programme.ageDemographics
-												?.age41to50.percentage
-												? `${programme.ageDemographics.age41to50.percentage.toFixed(1)}%`
-												: "-"}
-										</TableCell>
-										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
-											{programme.ageDemographics
-												?.age51to60.percentage
-												? `${programme.ageDemographics.age51to60.percentage.toFixed(1)}%`
-												: "-"}
-										</TableCell>
-										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
-											{programme.ageDemographics
-												?.age61to70.percentage
-												? `${programme.ageDemographics.age61to70.percentage.toFixed(1)}%`
-												: "-"}
-										</TableCell>
-										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
-											{programme.ageDemographics
-												?.age71plus.percentage
-												? `${programme.ageDemographics.age71plus.percentage.toFixed(1)}%`
-												: "-"}
-										</TableCell>
+										{ageBrackets.map(({ key }) => {
+											const percentage =
+												programme.ageDemographics?.[key]
+													.percentage;
+											return (
+												<TableCell
+													key={key}
+													className="hidden text-center text-sm tabular-nums md:table-cell"
+												>
+													{percentage
+														? `${percentage.toFixed(1)}%`
+														: "-"}
+												</TableCell>
+											);
+										})}
 
 										{/* Gender demographics */}
 										<TableCell className="hidden text-center text-sm tabular-nums md:table-cell">
@@ -314,9 +277,7 @@ export function ProgrammesTable({ survey }: { survey: Survey }) {
 
 				<p className="text-muted-foreground mt-4 text-xs italic">
 					Demographic percentages show preference within each age/
-					gender bracket. Total respondents:{" "}
-					{formatNumber(survey.meta.sampleRadioListeners)} radio
-					listeners.
+					gender bracket.
 				</p>
 			</CardContent>
 		</Card>

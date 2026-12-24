@@ -11,22 +11,14 @@ import {
 } from "recharts";
 
 import { getSurveyStationLabel } from "@/lib/data/surveys";
-import { Survey } from "@/lib/types/survey";
+import { getAgeBrackets } from "@/lib/survey-format";
+import { AgeDemographics, Survey } from "@/lib/types/survey";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const AGE_BRACKETS = [
-	{ key: "age12to20", label: "12-20" },
-	{ key: "age21to30", label: "21-30" },
-	{ key: "age31to40", label: "31-40" },
-	{ key: "age41to50", label: "41-50" },
-	{ key: "age51to60", label: "51-60" },
-	{ key: "age61to70", label: "61-70" },
-	{ key: "age71plus", label: "71+" },
-] as const;
-
 /**
- * Renders a grid of 7 radial pie charts, one per age bracket.
+ * Renders a grid of radial pie charts, one per age bracket.
  *
  * @remarks
  * - Each chart shows the top 5 programmes for that bracket.
@@ -36,7 +28,7 @@ const AGE_BRACKETS = [
  */
 export function TopProgrammesByAgeChart({ survey }: { survey: Survey }) {
 	const [activeCell, setActiveCell] = useState<{
-		bracketKey: (typeof AGE_BRACKETS)[number]["key"];
+		bracketKey: keyof AgeDemographics;
 		programmeName: string;
 	} | null>(null);
 
@@ -48,7 +40,7 @@ export function TopProgrammesByAgeChart({ survey }: { survey: Survey }) {
 			(p) => p.id !== "no-preferred-programme"
 		);
 
-		return AGE_BRACKETS.map((bracket) => {
+		return getAgeBrackets(survey.meta.id).map((bracket) => {
 			const programmeScores = programmes
 				.map((p) => ({
 					name: p.name,
@@ -89,7 +81,14 @@ export function TopProgrammesByAgeChart({ survey }: { survey: Survey }) {
 			</CardHeader>
 
 			<CardContent className="pt-2">
-				<div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7">
+				<div
+					className={cn(
+						"grid grid-cols-2 gap-4 md:grid-cols-4",
+						bracketChampions.length === 5
+							? "lg:grid-cols-5"
+							: "lg:grid-cols-7"
+					)}
+				>
 					{bracketChampions.map(({ bracket, winner, chartData }) => (
 						<div
 							key={bracket.key}
