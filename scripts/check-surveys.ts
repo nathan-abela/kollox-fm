@@ -3,10 +3,12 @@
  * wrongly from the report. Run with: npm run check:surveys
  */
 
+import { report2021 } from "../src/lib/data/surveys/2021";
 import { report2022 } from "../src/lib/data/surveys/2022";
 import { report2023 } from "../src/lib/data/surveys/2023";
 import { report2024 } from "../src/lib/data/surveys/2024";
 import { report2025 } from "../src/lib/data/surveys/2025";
+import { halfHours2021 } from "../src/lib/data/surveys/half-hours/2021";
 import { halfHours2022 } from "../src/lib/data/surveys/half-hours/2022";
 import { halfHours2023 } from "../src/lib/data/surveys/half-hours/2023";
 import { halfHours2024 } from "../src/lib/data/surveys/half-hours/2024";
@@ -28,6 +30,7 @@ interface Edition {
 }
 
 const EDITIONS: Edition[] = [
+	{ report: report2021, halfHours: halfHours2021, knownDifferences: [] },
 	{
 		report: report2022,
 		halfHours: halfHours2022,
