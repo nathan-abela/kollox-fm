@@ -29,6 +29,12 @@ export function initPostHog() {
 		defaults: "2025-05-24",
 	});
 
+	// Set on every load, since the installed app and the browser share storage
+	posthog.register({
+		is_installed_app: window.matchMedia("(display-mode: standalone)")
+			.matches,
+	});
+
 	isPosthogInitialized = true;
 	console.info("PostHog initialized.");
 }
