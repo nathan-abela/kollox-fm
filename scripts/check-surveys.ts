@@ -3,7 +3,9 @@
  * wrongly from the report. Run with: npm run check:surveys
  */
 
+import { report2024 } from "../src/lib/data/surveys/2024";
 import { report2025 } from "../src/lib/data/surveys/2025";
+import { halfHours2024 } from "../src/lib/data/surveys/half-hours/2024";
 import { halfHours2025 } from "../src/lib/data/surveys/half-hours/2025";
 import { AGE_BANDS, WEEKDAYS, unscale } from "../src/lib/survey-tables";
 import {
@@ -22,6 +24,18 @@ interface Edition {
 }
 
 const EDITIONS: Edition[] = [
+	{
+		report: report2024,
+		halfHours: halfHours2024,
+		knownDifferences: [
+			// Table 33.3 counts 15 people, but only 10 said yes in Table 33.1
+			"on demand programmes base column 0:",
+			"on demand programmes base column 6:",
+			"on demand programmes base column 8:",
+			// Each was heard by one person, for the same time on the same day
+			"maltin-biss: same daily figures as smooth-radio",
+		],
+	},
 	{
 		report: report2025,
 		halfHours: halfHours2025,
