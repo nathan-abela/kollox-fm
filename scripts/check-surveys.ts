@@ -3,8 +3,10 @@
  * wrongly from the report. Run with: npm run check:surveys
  */
 
+import { report2023 } from "../src/lib/data/surveys/2023";
 import { report2024 } from "../src/lib/data/surveys/2024";
 import { report2025 } from "../src/lib/data/surveys/2025";
+import { halfHours2023 } from "../src/lib/data/surveys/half-hours/2023";
 import { halfHours2024 } from "../src/lib/data/surveys/half-hours/2024";
 import { halfHours2025 } from "../src/lib/data/surveys/half-hours/2025";
 import { AGE_BANDS, WEEKDAYS, unscale } from "../src/lib/survey-tables";
@@ -24,6 +26,13 @@ interface Edition {
 }
 
 const EDITIONS: Edition[] = [
+	{
+		report: report2023,
+		halfHours: halfHours2023,
+		// Table 32B prints whole percents
+		shareRounding: 0.51,
+		knownDifferences: [],
+	},
 	{
 		report: report2024,
 		halfHours: halfHours2024,
