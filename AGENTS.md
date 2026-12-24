@@ -24,6 +24,7 @@
     - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`, `survey-report.ts`).
     - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters), `src/lib/survey-format.ts` (what changed between survey years: age brackets and what "most followed" is a share of), `src/lib/survey-tables.ts` (table columns and the helpers that build a survey's tables), `src/lib/survey-from-report.ts` (tables to page shape).
 - `scripts/analyze-station-loudness.ts`: stream loudness analysis (`npm run loudness`).
+- `scripts/check-surveys.ts`: checks survey tables against each other (`npm run check:surveys`).
 - Installing: `src/app/manifest.ts` lets phones and desktop browsers install the site as an app. There is no service worker, so nothing works offline. Every PostHog event carries `is_installed_app`, set in `initPostHog`, which tells those visits apart without an event of its own. Its icons in `public/images/icons/` are drawn from `brand-identity/svg/icon.svg`. The maskable one fills the square and has a smaller mark, so Android can crop it to any shape. `ThemeColor` (`src/components/theme-color.tsx`) matches the phone's status bar to the theme.
 - OG images: `src/lib/og.tsx` holds the templates as JSX for `next/og`. The build renders them through `src/app/og.png/route.tsx` (site) and `src/app/og/[file]/route.tsx` (one per enabled station), so nothing generated is committed. `.github/assets/og.png` is a copy for the README. Refresh it from `out/og.png` after changing the site image.
 - `brand-identity/*`: the logo. `src/app/favicon.ico`, `icon.svg` and `apple-icon.png` are copies of its icon files, and `SiteLogo` (`src/components/icons/site-logo.tsx`) draws the mark in the footer and about page. The header and OG images show the name only. The about page also explains the logo with `LogoCross` (`src/components/illustrations/logo-cross.tsx`). `svg/` and `png/` hold the exported files and `README.md` shows them. Its three colours are site tokens (dark and light page backgrounds, muted grey). `brand-identity/archive/` holds explored directions and the steps to rebuild the files (`make-logo/final/rebuild.md`), and is not committed.
@@ -81,7 +82,7 @@
     - Store what the report prints and work out the rest, such as rank and leader. A blank or "-" is `null`, which means too few to show, not zero.
     - `reach` is who named the station among up to three heard the day before, not a favourite station. `averageAudience` is listeners per half-hour, not listeners that day.
     - Half-hour audiences are in `half-hours/<year>.ts`. Import those files only from the page that shows them, since `surveys/index.ts` ships to every visitor.
-    - To add a new survey: 1. Create `src/lib/data/surveys/<year>.ts` like `2025.ts`, one table for each table in the report, with its page number. Many tables are images, and copied text can slip out of line with its row, so read the numbers off the rendered page. Do the same for `half-hours/<year>.ts`. 2. Add new station ids to `survey-stations.ts`. 3. Register it in `src/lib/data/surveys/index.ts` with `toSurvey`. The report's `id` becomes the route param (ex. `"2025"` -> `/survey-results/2025`).
+    - To add a new survey: 1. Create `src/lib/data/surveys/<year>.ts` like `2025.ts`, one table for each table in the report, with its page number. Many tables are images, and copied text can slip out of line with its row, so read the numbers off the rendered page. Do the same for `half-hours/<year>.ts`. 2. Add new station ids to `survey-stations.ts`. 3. Register it in `src/lib/data/surveys/index.ts` with `toSurvey`. 4. Add it to `scripts/check-surveys.ts` and run `npm run check:surveys`. The report's `id` becomes the route param (ex. `"2025"` -> `/survey-results/2025`).
 
 ## Conventions
 
@@ -131,6 +132,7 @@
 - `npm run build:preview` - serves `out/` for a static preview
 - `npm run lint` - ESLint on `src`, including the `DESIGN.md` rules
 - `npm run format` / `npm run format:check` - Prettier
+- `npm run check:surveys` - check survey tables, after changing one
 - `npm run loudness` - analyse stream loudness (`scripts/analyze-station-loudness.ts`)
 - `npm run clean` - clears `.next/`, `out/`, and `node_modules/`
 
