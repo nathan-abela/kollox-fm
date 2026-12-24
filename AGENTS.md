@@ -20,7 +20,7 @@
 - `src/lib/*`: shared code.
     - `src/lib/config.ts`: `siteUrl` (absolute URLs for metadata, sitemap, robots) and `basePath` (asset prefix), both derived from `src/config/site.ts`.
     - `src/lib/data/*`: static data sources (stations + surveys).
-    - `src/lib/hooks/*`: client hooks (`audio-player`, `station-filters`, `use-debounce`, `use-favourites`, `use-listen-tracking`, `use-media-query`, `use-media-session`, `use-search-tracking`, `use-station-metadata`, `use-track-cover`, `use-wake-lock`).
+    - `src/lib/hooks/*`: client hooks (`audio-player`, `station-filters`, `use-back-to-close`, `use-debounce`, `use-favourites`, `use-listen-tracking`, `use-media-query`, `use-media-session`, `use-search-tracking`, `use-station-metadata`, `use-track-cover`, `use-wake-lock`).
     - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`).
     - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters).
 - `scripts/analyze-station-loudness.ts`: stream loudness analysis (`npm run loudness`).
@@ -37,7 +37,7 @@
 - Audio playback is centralized in `src/lib/hooks/audio-player.tsx` (context provider + `useAudioPlayer`).
     - A single `<audio>` element lives in the provider, shared across the entire app.
     - UI controls live in `src/components/layout/player-bar.tsx` and station list/cards.
-    - The now-playing drawer (`src/components/layout/now-playing-drawer.tsx`) has three layouts: phone, desktop and landscape phone (`now-playing-landscape.tsx`, matched by `LANDSCAPE_PHONE_QUERY` on height and touch, since a phone on its side can be wider than `md`). Turning a phone sideways while a station plays opens it, turning it back closes it.
+    - The now-playing drawer (`src/components/layout/now-playing-drawer.tsx`) has three layouts: phone, desktop and landscape phone (`now-playing-landscape.tsx`, matched by `LANDSCAPE_PHONE_QUERY` on height and touch, since a phone on its side can be wider than `md`). Turning a phone sideways while a station plays opens it, turning it back closes it. While open it has a history entry of its own, so the Back button closes it (`use-back-to-close.ts`).
     - The lock screen, notification and car controls come from the Media Session API in `src/lib/hooks/use-media-session.ts`, called by `PlayerBar`. They follow the same station order as the skip buttons.
     - Station ordering mechanism: Pages (like `src/app/page.tsx`) call `setStationsOrder([...])` to define next/prev navigation order. PlayerBar reads this to enable skip controls.
     - State coordination: `currentStation` + `isPlaying` are global. All play buttons trigger `setStation(station)`, which auto-plays and updates `recentlyPlayed` in localStorage.
