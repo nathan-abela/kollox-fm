@@ -170,8 +170,10 @@ function ChartTooltipContent({
 
 	const nestLabel = payload.length === 1 && indicator !== "dot";
 
+	const visiblePayload = payload.filter((item) => item.type !== "none");
+
 	// Sort payload by value in descending order
-	const sortedPayload = [...payload].sort((a, b) => {
+	const sortedPayload = visiblePayload.sort((a, b) => {
 		const aValue = typeof a.value === "number" ? a.value : 0;
 		const bValue = typeof b.value === "number" ? b.value : 0;
 		return bValue - aValue;

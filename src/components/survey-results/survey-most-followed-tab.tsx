@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpDown, ChevronDown, ChevronUp, TableIcon } from "lucide-react";
 
 import { getRankedStations } from "@/lib/data/surveys";
+import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber } from "@/lib/utils";
 import {
@@ -130,8 +131,7 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 						Most Followed Radio Stations
 					</CardTitle>
 					<CardDescription>
-						Ranking of stations by followers, weekly share, and
-						estimated listeners.
+						Stations people heard the day before.
 					</CardDescription>
 				</CardHeader>
 
@@ -161,7 +161,8 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 									className="hover:bg-accent cursor-pointer rounded-sm px-2"
 									onClick={() => handleSort("followers")}
 								>
-									Followers % {renderSortIcon("followers")}
+									Most followed %{" "}
+									{renderSortIcon("followers")}
 								</TableHead>
 
 								<TableHead
@@ -213,8 +214,12 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 
 				<CardFooter>
 					<p className="text-muted-foreground text-xs italic">
-						Respondents could name up to 3 stations they listen.
-						Percentages are based on Malta population aged 12+.
+						Respondents could name up to 3 stations. Percentages are
+						of{" "}
+						{isShareOfListeners(survey.meta.id)
+							? "all radio listeners"
+							: "all stations named"}
+						.
 					</p>
 				</CardFooter>
 			</Card>

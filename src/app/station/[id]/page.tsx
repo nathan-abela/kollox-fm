@@ -462,12 +462,12 @@ export default function StationPage() {
 											)
 										: `${latestSurveyYear} survey`
 								}
-								tooltip={`Position among the ${rankedStationCount} stations ranked in the ${latestSurveyYear} survey by the share of listeners who follow them most`}
+								tooltip={`Position among the ${rankedStationCount} stations ranked in the ${latestSurveyYear} survey by the share of radio listeners who heard them the day before`}
 							/>
 							{latestSurveyRow.mostFollowedPct != null && (
 								<SurveyMetricCard
 									icon={Users}
-									title={`Follow ${station.name} most`}
+									title="Heard the day before"
 									value={`${latestSurveyRow.mostFollowedPct.toFixed(1)}%`}
 									subtitle={
 										latestSurveyRow.stationListeners !=
@@ -475,7 +475,7 @@ export default function StationPage() {
 											? `${formatListeners(latestSurveyRow.stationListeners)} of about ${roundToThousands(totalRadioListeners)} radio listeners`
 											: `Of radio listeners in the ${latestSurveyYear} survey`
 									}
-									tooltip={`Share of respondents who named ${station.name} as the station they follow most, scaled to Malta's radio-listening population`}
+									tooltip={`Share of radio listeners who named ${station.name} when asked for up to 3 stations they heard the day before`}
 								/>
 							)}
 						</div>

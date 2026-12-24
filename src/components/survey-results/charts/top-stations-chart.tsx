@@ -12,6 +12,7 @@ import {
 } from "recharts";
 
 import { useIsPhone } from "@/lib/hooks/use-media-query";
+import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -130,7 +131,17 @@ export function TopStationsChart({ survey }: { survey: Survey }) {
 								/>
 								<Tooltip
 									cursor={{ fill: "transparent" }}
-									content={<ChartTooltip />}
+									content={
+										<ChartTooltip
+											percentageOf={
+												isShareOfListeners(
+													survey.meta.id
+												)
+													? "radio listeners"
+													: "stations named"
+											}
+										/>
+									}
 								/>
 								<Bar
 									dataKey="stationListeners"
@@ -143,7 +154,8 @@ export function TopStationsChart({ survey }: { survey: Survey }) {
 					</div>
 				)}
 				<p className="text-muted-foreground text-xs italic">
-					Note: Respondents could name up to 3 stations.
+					Respondents could name up to 3 stations they heard the day
+					before.
 				</p>
 			</CardContent>
 		</Card>

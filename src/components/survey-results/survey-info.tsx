@@ -1,6 +1,7 @@
 import { Info } from "lucide-react";
 
 import { stations } from "@/lib/data/stations";
+import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber, formatPeriodWeek } from "@/lib/utils";
 
@@ -57,7 +58,8 @@ export function SurveyInfo({ survey }: { survey: Survey }) {
 					{/* prettier-ignore */}
 					<li>
 						Results represent Malta population aged 12+, amounting to
-						<strong> {formatNumber(population) ?? "-"} </strong>radio listeners
+						<strong> {formatNumber(population) ?? "-"} </strong>
+						{isShareOfListeners(survey.meta.id) ? "radio listeners" : "people who listened to radio the day before"}
 					</li>
 				</ul>
 			</div>

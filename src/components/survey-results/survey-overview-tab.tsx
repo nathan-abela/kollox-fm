@@ -2,6 +2,7 @@
 
 import { Clock, Radio, Star, Users } from "lucide-react";
 
+import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber } from "@/lib/utils";
 import { ReceptionTypesChart } from "@/components/survey-results/charts/reception-types-chart";
@@ -18,6 +19,7 @@ export function SurveyOverviewTab({ survey }: { survey: Survey }) {
 		stations.find((s) => s.id === mostFollowed?.id)?.label ?? mostFollowed?.id; // prettier-ignore
 	const population = survey.metrics?.populationListening;
 	const peak = survey.highlights?.peakTimeband;
+	const shareOfListeners = isShareOfListeners(survey.meta.id);
 
 	if (!stations.length) {
 		return (
@@ -44,10 +46,10 @@ export function SurveyOverviewTab({ survey }: { survey: Survey }) {
 					value={mostFollowedLabel ?? "N/A"}
 					subtitle={
 						mostFollowed?.mostFollowedPct != null
-							? `${mostFollowed.mostFollowedPct}% of listeners`
+							? `${mostFollowed.mostFollowedPct}% of ${shareOfListeners ? "radio listeners" : "stations named"}`
 							: "N/A"
 					}
-					tooltip="Station with the highest percentage of listeners who consider it their primary choice."
+					tooltip="Station named most often when people were asked for up to 3 stations they heard the day before"
 				/>
 
 				<SurveyMetricCard
@@ -55,7 +57,11 @@ export function SurveyOverviewTab({ survey }: { survey: Survey }) {
 					title="Total Radio Listeners"
 					value={formatNumber(population) ?? "N/A"}
 					subtitle="Extrapolated 12+ population"
-					tooltip="Total estimated radio listeners aged 12+ in Malta."
+					tooltip={
+						shareOfListeners
+							? "Estimated people aged 12+ in Malta who listen to radio"
+							: "Estimated people aged 12+ in Malta who listened to radio the day before"
+					}
 				/>
 
 				<SurveyMetricCard

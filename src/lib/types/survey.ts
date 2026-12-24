@@ -20,7 +20,7 @@ export type ListenerCount = number;
  * @property periodStart - Start of the assessment period (ISO).
  * @property periodEnd - End of the assessment period (ISO).
  * @property weekOfAssessment - Date range of survey taken, ex. "21-27 July 2024".
- * @property publishedAt - Publication date.
+ * @property publishedAt - Placeholder, the reports don't print a publication date.
  * @property sampleSize - Total respondents (N).
  * @property sampleRadioListeners - Respondents who are radio listeners (n).
  * @property notes - Free-text notes about the survey edition.
@@ -57,11 +57,11 @@ export interface SurveyMetrics {
  * @property label - Display label, ex. "ONE Radio".
  * @property fmFrequency - FM frequency.
  * @property location - Station location, ex. "Rabat".
- * @property mostFollowedPct - % of respondents who marked station as "most followed".
+ * @property mostFollowedPct - % that named the station among up to 3 heard the day before. Of all stations named up to 2020, of radio listeners from 2021.
  * @property weeklySharePct - Weekly average audience share across timeband.
  * @property stationListeners - Listeners count - 3 stations listened to previous day.
  * @property avgHours - Average daily hours spent listening to this station per listener.
- * @property dailyListeners - Mapping of ISO date strings to daily listener counts.
+ * @property dailyListeners - Average audience per half-hour on each day, by ISO date.
  * @property ageDemographics - Breakdown of station reach by age bracket.
  * @property genderDemographics - Breakdown of station reach by gender.
  * @property districtDemographics - Breakdown of station reach by Malta district.
@@ -85,7 +85,7 @@ export interface StationSummary {
  * A station's standing in one survey edition, used for per-station trend charts.
  *
  * @property year - Survey edition id, ex. "2024".
- * @property mostFollowedPct - % marked as most followed, null when not ranked.
+ * @property mostFollowedPct - The edition's `StationSummary.mostFollowedPct`, null when not ranked.
  * @property rank - 1-based rank among ranked stations, null when not ranked.
  */
 export interface StationSurveyHistoryEntry {
@@ -115,7 +115,7 @@ export interface SurveyHighlights {
 	mostFollowedStation?: {
 		/** Station id, matching `StationSummary.id` and `RadioStation.id`. */
 		id: StationId;
-		/** % marked as most followed. */
+		/** The station's `StationSummary.mostFollowedPct`. */
 		mostFollowedPct?: Percent | null;
 		/** Weekly audience share %. */
 		weeklySharePct?: Percent | null;

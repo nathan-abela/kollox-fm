@@ -14,16 +14,11 @@ import {
 } from "lucide-react";
 
 import { stations } from "@/lib/data/stations";
+import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
-import { formatDate, formatNumber } from "@/lib/utils";
+import { formatNumber, formatPeriodWeek } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface SurveyCardProps {
 	survey: Survey;
@@ -88,11 +83,6 @@ export function SurveyCard({ survey, isLatest }: SurveyCardProps) {
 						{survey.meta.title ||
 							`Audience Survey ${survey.meta.id}`}
 					</CardTitle>
-					{survey.meta.weekOfAssessment && (
-						<CardDescription>
-							{survey.meta.weekOfAssessment}
-						</CardDescription>
-					)}
 				</CardHeader>
 				<CardContent className="relative space-y-4">
 					{/* Key Metrics */}
@@ -151,7 +141,9 @@ export function SurveyCard({ survey, isLatest }: SurveyCardProps) {
 									</div>
 									{mostFollowed.mostFollowedPct && (
 										<div className="text-muted-foreground text-xs">
-											Audience share
+											{isShareOfListeners(survey.meta.id)
+												? "Of radio listeners"
+												: "Of stations named"}
 										</div>
 									)}
 								</div>
@@ -159,12 +151,14 @@ export function SurveyCard({ survey, isLatest }: SurveyCardProps) {
 						</div>
 					)}
 
-					{/* Survey Published Date */}
+					{/* Survey Week */}
 					<div className="flex items-center justify-between border-t pt-4">
 						<div className="text-muted-foreground flex items-center gap-1.5 text-xs">
 							<Calendar className="h-3 w-3" />
-							{formatDate(survey.meta.publishedAt) ||
-								survey.meta.id}
+							{formatPeriodWeek(
+								survey.meta.periodStart,
+								survey.meta.periodEnd
+							)}
 						</div>
 						<ArrowRight className="text-muted-foreground group-hover:text-primary h-3.5 w-3.5 transition-[color,translate] group-hover:translate-x-0.5" />
 					</div>

@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
+import { isShareOfListeners } from "@/lib/survey-format";
 import { StationSurveyHistoryEntry } from "@/lib/types/survey";
 import { cn } from "@/lib/utils";
 import {
@@ -32,9 +33,12 @@ const chartConfig = {
 	mostFollowedPct: { label: "Most followed", color: "var(--primary)" },
 } satisfies ChartConfig;
 
+const SEGMENTS = ["shareOfNamed", "shareOfListeners"] as const;
+
 /**
  * Line chart of a station's "most followed" share across survey editions.
- * Editions where the station was not ranked leave a gap in the line.
+ * Editions where the station was not ranked leave a gap in the line. A dashed join
+ * marks the 2021 change from share of stations named to share of radio listeners.
  * The caller decides how many editions justify a trend; this only needs one.
  */
 export function MostFollowedTrendChart({
@@ -53,7 +57,25 @@ export function MostFollowedTrendChart({
 	const last = ranked[ranked.length - 1];
 	if (!first || !last) return null;
 
-	const summary = `Line chart of the share of radio listeners who follow ${stationName} most, from ${first.mostFollowedPct}% in ${first.year} to ${last.mostFollowedPct}% in ${last.year}`;
+	const firstOfListeners = history.findIndex((entry) =>
+		isShareOfListeners(entry.year)
+	);
+	const chartData = history.map((entry, index) => {
+		const ofListeners = isShareOfListeners(entry.year);
+		const besideBasisChange =
+			firstOfListeners > 0 &&
+			(index === firstOfListeners || index === firstOfListeners - 1);
+		return {
+			...entry,
+			shareOfNamed: ofListeners ? null : entry.mostFollowedPct,
+			shareOfListeners: ofListeners ? entry.mostFollowedPct : null,
+			basisChange: besideBasisChange ? entry.mostFollowedPct : null,
+		};
+	});
+	const spansBasisChange =
+		!isShareOfListeners(first.year) && isShareOfListeners(last.year);
+
+	const summary = `Line chart of how often ${stationName} was named as a station heard the day before, from ${first.mostFollowedPct}% in ${first.year} to ${last.mostFollowedPct}% in ${last.year}`;
 
 	return (
 		// min-w-0 lets the card shrink inside a grid; otherwise the measured SVG width pins it open
@@ -66,7 +88,8 @@ export function MostFollowedTrendChart({
 					Most followed, {first.year} to {last.year}
 				</CardTitle>
 				<CardDescription>
-					Share of radio listeners who follow {stationName} most.
+					How often people named {stationName} as a station they heard
+					the day before.
 					{note && ` ${note}`}
 				</CardDescription>
 			</CardHeader>
@@ -79,7 +102,7 @@ export function MostFollowedTrendChart({
 				>
 					<LineChart
 						accessibilityLayer
-						data={history}
+						data={chartData}
 						margin={{ top: 8, right: 12, left: 0, bottom: 0 }}
 					>
 						<defs>
@@ -148,7 +171,11 @@ export function MostFollowedTrendChart({
 									formatter={(value, _name, item) => (
 										<div className="flex flex-1 items-center justify-between gap-3">
 											<span className="text-muted-foreground">
-												Most followed
+												{isShareOfListeners(
+													item.payload.year
+												)
+													? "Of radio listeners"
+													: "Of stations named"}
 											</span>
 											<span className="text-foreground font-medium tabular-nums">
 												{Number(value).toFixed(1)}% · #
@@ -160,22 +187,58 @@ export function MostFollowedTrendChart({
 							}
 						/>
 						<Line
-							dataKey="mostFollowedPct"
-							name={stationName}
-							type="monotone"
-							stroke="var(--color-mostFollowedPct)"
+							dataKey="basisChange"
+							type="linear"
+							stroke="var(--muted-foreground)"
 							strokeWidth={2}
-							dot={{
-								r: 4,
-								strokeWidth: 0,
-								fill: "var(--color-mostFollowedPct)",
-							}}
-							activeDot={{ r: 6, strokeWidth: 0 }}
-							connectNulls={false}
-							filter={`url(#${glowId})`}
+							strokeDasharray="4 4"
+							dot={false}
+							activeDot={false}
+							tooltipType="none"
 						/>
+						{SEGMENTS.map((dataKey) => (
+							<Line
+								key={dataKey}
+								dataKey={dataKey}
+								name={stationName}
+								type="monotone"
+								stroke="var(--color-mostFollowedPct)"
+								strokeWidth={2}
+								dot={{
+									r: 4,
+									strokeWidth: 0,
+									fill: "var(--color-mostFollowedPct)",
+								}}
+								activeDot={{ r: 6, strokeWidth: 0 }}
+								connectNulls={false}
+								filter={`url(#${glowId})`}
+							/>
+						))}
 					</LineChart>
 				</ChartContainer>
+				{spansBasisChange && (
+					<div className="text-muted-foreground mt-3 flex items-center gap-2 text-xs">
+						<svg
+							aria-hidden
+							viewBox="0 0 20 2"
+							className="h-0.5 w-5 shrink-0"
+						>
+							<line
+								x1="0"
+								y1="1"
+								x2="20"
+								y2="1"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeDasharray="4 4"
+							/>
+						</svg>
+						<p>
+							Survey method changed in 2021, from share of all
+							stations named to share of radio listeners.
+						</p>
+					</div>
+				)}
 			</CardContent>
 		</Card>
 	);

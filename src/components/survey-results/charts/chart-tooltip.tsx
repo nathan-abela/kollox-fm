@@ -7,6 +7,8 @@ interface ChartDataPoint {
 }
 
 interface CustomTooltipProps {
+	/** What the percentage is a share of, ex. "radio listeners" */
+	percentageOf: string;
 	active?: boolean;
 	payload?: {
 		value: number;
@@ -14,7 +16,11 @@ interface CustomTooltipProps {
 	}[];
 }
 
-export const ChartTooltip = ({ active, payload }: CustomTooltipProps) => {
+export const ChartTooltip = ({
+	percentageOf,
+	active,
+	payload,
+}: CustomTooltipProps) => {
 	if (!active || !payload?.length) return null;
 
 	const data = payload[0].payload;
@@ -33,7 +39,7 @@ export const ChartTooltip = ({ active, payload }: CustomTooltipProps) => {
 			</p>
 			{percentage !== null && (
 				<p className="text-muted-foreground text-xs">
-					{percentage.toFixed(1)}% of respondents
+					{percentage.toFixed(1)}% of {percentageOf}
 				</p>
 			)}
 		</div>
