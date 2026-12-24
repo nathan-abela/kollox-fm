@@ -176,7 +176,7 @@ export function NowPlayingPhone({
 									? "On air now"
 									: isLoading
 										? "Loading"
-										: "Stopped"}
+										: "Paused"}
 							</p>
 							{station.metadata?.isEnabled && (
 								<ScrollingText

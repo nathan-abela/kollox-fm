@@ -1,7 +1,7 @@
 "use client";
 
 import { RefObject } from "react";
-import { Loader2, Play, SkipBack, SkipForward, Square, X } from "lucide-react";
+import { Loader2, Pause, Play, SkipBack, SkipForward, X } from "lucide-react";
 
 import { describeStation } from "@/lib/data/stations";
 import { useAudioPlayer } from "@/lib/hooks/audio-player";
@@ -95,7 +95,7 @@ export function NowPlayingLandscape({
 						ref={playButtonRef}
 						variant="ghost"
 						onClick={togglePlayPause}
-						aria-label={isPlaying ? "Stop" : "Play"}
+						aria-label={isPlaying ? "Pause" : "Play"}
 						className="h-full cursor-pointer py-0 hover:bg-transparent dark:hover:bg-transparent"
 						disabled={isLoading}
 					>
@@ -103,7 +103,7 @@ export function NowPlayingLandscape({
 							{isLoading ? (
 								<Loader2 className="size-10 animate-spin" />
 							) : isPlaying ? (
-								<Square className="size-9 fill-current" />
+								<Pause className="size-10 fill-current" />
 							) : (
 								<Play className="size-10 fill-current" />
 							)}
