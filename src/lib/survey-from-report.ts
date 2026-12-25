@@ -132,6 +132,7 @@ export function toSurvey(report: SurveyReport): Survey {
 	const { reach, averageAudience, weeklyShare, reception, programmes } =
 		report;
 	const scale = report.countScale;
+	const audienceScale = report.stationAudienceScale ?? 1;
 	const reachBase = reach.base?.[0] ?? 0;
 	const periodEnd = addDays(report.weekStart, 6);
 	const week = formatPeriodWeek(report.weekStart, periodEnd);
@@ -174,7 +175,10 @@ export function toSurvey(report: SurveyReport): Survey {
 			dailyListeners: Object.fromEntries(
 				surveyDays.map(({ date, day }) => [
 					date,
-					averageAudience.rows[day]?.[column] ?? 0,
+					Math.round(
+						(averageAudience.rows[day]?.[column] ?? 0) *
+							audienceScale
+					),
 				])
 			),
 		};

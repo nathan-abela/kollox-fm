@@ -74,6 +74,12 @@ export interface SurveyReport {
 	pastFrequencies?: Partial<Record<SurveyStationId, string>>;
 	/** What the report multiplied its counts by before rounding them. Only 2022 did. */
 	countScale?: number;
+	/**
+	 * What to multiply the stations' printed audiences by, in `averageAudience` and
+	 * the half-hours, for them to add up to the report's own total for all radio.
+	 * Only 2022 needs it. Shares are right as printed.
+	 */
+	stationAudienceScale?: number;
 	/** People aged 12+ who listen to radio, scaled to the population. */
 	radioListeners: number;
 	/** The half-hour with the most listeners across the week. */
@@ -124,7 +130,10 @@ export interface SurveyReport {
  * keyed by start time, ex. "07:00". Kept apart from the report because of its size.
  */
 export interface SurveyHalfHours {
-	/** All radio across the week. Someone listening to two stations counts once. */
+	/**
+	 * All radio across the week. Someone listening to two stations counts once. In 2024
+	 * and 2025 it doesn't match the stations in `days` at some times, so don't mix the two.
+	 */
 	week: SurveyTable<string, Exclude<Segment, "total">>;
 	/** Each station on each day. */
 	days: Record<Weekday, SurveyTable<string, SurveyStationId>>;

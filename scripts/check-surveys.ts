@@ -73,14 +73,20 @@ const EDITIONS: Edition[] = [
 	{
 		report: report2025,
 		halfHours: halfHours2025,
-		// Table 27 has one more ONE listener in one half-hour than Table 32A counts
-		knownDifferences: ["mon one-radio: half-hours"],
+		knownDifferences: [
+			// Table 27 has one more ONE listener in one half-hour than Table 32A counts
+			"mon one-radio: half-hours",
+			// Table 24 and the station tables disagree through the day, ex. at 18:30
+			"all radio: averages 48610",
+		],
 	},
 ];
 
 const HALF_HOURS_IN_DAY = 48;
 /** Scaled figures are rounded to whole people, so sums drift by a few. */
 const ROUNDING_PEOPLE = 4;
+/** How far the stations can be from the total for all radio, as a fraction. */
+const ROUNDING_ALL_RADIO = 0.02;
 /** Shares are printed to one decimal. */
 const ROUNDING_SHARE = 0.06;
 
@@ -331,6 +337,24 @@ function checkHalfHours({ report, halfHours }: Edition): string[] {
 	) {
 		problems.push(
 			`peak: ${report.peak.halfHour} with ${report.peak.listeners}, half-hours give ${busiest.halfHour} with ${busiest.listeners}`
+		);
+	}
+
+	const allRadio =
+		sum(
+			weekRows.map(([, cells]) =>
+				sum(cells?.slice(AGE_BANDS.length) ?? [])
+			)
+		) / HALF_HOURS_IN_DAY;
+	const allStations =
+		(sum(
+			WEEKDAYS.map((day) => sum(report.averageAudience.rows[day] ?? []))
+		) /
+			WEEKDAYS.length) *
+		(report.stationAudienceScale ?? 1);
+	if (Math.abs(allStations / allRadio - 1) > ROUNDING_ALL_RADIO) {
+		problems.push(
+			`all radio: averages ${allRadio.toFixed(0)}, stations add up to ${allStations.toFixed(0)}`
 		);
 	}
 

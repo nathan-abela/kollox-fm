@@ -212,6 +212,8 @@ export const report2022: SurveyReport = {
 	pastFrequencies: { "bay-easy": "DAB+" },
 	// 580 answers, printed as 1285
 	countScale: 1285 / 580,
+	// Every half-hour's stations add up to 580/1285 of Table 24, as if scaled from the wrong total
+	stationAudienceScale: 1285 / 580,
 	radioListeners: 281301,
 	// The report's summary says 118,431, but its own table adds up to this
 	peak: { source: "Table 24, p. 64", halfHour: "08:00", listeners: 118340 },
