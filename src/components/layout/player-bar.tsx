@@ -25,8 +25,8 @@ import {
 } from "@/components/ui/tooltip";
 import { NowPlayingDrawer } from "@/components/layout/now-playing-drawer";
 import { VolumeControl } from "@/components/layout/volume-control";
+import { SkipPreview } from "@/components/radio/skip-preview";
 import { StationArtwork } from "@/components/radio/station-artwork";
-import { StationPreview } from "@/components/radio/station-preview";
 import { ScrollingText } from "@/components/scrolling-text";
 
 /**
@@ -40,7 +40,7 @@ import { ScrollingText } from "@/components/scrolling-text";
  * - Station info with image, name, and location. Below `md` the whole block opens the now-playing drawer.
  * - Playback controls: previous, play/pause, next.
  * - Turning a phone sideways while a station plays opens the drawer, turning it back closes it again.
- * - From `md`: expand button for the now-playing drawer, external link to the station's website, volume control.
+ * - From `md`: artwork and expand button for the now-playing drawer, external link to the station's website, volume control.
  */
 export function PlayerBar() {
 	const {
@@ -114,7 +114,7 @@ export function PlayerBar() {
 			<div className="container mx-auto">
 				{/* Two columns below md (station text, controls); three from md with a mirrored actions column that centres the controls */}
 				<div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-					{/* Station Info: opens the drawer below md, links to the station page from md */}
+					{/* Station Info: opens the drawer below md, from md the artwork opens it and the name links to the station page */}
 					<button
 						type="button"
 						onClick={openDrawer}
@@ -139,11 +139,23 @@ export function PlayerBar() {
 						<ChevronUp className="text-muted-foreground size-5 shrink-0" />
 					</button>
 					<div className="hidden min-w-0 items-center gap-4 md:flex">
-						<StationArtwork
-							station={currentStation}
-							cover={currentCover}
-							className="size-14 rounded-md"
-						/>
+						<button
+							type="button"
+							onClick={openDrawer}
+							aria-haspopup="dialog"
+							aria-expanded={drawerOpen}
+							aria-label={`Now playing: ${currentStation.name}`}
+							className="group focus-visible:ring-ring/50 relative shrink-0 cursor-pointer overflow-hidden rounded-md transition-[scale] outline-none focus-visible:ring-[3px] active:scale-[0.97]"
+						>
+							<StationArtwork
+								station={currentStation}
+								cover={currentCover}
+								className="size-14"
+							/>
+							<span className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+								<Maximize2 className="size-5 text-white" />
+							</span>
+						</button>
 						<div className="min-w-0">
 							<Link
 								href={`/station/${currentStation.id}`}
@@ -287,35 +299,6 @@ export function PlayerBar() {
 				</div>
 			</div>
 		</div>
-	);
-}
-
-/**
- * Skip-button tooltip: a preview of the station the skip would land on,
- * falling back to a plain label when there is nothing to skip to.
- */
-function SkipPreview({
-	station,
-	label,
-	tilt,
-}: {
-	station: RadioStation | null;
-	label: string;
-	tilt: "left" | "right";
-}) {
-	if (!station) {
-		return <TooltipContent side="top">{label}</TooltipContent>;
-	}
-
-	return (
-		<TooltipContent
-			side="top"
-			sideOffset={8}
-			showArrow={false}
-			className="bg-transparent p-0"
-		>
-			<StationPreview station={station} tilt={tilt} />
-		</TooltipContent>
 	);
 }
 

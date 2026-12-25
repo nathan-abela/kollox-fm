@@ -1,6 +1,6 @@
 "use client";
 
-import { RefObject } from "react";
+import { RefObject, useEffect } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 
@@ -14,9 +14,17 @@ import {
 	DrawerTitle,
 } from "@/components/ui/drawer";
 import { Kbd } from "@/components/ui/kbd";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { VolumeControl } from "@/components/layout/volume-control";
 import { LiveBars } from "@/components/radio/live-bars";
-import { PlaybackControls } from "@/components/radio/playback-controls";
+import {
+	PlaybackControls,
+	ignoreStrayFocus,
+} from "@/components/radio/playback-controls";
 import { SimilarStations } from "@/components/radio/similar-stations";
 import { StationActions } from "@/components/radio/station-actions";
 import { StationArtwork } from "@/components/radio/station-artwork";
@@ -49,6 +57,15 @@ export function NowPlayingDesktop({
 	const song = currentSong?.toLowerCase();
 	const { subtitle, genres } = describeStation(station);
 
+	// An open tooltip takes Escape for itself, so the drawer would need a second press
+	useEffect(() => {
+		const handleEscape = (e: KeyboardEvent) => {
+			if (e.key === "Escape") onClose();
+		};
+		document.addEventListener("keydown", handleEscape);
+		return () => document.removeEventListener("keydown", handleEscape);
+	}, [onClose]);
+
 	return (
 		<>
 			<StationBackdrop station={station} className="h-full" />
@@ -62,16 +79,21 @@ export function NowPlayingDesktop({
 					>
 						Kollox FM
 					</Link>
-					<DrawerClose asChild>
-						<Button
-							variant="outline"
-							size="icon"
-							aria-label="Close now playing"
-							className="ml-auto size-10 cursor-pointer rounded-full"
-						>
-							<X className="size-5" />
-						</Button>
-					</DrawerClose>
+					<Tooltip>
+						<TooltipTrigger asChild onFocus={ignoreStrayFocus}>
+							<DrawerClose asChild>
+								<Button
+									variant="outline"
+									size="icon"
+									aria-label="Close now playing"
+									className="ml-auto size-10 cursor-pointer rounded-full"
+								>
+									<X className="size-5" />
+								</Button>
+							</DrawerClose>
+						</TooltipTrigger>
+						<TooltipContent side="bottom">Close</TooltipContent>
+					</Tooltip>
 				</div>
 
 				<div className="container mx-auto grid flex-1 content-center items-center gap-8 px-4 py-8 md:grid-cols-[auto_minmax(0,1fr)] lg:gap-12 lg:px-8 xl:grid-cols-[auto_minmax(0,1fr)_18rem] xl:px-4">
