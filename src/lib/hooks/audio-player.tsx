@@ -11,6 +11,7 @@ import {
 } from "react";
 import { toast } from "sonner";
 
+import { AudioTap, canCapture, tapElement, tapNode } from "@/lib/audio-tap";
 import { stations } from "@/lib/data/stations";
 import { useDebounce } from "@/lib/hooks/use-debounce";
 import { useListenTracking } from "@/lib/hooks/use-listen-tracking";
@@ -35,6 +36,7 @@ const LIMITER_SETTINGS = {
 
 interface BoostGraph {
 	context: AudioContext;
+	source: MediaElementAudioSourceNode;
 	gain: GainNode;
 }
 
@@ -87,13 +89,10 @@ function createBoostGraph(element: HTMLAudioElement): BoostGraph {
 	limiter.attack.value = LIMITER_SETTINGS.attack;
 	limiter.release.value = LIMITER_SETTINGS.release;
 
-	context
-		.createMediaElementSource(element)
-		.connect(gain)
-		.connect(limiter)
-		.connect(context.destination);
+	const source = context.createMediaElementSource(element);
+	source.connect(gain).connect(limiter).connect(context.destination);
 
-	return { context, gain };
+	return { context, source, gain };
 }
 
 interface AudioPlayerContextType {
@@ -114,6 +113,8 @@ interface AudioPlayerContextType {
 	toggleMute: () => void;
 	clearRecentlyPlayed: () => void;
 	setStationsOrder: (stations: RadioStation[]) => void;
+	/** Reads the playing sound for a visualiser, null when it cannot be read */
+	tapAudio: () => AudioTap | null;
 }
 
 const AudioPlayerContext = createContext<AudioPlayerContextType | undefined>(
@@ -266,6 +267,13 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 
 		// Always pause before changing the source to prevent errors
 		activeAudioRef.current.pause();
+		if (activeAudioRef.current === plainAudioRef.current) {
+			activeAudioRef.current.crossOrigin =
+				canCapture(activeAudioRef.current) &&
+				!currentStation.corsBlocked
+					? "anonymous"
+					: null;
+		}
 		activeAudioRef.current.src = currentStation.streamUrl;
 		setIsLoading(true);
 
@@ -275,6 +283,21 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 		};
 
 		const handleError = () => {
+			// A stream without CORS headers fails like an offline one, and the
+			// plain element only needs them for the visualiser
+			const element = activeAudioRef.current;
+			if (
+				element &&
+				element === plainAudioRef.current &&
+				element.crossOrigin !== null &&
+				element.error?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
+			) {
+				element.crossOrigin = null;
+				element.load();
+				setIsLoading(true);
+				return;
+			}
+
 			reportStreamError(
 				currentStation.id,
 				activeAudioRef.current?.error?.code ?? null
@@ -410,6 +433,17 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 		setIsMuted((prev) => !prev);
 	}, []);
 
+	const tapAudio = useCallback(() => {
+		const element = activeAudioRef.current;
+		if (!element) return null;
+		if (element === boostAudioRef.current) {
+			return boostGraphRef.current
+				? tapNode(boostGraphRef.current.source)
+				: null;
+		}
+		return tapElement(element);
+	}, []);
+
 	// Clears all recently played stations
 	const clearRecentlyPlayed = useCallback(() => {
 		setRecentlyPlayed([]);
@@ -469,6 +503,7 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
 				toggleMute,
 				clearRecentlyPlayed,
 				setStationsOrder,
+				tapAudio,
 			}}
 		>
 			{children}

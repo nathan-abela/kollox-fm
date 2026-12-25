@@ -20,12 +20,12 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { VolumeControl } from "@/components/layout/volume-control";
-import { LiveBars } from "@/components/radio/live-bars";
 import {
 	PlaybackControls,
 	ignoreStrayFocus,
 } from "@/components/radio/playback-controls";
 import { SimilarStations } from "@/components/radio/similar-stations";
+import { SoundBars } from "@/components/radio/sound-bars";
 import { StationActions } from "@/components/radio/station-actions";
 import { StationArtwork } from "@/components/radio/station-artwork";
 import { StationBackdrop } from "@/components/radio/station-backdrop";
@@ -124,7 +124,7 @@ export function NowPlayingDesktop({
 									{genres}
 								</p>
 							)}
-							<LiveBars
+							<SoundBars
 								bars={40}
 								active={isLive}
 								className="mt-3 h-8 w-full max-w-md justify-between"

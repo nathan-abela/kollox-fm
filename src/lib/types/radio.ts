@@ -19,6 +19,8 @@
  * @property boost - (Optional) Route playback through Web Audio so quiet stations can be
  *   				amplified beyond 100% volume. Only enable on streams verified (with curl)
  *   				to send CORS headers, otherwise playback breaks.
+ * @property corsBlocked - (Optional) The stream does not send CORS headers for this site, so
+ *   				its sound cannot be read and the now-playing bars stay decorative.
  * @property metadata - (Optional) Metadata about the radio station.
  * @property socials - (Optional) Social media links for the station.
  */
@@ -38,6 +40,7 @@ export interface RadioStation {
 	popularity?: number;
 	lufs: number;
 	boost?: boolean;
+	corsBlocked?: boolean;
 	metadata?: RadioStationMetadata;
 	socials?: RadioStationSocials;
 }

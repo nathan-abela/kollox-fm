@@ -243,6 +243,7 @@ export const stations: RadioStation[] = [
 			youtube: "https://youtube.com/smashmalta",
 		},
 		lufs: -11.0,
+		corsBlocked: true,
 	},
 	{
 		id: "calypso-radio",
@@ -996,6 +997,7 @@ export const stations: RadioStation[] = [
 			instagram: "https://www.instagram.com/fantasyradiomalta",
 		},
 		lufs: -11.0,
+		corsBlocked: true,
 	},
 	// Seasonal/ Special Stations
 	{

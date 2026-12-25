@@ -13,9 +13,9 @@ import {
 	DrawerTitle,
 } from "@/components/ui/drawer";
 import { FavouriteButton } from "@/components/radio/favourite-button";
-import { LiveBars } from "@/components/radio/live-bars";
 import { PlaybackControls } from "@/components/radio/playback-controls";
 import { SimilarStations } from "@/components/radio/similar-stations";
+import { SoundBars } from "@/components/radio/sound-bars";
 import { StationActions } from "@/components/radio/station-actions";
 import { StationArtwork } from "@/components/radio/station-artwork";
 import { StationBackdrop } from "@/components/radio/station-backdrop";
@@ -116,7 +116,7 @@ export function NowPlayingPhone({
 										{genres}
 									</p>
 								)}
-								<LiveBars
+								<SoundBars
 									bars={40}
 									active={isLive}
 									className="mt-3 h-8 w-full justify-between"
@@ -184,7 +184,7 @@ export function NowPlayingPhone({
 									className="mt-1 min-h-lh font-medium capitalize"
 								/>
 							)}
-							<LiveBars
+							<SoundBars
 								bars={40}
 								active={isLive}
 								className="mt-3 h-8 w-full justify-between"
