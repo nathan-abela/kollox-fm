@@ -3,6 +3,7 @@
  * wrongly from the report. Run with: npm run check:surveys
  */
 
+import { report2015 } from "../src/lib/data/surveys/2015";
 import { report2016 } from "../src/lib/data/surveys/2016";
 import { report2017 } from "../src/lib/data/surveys/2017";
 import { report2018 } from "../src/lib/data/surveys/2018";
@@ -364,6 +365,11 @@ interface EarlierEdition {
 }
 
 const EARLIER_EDITIONS: EarlierEdition[] = [
+	{
+		report: report2015,
+		// The report's chart and text both print a share its daily figures don't give
+		knownDifferences: ["smash-radio: weekly share 2.75"],
+	},
 	{
 		report: report2016,
 		// The same as in 2015

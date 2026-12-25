@@ -1,4 +1,4 @@
-import { survey2015 } from "@/lib/data/surveys/2015";
+import { report2015 } from "@/lib/data/surveys/2015";
 import { report2016 } from "@/lib/data/surveys/2016";
 import { report2017 } from "@/lib/data/surveys/2017";
 import { report2018 } from "@/lib/data/surveys/2018";
@@ -18,7 +18,7 @@ import {
 } from "@/lib/types/survey";
 
 const SURVEYS: Record<string, Survey> = {
-	[survey2015.meta.id]: survey2015 as Survey,
+	[report2015.id]: toSurveyFromEarlier(report2015),
 	[report2016.id]: toSurveyFromEarlier(report2016),
 	[report2017.id]: toSurveyFromEarlier(report2017),
 	[report2018.id]: toSurveyFromEarlier(report2018),

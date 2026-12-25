@@ -21,7 +21,7 @@
     - `src/lib/config.ts`: `siteUrl` (absolute URLs for metadata, sitemap, robots) and `basePath` (asset prefix), both derived from `src/config/site.ts`.
     - `src/lib/data/*`: static data sources (stations + surveys).
     - `src/lib/hooks/*`: client hooks (`audio-player`, `station-filters`, `use-debounce`, `use-favourites`, `use-listen-tracking`, `use-media-query`, `use-media-session`, `use-search-tracking`, `use-station-metadata`, `use-track-cover`, `use-wake-lock`).
-    - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`, `survey-report.ts`).
+    - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`, `survey-report.ts`, `earlier-survey-report.ts`).
     - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters), `src/lib/survey-format.ts` (what changed between survey years: age brackets and what "most followed" is a share of), `src/lib/survey-tables.ts` (table columns and the helpers that build a survey's tables), `src/lib/survey-from-report.ts` (tables to page shape).
 - `scripts/analyze-station-loudness.ts`: stream loudness analysis (`npm run loudness`).
 - `scripts/check-surveys.ts`: checks survey tables against each other (`npm run check:surveys`).
@@ -78,7 +78,8 @@
 
 - Surveys are static, typed datasets in `src/lib/data/surveys/*`, accessed through helpers in `src/lib/data/surveys/index.ts` (`getSurveyById`, `getAllSurveys`, `getLatestSurvey`, `getRankedStations`, `getStationSurveyRank`, `getStationSurveyHistory`, `getSurveyStationLabel`).
     - The dynamic route `src/app/survey-results/[year]/page.tsx` uses `generateStaticParams()` because the app is statically exported.
-    - 2021 onwards are stored as the report's own tables (`SurveyReport` in `src/lib/types/survey-report.ts`), and `toSurvey` in `src/lib/survey-from-report.ts` turns them into the `Survey` shape the pages read. 2015 to 2020 are still written as `Survey` and move over later.
+    - Every survey is stored as the report's own tables, and `src/lib/survey-from-report.ts` turns them into the `Survey` shape the pages read. 2021 onwards use `SurveyReport` (`src/lib/types/survey-report.ts`) and `toSurvey`. 2015 to 2020 use `EarlierSurveyReport` (`src/lib/types/earlier-survey-report.ts`) and `toSurveyFromEarlier`, because those reports print shares and population estimates, wider age groups and districts.
+    - Reports up to 2020 name only the month, so show `weekOfAssessment`, never `periodStart`.
     - Store what the report prints and work out the rest, such as rank and leader. A blank or "-" is `null`, which means too few to show, not zero.
     - `reach` is who named the station among up to three heard the day before, not a favourite station. `averageAudience` is listeners per half-hour, not listeners that day.
     - Half-hour audiences are in `half-hours/<year>.ts`. Import those files only from the page that shows them, since `surveys/index.ts` ships to every visitor.
@@ -123,7 +124,7 @@
     - No other outlets of the same owner that aren't radio stations, such as TV channels or newspapers. The owner's other radio stations are fine.
     - No language claims, since presenters and shows vary.
     - Frequency and location come from the station's own data.
-- Survey years: The `id` (`meta.id` up to 2020) must match the filename (ex. `2025.ts` -> `id: "2025"`) and becomes the URL param.
+- Survey years: The `id` must match the filename (ex. `2025.ts` -> `id: "2025"`) and becomes the URL param.
 
 ## Dev workflows
 
