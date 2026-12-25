@@ -207,15 +207,21 @@ export function getHoursShare({
 	weekday,
 	weekend,
 }: NonNullable<SurveyReport["hours"]>): HoursShare {
-	return Object.fromEntries(
-		(Object.keys(weekday.rows) as HoursBand[]).map((band) => [
-			band,
-			{
-				weekday: getSegmentShare(weekday, band),
-				weekend: getSegmentShare(weekend, band),
-			},
-		])
-	) as HoursShare;
+	const shareOf = (band: HoursBand) => ({
+		weekday: getSegmentShare(weekday, band),
+		weekend: getSegmentShare(weekend, band),
+	});
+	// Written out because a report leaves out a length of time nobody gave
+	return {
+		none: shareOf("none"),
+		"under-1": shareOf("under-1"),
+		"1-2": shareOf("1-2"),
+		"3-4": shareOf("3-4"),
+		"5-6": shareOf("5-6"),
+		"over-6": shareOf("over-6"),
+		varies: shareOf("varies"),
+		"dont-remember": shareOf("dont-remember"),
+	};
 }
 
 const DAYS_IN_VIEW: Record<DayView, readonly Weekday[]> = {
