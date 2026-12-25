@@ -3,6 +3,7 @@
  * wrongly from the report. Run with: npm run check:surveys
  */
 
+import { report2018 } from "../src/lib/data/surveys/2018";
 import { report2019 } from "../src/lib/data/surveys/2019";
 import { report2020 } from "../src/lib/data/surveys/2020";
 import { report2021 } from "../src/lib/data/surveys/2021";
@@ -361,6 +362,7 @@ interface EarlierEdition {
 }
 
 const EARLIER_EDITIONS: EarlierEdition[] = [
+	{ report: report2018, knownDifferences: [] },
 	{ report: report2019, knownDifferences: [] },
 	{
 		report: report2020,
