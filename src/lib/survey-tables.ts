@@ -1,4 +1,5 @@
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
+import { EarlierProgrammeRow } from "@/lib/types/earlier-survey-report";
 import {
 	CellsFor,
 	SurveyProgrammeRow,
@@ -18,6 +19,41 @@ export const AGE_BANDS = [
 
 /** The columns of every "by Age & Gender" table since 2021. */
 export const SEGMENTS = ["total", ...AGE_BANDS, "male", "female"] as const;
+
+/** The districts of tables up to 2020. */
+const DISTRICTS = [
+	"south-harbour",
+	"north-harbour",
+	"south-eastern",
+	"western",
+	"northern",
+	"gozo-comino",
+] as const;
+
+/** The columns of tables by gender, age and district up to 2020, apart from 2017. */
+export const EARLIER_SEGMENTS = [
+	"total",
+	"male",
+	"female",
+	"12-20",
+	"21-30",
+	"31-50",
+	"51-70",
+	"71+",
+	...DISTRICTS,
+] as const;
+
+/** The same for 2017, which only asked people aged 16 and over. */
+export const SEGMENTS_2017 = [
+	"total",
+	"male",
+	"female",
+	"16-30",
+	"31-50",
+	"51-70",
+	"71+",
+	...DISTRICTS,
+] as const;
 
 /** Sunday first, to match `Date.getUTCDay()`. */
 export const WEEKDAYS = [
@@ -62,5 +98,14 @@ export function programme(
 	stationId: SurveyStationId | null,
 	cells: CellsFor<typeof SEGMENTS>
 ): SurveyProgrammeRow {
+	return { name, stationId, cells };
+}
+
+/** The same for reports up to 2020, with cells in `EARLIER_SEGMENTS` order. */
+export function earlierProgramme(
+	name: string,
+	stationId: SurveyStationId | null,
+	cells: CellsFor<typeof EARLIER_SEGMENTS>
+): EarlierProgrammeRow {
 	return { name, stationId, cells };
 }

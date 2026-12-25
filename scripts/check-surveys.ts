@@ -3,11 +3,13 @@
  * wrongly from the report. Run with: npm run check:surveys
  */
 
+import { report2020 } from "../src/lib/data/surveys/2020";
 import { report2021 } from "../src/lib/data/surveys/2021";
 import { report2022 } from "../src/lib/data/surveys/2022";
 import { report2023 } from "../src/lib/data/surveys/2023";
 import { report2024 } from "../src/lib/data/surveys/2024";
 import { report2025 } from "../src/lib/data/surveys/2025";
+import { halfHours2020 } from "../src/lib/data/surveys/half-hours/2020";
 import { halfHours2021 } from "../src/lib/data/surveys/half-hours/2021";
 import { halfHours2022 } from "../src/lib/data/surveys/half-hours/2022";
 import { halfHours2023 } from "../src/lib/data/surveys/half-hours/2023";
@@ -15,9 +17,14 @@ import { halfHours2024 } from "../src/lib/data/surveys/half-hours/2024";
 import { halfHours2025 } from "../src/lib/data/surveys/half-hours/2025";
 import { AGE_BANDS, WEEKDAYS, unscale } from "../src/lib/survey-tables";
 import {
+	EarlierSurveyHalfHours,
+	EarlierSurveyReport,
+} from "../src/lib/types/earlier-survey-report";
+import {
 	Cell,
 	SurveyHalfHours,
 	SurveyReport,
+	SurveyTable,
 } from "../src/lib/types/survey-report";
 
 interface Edition {
@@ -346,21 +353,221 @@ function checkHalfHours({ report, halfHours }: Edition): string[] {
 	return problems;
 }
 
-let failed = false;
-for (const edition of EDITIONS) {
+interface EarlierEdition {
+	report: EarlierSurveyReport;
+	halfHours?: EarlierSurveyHalfHours;
+	knownDifferences: readonly string[];
+}
+
+const EARLIER_EDITIONS: EarlierEdition[] = [
+	{
+		report: report2020,
+		halfHours: halfHours2020,
+		knownDifferences: [
+			// 50 rows, each rounded to whole people
+			"programmes male: adds up to 22076",
+			"programmes western: adds up to 8427",
+		],
+	},
+];
+
+/** Shares of stations named are printed to one or two decimals, for up to 18 stations. */
+const ROUNDING_REACH = 0.6;
+/** How far the ratio between a day's people and percent can be from the day's other stations. */
+const ROUNDING_RATIO = 0.02;
+const SEGMENT_GROUPS = [
+	/^(male|female)$/,
+	/^\d/,
+	/harbour|eastern|western|northern|gozo/,
+];
+
+/** Gender, age and district each split the same people. */
+function checkEarlierSegments(
+	name: string,
+	columns: readonly string[],
+	cells: readonly Cell[]
+): string[] {
+	const total = cells[0] ?? 0;
+	return SEGMENT_GROUPS.flatMap((group) => {
+		const added = sum(
+			cells.filter((_, index) => group.test(columns[index]))
+		);
+		return Math.abs(added - total) > ROUNDING_PEOPLE
+			? [`${name}: total ${total}, ${group.source} ${added}`]
+			: [];
+	});
+}
+
+/** A table where each person is in one row. */
+function checkEarlierCounts(
+	name: string,
+	table: SurveyTable<string, string> | undefined
+): string[] {
+	if (!table) return [];
+	const { columns, base = [], rows } = table;
+	return [
+		...checkEarlierSegments(`${name} base`, columns, base),
+		...Object.entries(rows).flatMap(([id, cells]) =>
+			checkEarlierSegments(`${name} ${id}`, columns, cells ?? [])
+		),
+		...base.flatMap((expected, column) => {
+			const added = sum(
+				Object.values(rows).map((cells) => cells?.[column] ?? null)
+			);
+			return Math.abs(added - expected) > ROUNDING_PEOPLE
+				? [
+						`${name} ${columns[column]}: adds up to ${added}, not ${expected}`,
+					]
+				: [];
+		}),
+	];
+}
+
+/** People and percent are printed in two tables, so a slipped figure shows as an odd ratio. */
+function checkPeopleAgainstPercent(
+	name: string,
+	{ percent, people }: EarlierSurveyReport["averageAudience"]
+): string[] {
+	if (!people) return [];
+	return WEEKDAYS.flatMap((day) => {
+		const shares = percent.rows[day] ?? [];
+		const counts = people.rows[day] ?? [];
+		const dayRatio = sum(counts) / sum(shares);
+		return percent.columns.flatMap((station, column) => {
+			const share = shares[column];
+			const count = counts[column];
+			if (!share && !count) return [];
+			const expected = (share ?? 0) * dayRatio;
+			// Percents have up to 3 decimals, so small ones round further
+			const allowed = expected * ROUNDING_RATIO + dayRatio * 0.006;
+			return Math.abs((count ?? 0) - expected) > allowed
+				? [
+						`${name} ${day} ${station}: ${count} people, ${share}% gives ${expected.toFixed(0)}`,
+					]
+				: [];
+		});
+	});
+}
+
+/** Checks a report up to 2020. */
+function checkEarlierReport({ report, halfHours }: EarlierEdition): string[] {
+	const { reach, averageAudience, peakAudience, weeklyShare } = report;
 	const problems = [
-		...checkReport(edition),
-		...checkHalfHours(edition),
-	].filter(
-		(problem) =>
-			!edition.knownDifferences.some((known) => problem.startsWith(known))
+		...checkEarlierCounts("listeners", report.listeners),
+		...checkEarlierCounts("frequency", report.frequency),
+		...checkEarlierCounts("DAB+ owners", report.dab?.owners),
+		...checkEarlierCounts("DAB+ use", report.dab?.use),
+		...checkEarlierCounts("answers", report.programmes?.answers),
+		...checkEarlierCounts("genres", report.programmes?.genres),
+		...(report.programmes
+			? checkEarlierCounts("programmes", {
+					source: report.programmes.specific.source,
+					columns: report.programmes.answers.columns,
+					base: report.programmes.specific.base,
+					rows: Object.fromEntries(
+						report.programmes.specific.rows.map(
+							({ name, stationId, cells }) => [
+								`${name} ${stationId}`,
+								cells,
+							]
+						)
+					),
+				})
+			: []),
+		...checkPeopleAgainstPercent("average", averageAudience),
+		...checkPeopleAgainstPercent("peak", peakAudience),
+	];
+
+	reach.columns.forEach((segment, column) => {
+		const added = sum(
+			Object.values(reach.rows).map((cells) => cells?.[column] ?? null)
+		);
+		if (Math.abs(added - 100) > ROUNDING_REACH) {
+			problems.push(`reach ${segment}: adds up to ${added.toFixed(2)}`);
+		}
+	});
+
+	const stations = averageAudience.percent.columns;
+	const daily = averageAudience.people ?? averageAudience.percent;
+	const week = stations.map((_, column) =>
+		sum(WEEKDAYS.map((day) => daily.rows[day]?.[column] ?? null))
 	);
-	failed ||= problems.length > 0;
+	stations.forEach((station, column) => {
+		const printed = weeklyShare.shares[station];
+		const share = (week[column] / sum(week)) * 100;
+		if (printed === undefined || Math.abs(share - printed) > 0.5) {
+			problems.push(
+				`${station}: weekly share ${printed}, daily figures give ${share.toFixed(2)}`
+			);
+		}
+		if (!reach.rows[station]) problems.push(`${station}: not in reach`);
+
+		for (const day of WEEKDAYS) {
+			const average = averageAudience.percent.rows[day]?.[column];
+			const peak = peakAudience.percent.rows[day]?.[column];
+			if ((average ?? 0) > (peak ?? 0)) {
+				problems.push(
+					`${day} ${station}: average ${average} above peak ${peak}`
+				);
+			}
+			if (!halfHours) continue;
+			const figures = Object.values(halfHours.days[day].rows).map(
+				(cells) => cells?.[column] ?? null
+			);
+			const printedAverage =
+				averageAudience.people?.rows[day]?.[column] ?? 0;
+			const printedPeak = peakAudience.people?.rows[day]?.[column] ?? 0;
+			if (
+				Math.abs(sum(figures) / HALF_HOURS_IN_DAY - printedAverage) >
+					1 ||
+				Math.max(...figures.map((figure) => figure ?? 0)) !==
+					printedPeak
+			) {
+				problems.push(
+					`${day} ${station}: half-hours don't match its average ${printedAverage} and peak ${printedPeak}`
+				);
+			}
+		}
+	});
+	for (const day of halfHours ? WEEKDAYS : []) {
+		if (!hasEveryHalfHour(halfHours?.days[day].rows ?? {})) {
+			problems.push(`${day}: half-hours missing or out of order`);
+		}
+	}
+	return problems;
+}
+
+/** Prints an edition's problems, leaving out the known ones. Returns whether any are left. */
+function reportProblems(
+	id: string,
+	found: readonly string[],
+	knownDifferences: readonly string[]
+): boolean {
+	const problems = found.filter(
+		(problem) =>
+			!knownDifferences.some((known) => problem.startsWith(known))
+	);
 	console.log(
-		problems.length
-			? `${edition.report.id}: ${problems.length} problems`
-			: `${edition.report.id}: ok`
+		problems.length ? `${id}: ${problems.length} problems` : `${id}: ok`
 	);
 	problems.forEach((problem) => console.log(`  ${problem}`));
+	return problems.length > 0;
 }
-process.exitCode = failed ? 1 : 0;
+
+const failed = [
+	...EARLIER_EDITIONS.map((edition) =>
+		reportProblems(
+			edition.report.id,
+			checkEarlierReport(edition),
+			edition.knownDifferences
+		)
+	),
+	...EDITIONS.map((edition) =>
+		reportProblems(
+			edition.report.id,
+			[...checkReport(edition), ...checkHalfHours(edition)],
+			edition.knownDifferences
+		)
+	),
+];
+process.exitCode = failed.includes(true) ? 1 : 0;
