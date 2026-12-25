@@ -196,6 +196,9 @@ export function ListeningDayChart({ slots }: { slots: ListeningSlot[] }) {
 	const x = (slot.index / lastIndex) * 100;
 	const yOf = (type: DayType): number =>
 		(1 - slot.audience[type] / yMax) * 100;
+	// The time label would cover part of the peak label this close, sooner on phones
+	const slotsFromPeak = Math.abs(slot.index - peak.index);
+	const peakTop = (1 - peak.audience[dayType] / yMax) * 100;
 	const glide =
 		"transition-transform duration-150 ease-out motion-reduce:transition-none";
 
@@ -282,6 +285,34 @@ export function ListeningDayChart({ slots }: { slots: ListeningSlot[] }) {
 								)}
 								style={{ translate: `${x}% 0` }}
 							/>
+						</div>
+
+						{/* Keeps the peak in sight while pointing at another time */}
+						<div
+							data-slot="peak-marker"
+							className={cn(
+								"absolute bottom-0 transition-opacity duration-150",
+								!isScrubbing && "opacity-0"
+							)}
+							style={{
+								left: `${(peak.index / lastIndex) * 100}%`,
+								top: `${peakTop}%`,
+							}}
+						>
+							<div className="border-muted-foreground/60 absolute inset-y-0 -left-px border-l border-dashed" />
+							<span
+								className="bg-card absolute -top-1 -left-1 size-2 rounded-full border-2"
+								style={{ borderColor: color }}
+							/>
+							<span
+								className={cn(
+									"bg-card text-muted-foreground absolute top-full mt-1 -translate-x-1/2 rounded-full border px-2 text-xs",
+									slotsFromPeak <= 7 && "max-md:hidden",
+									slotsFromPeak <= 2 && "hidden"
+								)}
+							>
+								Peak
+							</span>
 						</div>
 
 						<div
