@@ -75,7 +75,7 @@ export function MostFollowedTrendChart({
 	const spansBasisChange =
 		!isShareOfListeners(first.year) && isShareOfListeners(last.year);
 
-	const summary = `Line chart of how often ${stationName} was named as a station heard the day before, from ${first.mostFollowedPct}% in ${first.year} to ${last.mostFollowedPct}% in ${last.year}`;
+	const summary = `Line chart of how often ${stationName} was named as a station they listened to the day before, from ${first.mostFollowedPct}% in ${first.year} to ${last.mostFollowedPct}% in ${last.year}`;
 
 	return (
 		// min-w-0 lets the card shrink inside a grid; otherwise the measured SVG width pins it open
@@ -88,8 +88,8 @@ export function MostFollowedTrendChart({
 					Most followed, {first.year} to {last.year}
 				</CardTitle>
 				<CardDescription>
-					How often people named {stationName} as a station they heard
-					the day before.
+					How often people named {stationName} as a station they
+					listened to the day before.
 					{note && ` ${note}`}
 				</CardDescription>
 			</CardHeader>

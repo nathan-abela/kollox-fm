@@ -1,8 +1,8 @@
 import { Survey } from "@/lib/types/survey";
-import { DabDemographicsChart } from "@/components/survey-results/charts/dab-demographics-chart";
-import { DabOwnershipOverview } from "@/components/survey-results/charts/dab-ownership-overview";
-import { ReceptionDemographicsChart } from "@/components/survey-results/charts/reception-demographics-chart";
-import { ReceptionMethodsOverview } from "@/components/survey-results/charts/reception-methods-overview";
+import { DabDemographicsChart } from "@/components/survey-results/old/charts/dab-demographics-chart";
+import { DabOwnershipOverview } from "@/components/survey-results/old/charts/dab-ownership-overview";
+import { ReceptionDemographicsChart } from "@/components/survey-results/old/charts/reception-demographics-chart";
+import { ReceptionMethodsOverview } from "@/components/survey-results/old/charts/reception-methods-overview";
 
 export function SurveyReceptionTab({ survey }: { survey: Survey }) {
 	const hasReceptionTypes = survey.receptionTypes && survey.receptionTypes.length > 0; // prettier-ignore

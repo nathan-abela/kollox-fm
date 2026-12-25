@@ -3,8 +3,12 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { getAllSurveys, getSurveyById } from "@/lib/data/surveys";
+import { report2024 } from "@/lib/data/surveys/2024";
+import { report2025 } from "@/lib/data/surveys/2025";
+import { halfHours2025 } from "@/lib/data/surveys/half-hours/2025";
 import { Button } from "@/components/ui/button";
-import SurveyResults from "@/components/survey-results/survey-results";
+import SurveyResults from "@/components/survey-results/old/survey-results";
+import { SurveyEdition } from "@/components/survey-results/survey-edition";
 
 type SurveyPageProps = { params: Promise<{ year: string }> };
 
@@ -43,7 +47,16 @@ export default async function SurveyPage({ params }: SurveyPageProps) {
 
 	return (
 		<div>
-			<SurveyResults survey={survey} />
+			{year === report2025.id ? (
+				<SurveyEdition
+					survey={survey}
+					report={report2025}
+					previous={report2024}
+					halfHours={halfHours2025}
+				/>
+			) : (
+				<SurveyResults survey={survey} />
+			)}
 
 			{surveys.length > 1 && (
 				<div className="container mx-auto flex justify-between border-t px-4 py-8">

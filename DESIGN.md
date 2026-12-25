@@ -39,7 +39,7 @@ Rules:
 - A resting, unselected control is `text-muted-foreground`, not a grey from the palette.
 - Decorative icons are `text-muted-foreground` or inherit `currentColor`. Only the icons named in the table above are coloured.
 - On top of artwork, black and white are allowed because they must not follow the theme. That covers the dark see-through layer that keeps a button or label readable over a logo: `bg-black/NN`, `from-black/NN`, `ring-black/10`, `text-white`, `fill-white`. Opaque `bg-black`, `bg-white` and `text-black` are not allowed anywhere.
-- Charts use `--chart-1` to `--chart-7` for series and `--heatmap-1` to `--heatmap-5` for ordered ramps. Categorical colour identifies a series and a ramp shows quantity.
+- Charts use `--chart-1` to `--chart-8` for series and `--heatmap-1` to `--heatmap-5` for ordered ramps. Categorical colour identifies a series and a ramp shows quantity. To compare up to four things, use `--chart-6`, `--chart-7`, `--chart-8` and `--foreground`, which stay apart for colour-blind readers.
 
 Exceptions:
 
@@ -170,7 +170,7 @@ The home hero, the station name and the 404 heading are deliberate variants of t
 
 ## Survey pages
 
-`src/components/survey-results/*` and `src/app/survey-results/*` are waiting for a redesign. Until then, only swap classes and tokens there. Do not change layout or charts.
+The redesign has started with 2025. `src/components/survey-results/old/*` draws every other year and goes away once they move over, so only swap classes and tokens there. Do not change its layout or charts.
 
 ## Checks
 

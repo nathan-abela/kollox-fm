@@ -1,8 +1,8 @@
 import React from "react";
 
 import { Survey } from "@/lib/types/survey";
-import { DailyAudienceChart } from "@/components/survey-results/charts/daily-audience-chart";
-import { WeeklyAveragesTable } from "@/components/survey-results/charts/weekly-averages-table";
+import { DailyAudienceChart } from "@/components/survey-results/old/charts/daily-audience-chart";
+import { WeeklyAveragesTable } from "@/components/survey-results/old/charts/weekly-averages-table";
 
 export function SurveyDailyAudienceTab({ survey }: { survey: Survey }) {
 	const stations = survey.stations || [];

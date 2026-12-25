@@ -16,8 +16,8 @@ import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChartTooltip } from "@/components/survey-results/charts/chart-tooltip";
-import { RankedBarList } from "@/components/survey-results/charts/ranked-bar-list";
+import { ChartTooltip } from "@/components/survey-results/old/charts/chart-tooltip";
+import { RankedBarList } from "@/components/survey-results/old/charts/ranked-bar-list";
 
 export function TopStationsChart({ survey }: { survey: Survey }) {
 	const isPhone = useIsPhone();
@@ -154,8 +154,8 @@ export function TopStationsChart({ survey }: { survey: Survey }) {
 					</div>
 				)}
 				<p className="text-muted-foreground text-xs italic">
-					Respondents could name up to 3 stations they heard the day
-					before.
+					Respondents could name up to 3 stations they listened to the
+					day before.
 				</p>
 			</CardContent>
 		</Card>

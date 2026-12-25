@@ -47,8 +47,8 @@ import {
 import { NetworkStations } from "@/components/radio/network-stations";
 import { RadioStationList } from "@/components/radio/radio-station-list";
 import { ScrollingText } from "@/components/scrolling-text";
-import { MostFollowedTrendChart } from "@/components/survey-results/charts/most-followed-trend-chart";
-import { SurveyMetricCard } from "@/components/survey-results/survey-metric-card";
+import { MostFollowedTrendChart } from "@/components/survey-results/station-page/most-followed-trend-chart";
+import { SurveyMetricCard } from "@/components/survey-results/station-page/survey-metric-card";
 
 /** Survey estimates come from ~1,500 respondents, so show them to the nearest thousand */
 const roundToThousands = (count: number) =>
@@ -462,12 +462,12 @@ export default function StationPage() {
 											)
 										: `${latestSurveyYear} survey`
 								}
-								tooltip={`Position among the ${rankedStationCount} stations ranked in the ${latestSurveyYear} survey by the share of radio listeners who heard them the day before`}
+								tooltip={`Position among the ${rankedStationCount} stations ranked in the ${latestSurveyYear} survey by the share of radio listeners who listened to them the day before`}
 							/>
 							{latestSurveyRow.mostFollowedPct != null && (
 								<SurveyMetricCard
 									icon={Users}
-									title="Heard the day before"
+									title="Listened the day before"
 									value={`${latestSurveyRow.mostFollowedPct.toFixed(1)}%`}
 									subtitle={
 										latestSurveyRow.stationListeners !=
@@ -475,7 +475,7 @@ export default function StationPage() {
 											? `${formatListeners(latestSurveyRow.stationListeners)} of about ${roundToThousands(totalRadioListeners)} radio listeners`
 											: `Of radio listeners in the ${latestSurveyYear} survey`
 									}
-									tooltip={`Share of radio listeners who named ${station.name} when asked for up to 3 stations they heard the day before`}
+									tooltip={`Share of radio listeners who named ${station.name} when asked for up to 3 stations they listened to the day before`}
 								/>
 							)}
 						</div>

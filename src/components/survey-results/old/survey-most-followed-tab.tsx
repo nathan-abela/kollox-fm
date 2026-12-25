@@ -24,7 +24,6 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
-import { TabsContent } from "@/components/ui/tabs";
 
 /**
  * Component for displaying the "Most Followed Radio Stations" tab in the survey results.
@@ -123,7 +122,7 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 	}
 
 	return (
-		<TabsContent value="followers" className="space-y-6">
+		<>
 			<Card>
 				<CardHeader>
 					<CardTitle className="flex items-center gap-2 text-lg font-semibold">
@@ -131,7 +130,7 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 						Most Followed Radio Stations
 					</CardTitle>
 					<CardDescription>
-						Stations people heard the day before.
+						Stations people listened to the day before.
 					</CardDescription>
 				</CardHeader>
 
@@ -223,6 +222,6 @@ export function SurveyMostFollowedTab({ survey }: { survey: Survey }) {
 					</p>
 				</CardFooter>
 			</Card>
-		</TabsContent>
+		</>
 	);
 }

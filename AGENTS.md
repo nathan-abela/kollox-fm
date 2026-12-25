@@ -77,6 +77,7 @@
 ### Survey data flow
 
 - Surveys are static, typed datasets in `src/lib/data/surveys/*`, accessed through helpers in `src/lib/data/surveys/index.ts` (`getSurveyById`, `getAllSurveys`, `getLatestSurvey`, `getRankedStations`, `getStationSurveyRank`, `getStationSurveyHistory`, `getSurveyStationLabel`).
+    - `src/components/survey-results/` has one folder per tab of the new survey page (`overview`, `stations`, `audience`, `programmes`, `reception`) plus `shared` for the chart pieces they use. `survey-edition.tsx` puts them together. Only 2025 uses it so far. `old/` draws the other years with Recharts, and `station-page/` holds what station pages show.
     - The dynamic route `src/app/survey-results/[year]/page.tsx` uses `generateStaticParams()` because the app is statically exported.
     - Every survey is stored as the report's own tables, and `src/lib/survey-from-report.ts` turns them into the `Survey` shape the pages read. 2021 onwards use `SurveyReport` (`src/lib/types/survey-report.ts`) and `toSurvey`. 2015 to 2020 use `EarlierSurveyReport` (`src/lib/types/earlier-survey-report.ts`) and `toSurveyFromEarlier`, because those reports print shares and population estimates, wider age groups and districts.
     - Reports up to 2020 name only the month, so show `weekOfAssessment`, never `periodStart`.
