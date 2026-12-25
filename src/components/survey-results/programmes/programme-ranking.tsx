@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useState } from "react";
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 import { getSurveyStation } from "@/lib/data/surveys/survey-stations";
@@ -35,7 +35,7 @@ export function ProgrammeRanking({
 	programmes,
 }: {
 	programmes: SurveyReport["programmes"];
-}): JSX.Element {
+}) {
 	const [segment, setSegment] = useState<Segment>("total");
 	const [query, setQuery] = useState("");
 

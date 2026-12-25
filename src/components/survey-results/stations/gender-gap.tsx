@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
 import { SegmentShare } from "@/lib/survey-edition";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,7 +22,7 @@ export function GenderGap({
 	stations,
 }: {
 	stations: { stationId: SurveyStationId; share: SegmentShare }[];
-}): JSX.Element {
+}) {
 	const rows = stations.filter(
 		({ stationId, share }) =>
 			stationId !== "foreign-station" && share.total >= MIN_REACH

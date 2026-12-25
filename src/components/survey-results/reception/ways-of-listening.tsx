@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { ReceptionMethod, SurveyReport } from "@/lib/types/survey-report";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,7 +13,7 @@ export function WaysOfListening({
 	reception,
 }: {
 	reception: SurveyReport["reception"];
-}): JSX.Element {
+}) {
 	const size = reception.base?.[0] ?? 0;
 	const rows = (Object.keys(RECEPTION_LABELS) as ReceptionMethod[])
 		.map((method) => ({

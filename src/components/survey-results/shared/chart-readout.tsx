@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
 import { StationLogo } from "@/components/survey-results/shared/station-logo";
@@ -12,7 +12,7 @@ export function ChartReadout({
 	value: string;
 	stationId?: SurveyStationId;
 	children: ReactNode;
-}): JSX.Element {
+}) {
 	return (
 		<div data-slot="chart-readout" className="mt-2">
 			<div className="flex items-center gap-3">

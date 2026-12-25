@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { areaY, d3Curve, defineChart, lineY } from "@tanstack/charts";
 import { Chart } from "@tanstack/charts/react";
 import { scaleLinear } from "@tanstack/charts/scales/linear";
@@ -82,7 +82,7 @@ export function StationAudienceChart({
 	/** Ex. "Monday 15 September". */
 	dayNames: Record<Weekday, string>;
 	stations: StationAudience[];
-}): JSX.Element {
+}) {
 	const isPhone = useIsPhone();
 	const [isWeek, setIsWeek] = useState(false);
 	const [day, setDay] = useState<DayView>("all");

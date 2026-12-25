@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import Link from "next/link";
 
 import { stations } from "@/lib/data/stations";
@@ -18,7 +17,7 @@ export function StationName({
 }: {
 	stationId: SurveyStationId;
 	className?: string;
-}): JSX.Element {
+}) {
 	const { label } = getSurveyStation(stationId);
 	return stations.some(({ id }) => id === stationId) ? (
 		<Link

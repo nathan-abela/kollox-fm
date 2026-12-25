@@ -1,7 +1,5 @@
 "use client";
 
-import type { JSX } from "react";
-
 import { getSurveyStation } from "@/lib/data/surveys/survey-stations";
 import { SegmentShare, describeSegment } from "@/lib/survey-edition";
 import { AGE_BANDS, SEGMENTS } from "@/lib/survey-tables";
@@ -28,7 +26,7 @@ export function ProgrammeSegments({
 	programmes,
 }: {
 	programmes: SurveyReport["programmes"];
-}): JSX.Element {
+}) {
 	/** Some stations use the same title, ex. "News Bulletin". */
 	const isShared = (title: string) =>
 		programmes.rows.filter(({ name }) => name === title).length > 1;

@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { getListeningShare } from "@/lib/survey-edition";
 import { SurveyReport } from "@/lib/types/survey-report";
 import { formatNumber } from "@/lib/utils";
@@ -10,7 +8,7 @@ export function ListenersCard({
 	listeners,
 }: {
 	listeners: SurveyReport["listeners"];
-}): JSX.Element {
+}) {
 	const count = (row: keyof typeof listeners.rows) =>
 		formatNumber(listeners.rows[row]?.[0] ?? 0);
 

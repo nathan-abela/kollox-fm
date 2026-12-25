@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
 import { SurveyReport } from "@/lib/types/survey-report";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,7 +14,7 @@ export function DabStations({
 	dabStations,
 }: {
 	dabStations: NonNullable<SurveyReport["dabStations"]>;
-}): JSX.Element {
+}) {
 	const rows = Object.entries(dabStations.rows)
 		.filter(([id]) => id !== "dont-remember")
 		.map(([id, cells]) => ({

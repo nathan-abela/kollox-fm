@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Users } from "lucide-react";
 
 import {
@@ -76,7 +76,7 @@ export function EditionFindings({
 	report: SurveyReport;
 	previous: SurveyReport;
 	ranking: RankedStation[];
-}): JSX.Element {
+}) {
 	const leaders = getLeaders(ranking);
 	const [leader, ...others] = leaders;
 	const moved = ranking

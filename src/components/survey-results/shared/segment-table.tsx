@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, ReactNode, useState } from "react";
+import { ReactNode, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
@@ -60,7 +60,7 @@ export function SegmentTable({
 	columns: SegmentTableColumn[];
 	visibleCount?: number;
 	describeCell: (row: SegmentTableRow, segment: Segment) => ReactNode;
-}): JSX.Element {
+}) {
 	const [focused, setFocused] = useState<CellPosition | null>(null);
 	const [isExpanded, setIsExpanded] = useState(false);
 

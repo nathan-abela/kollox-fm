@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useState } from "react";
+import { useState } from "react";
 
 import {
 	SurveyStationId,
@@ -25,7 +25,7 @@ export function LeadingStations({
 	runs: Record<Weekday, LeadingRun[]>;
 	times: string[];
 	dayNames: Record<Weekday, string>;
-}): JSX.Element {
+}) {
 	const [focused, setFocused] = useState<{
 		day: Weekday;
 		run: LeadingRun;

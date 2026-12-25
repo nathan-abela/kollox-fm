@@ -1,4 +1,4 @@
-import type { JSX, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -11,7 +11,7 @@ export function RankedRows({
 	children: ReactNode;
 	className?: string;
 	start?: number;
-}): JSX.Element {
+}) {
 	return (
 		<ol start={start} className={cn("group/rows", className)}>
 			{children}
@@ -26,7 +26,7 @@ export function RankedRow({
 }: {
 	children: ReactNode;
 	className?: string;
-}): JSX.Element {
+}) {
 	return (
 		<li
 			className={cn(
@@ -48,7 +48,7 @@ export function RankedBar({
 	value: number;
 	max: number;
 	className?: string;
-}): JSX.Element {
+}) {
 	return (
 		<div className={cn("bg-muted/60 h-2 rounded-full", className)}>
 			<div

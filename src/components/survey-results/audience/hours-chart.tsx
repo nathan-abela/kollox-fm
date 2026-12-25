@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { HoursShare, describeSegment } from "@/lib/survey-edition";
 import { SEGMENTS } from "@/lib/survey-tables";
@@ -30,7 +30,7 @@ export function HoursChart({
 	hours: HoursShare;
 	/** Which side the report counts Friday on. */
 	fridayIn: "weekday" | "weekend";
-}): JSX.Element {
+}) {
 	const [segment, setSegment] = useState<Segment>("total");
 	const [focused, setFocused] = useState<string | null>(null);
 	// One scale for every group, so switching between them compares

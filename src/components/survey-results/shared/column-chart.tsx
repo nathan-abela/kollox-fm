@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useId, useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { barY, defineChart, group } from "@tanstack/charts";
 import { Chart } from "@tanstack/charts/react";
 import { scaleBand } from "@tanstack/charts/scales/band";
@@ -64,7 +64,7 @@ export function ColumnChart({
 	height?: number;
 	/** Text above each column, a rounded percentage unless given. */
 	format?: (value: number) => string;
-}): JSX.Element {
+}) {
 	const gradientId = useId().replace(/\W/g, "");
 	const [focusedKey, setFocusedKey] = useState<string | null>(null);
 

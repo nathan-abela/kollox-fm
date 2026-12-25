@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { getSurveyStation } from "@/lib/data/surveys/survey-stations";
 import { AgeBand, AgeReach } from "@/lib/survey-edition";
@@ -18,7 +18,7 @@ export function AgeChart({
 	reachByAge,
 }: {
 	reachByAge: Record<AgeBand, AgeReach[]>;
-}): JSX.Element {
+}) {
 	const [age, setAge] = useState<AgeBand>("12-20");
 	const [focusedId, setFocusedId] = useState<string | null>(null);
 

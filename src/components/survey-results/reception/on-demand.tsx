@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { SurveyReport } from "@/lib/types/survey-report";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,7 +8,7 @@ export function OnDemand({
 	onDemand: { listened, programmes },
 }: {
 	onDemand: NonNullable<SurveyReport["onDemand"]>;
-}): JSX.Element {
+}) {
 	const named = programmes.rows.reduce(
 		(sum, { cells }) => sum + (cells[0] ?? 0),
 		0

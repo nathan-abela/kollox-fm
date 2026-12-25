@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { cn } from "@/lib/utils";
 
 const WIDTH = 56;
@@ -14,7 +12,7 @@ export function SparkLine({
 	values: number[];
 	color: string;
 	className?: string;
-}): JSX.Element {
+}) {
 	const max = Math.max(...values, 1);
 	const points = values
 		.map(

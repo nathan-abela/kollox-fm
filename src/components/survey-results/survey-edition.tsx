@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { basePath } from "@/lib/config";
 import { getListeningDay } from "@/lib/listening-day";
 import { getDayNames } from "@/lib/survey-days";
@@ -47,7 +45,7 @@ export function SurveyEdition({
 	report: SurveyReport;
 	previous: SurveyReport;
 	halfHours: SurveyHalfHours;
-}): JSX.Element {
+}) {
 	const ranking = getRanking(report, previous);
 	const stationSegments = getStationSegments(report);
 	const audiences = getStationAudiences(report, halfHours);
@@ -61,23 +59,18 @@ export function SurveyEdition({
 			<h1 className="text-3xl font-bold md:text-4xl">
 				Radio Audience Survey {report.id}
 			</h1>
-			<ul className="text-muted-foreground mt-2 mb-6 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-				<li>{survey.meta.weekOfAssessment}</li>
-				<li>
-					{formatNumber(survey.meta.sampleSize)} people interviewed,{" "}
-					{formatNumber(survey.meta.sampleRadioListeners)} of them
-					radio listeners
-				</li>
-				<li>
-					Figures from the{" "}
-					<a
-						href={`${basePath}/reports/${report.reportFile}`}
-						className="text-foreground underline underline-offset-4"
-					>
-						Broadcasting Authority report
-					</a>
-				</li>
-			</ul>
+			<p className="text-muted-foreground mt-2 mb-6 text-sm">
+				{survey.meta.weekOfAssessment} ·{" "}
+				{formatNumber(survey.meta.sampleSize)} people interviewed,{" "}
+				{formatNumber(survey.meta.sampleRadioListeners)} of them radio
+				listeners · Figures from the{" "}
+				<a
+					href={`${basePath}/reports/${report.reportFile}`}
+					className="text-foreground underline underline-offset-4"
+				>
+					Broadcasting Authority report
+				</a>
+			</p>
 
 			<SurveyTabs
 				tabs={{

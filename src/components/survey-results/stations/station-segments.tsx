@@ -1,7 +1,5 @@
 "use client";
 
-import type { JSX } from "react";
-
 import {
 	SurveyStationId,
 	getSurveyStation,
@@ -17,7 +15,7 @@ export function StationSegments({
 	stations,
 }: {
 	stations: { stationId: SurveyStationId; share: SegmentShare }[];
-}): JSX.Element {
+}) {
 	return (
 		<SegmentTable
 			title="Every station by age"

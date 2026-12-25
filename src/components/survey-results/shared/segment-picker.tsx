@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { AGE_BANDS } from "@/lib/survey-tables";
 import { Segment } from "@/lib/types/survey-report";
 import { SegmentedControl } from "@/components/radio/segmented-control";
@@ -18,7 +16,7 @@ export function SegmentPicker({
 }: {
 	value: Segment;
 	onValueChange: (segment: Segment) => void;
-}): JSX.Element {
+}) {
 	return (
 		<div className="flex max-w-full min-w-0 flex-wrap gap-2">
 			<SegmentedControl

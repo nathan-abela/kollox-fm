@@ -1,5 +1,3 @@
-import type { JSX } from "react";
-
 import { getSurveyStation } from "@/lib/data/surveys/survey-stations";
 import { AGE_BANDS, SEGMENTS } from "@/lib/survey-tables";
 import { SurveyReport } from "@/lib/types/survey-report";
@@ -29,7 +27,7 @@ export function FavouritesByGroup({
 	programmes,
 }: {
 	programmes: SurveyReport["programmes"];
-}): JSX.Element {
+}) {
 	return (
 		<>
 			{GROUPINGS.map(({ title, className, groups }) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useState } from "react";
+import { useState } from "react";
 
 import { SegmentShare } from "@/lib/survey-edition";
 import { ReceptionMethod } from "@/lib/types/survey-report";
@@ -24,7 +24,7 @@ export function ReceptionChart({
 	shares,
 }: {
 	shares: Record<ReceptionMethod, SegmentShare>;
-}): JSX.Element {
+}) {
 	const [method, setMethod] = useState<OtherMethod>("streaming");
 
 	const lowest = Math.min(...Object.values(shares["radio-set"]));

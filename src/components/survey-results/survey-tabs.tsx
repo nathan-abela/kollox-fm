@@ -1,13 +1,6 @@
 "use client";
 
-import {
-	JSX,
-	ReactNode,
-	useCallback,
-	useEffect,
-	useRef,
-	useState,
-} from "react";
+import { ReactNode, useCallback, useEffect, useRef, useState } from "react";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -31,11 +24,7 @@ function getTabFromHash(): SurveyTab {
 }
 
 /** The tabs of a survey page. The open one is kept in the address, so it can be shared. */
-export function SurveyTabs({
-	tabs,
-}: {
-	tabs: Record<SurveyTab, ReactNode>;
-}): JSX.Element {
+export function SurveyTabs({ tabs }: { tabs: Record<SurveyTab, ReactNode> }) {
 	const [activeTab, setActiveTab] = useState<SurveyTab>(DEFAULT_TAB);
 	const rootRef = useRef<HTMLDivElement>(null);
 	const tabsListRef = useRef<HTMLDivElement>(null);

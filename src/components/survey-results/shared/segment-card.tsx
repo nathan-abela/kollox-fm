@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, ReactNode, useMemo, useState } from "react";
+import { ReactNode, useMemo, useState } from "react";
 
 import { AgeBand, SegmentShare, describeSegment } from "@/lib/survey-edition";
 import { AGE_BANDS } from "@/lib/survey-tables";
@@ -34,7 +34,7 @@ export function SegmentCard({
 	max?: number;
 	action?: ReactNode;
 	footnote?: ReactNode;
-}): JSX.Element {
+}) {
 	const [focused, setFocused] = useState<string | null>(null);
 	const segment = AGE_BANDS.find((band) => band === focused) ?? "total";
 	const columns = useMemo(

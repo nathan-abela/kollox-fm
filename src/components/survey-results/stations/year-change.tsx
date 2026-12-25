@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { defineChart, lineY } from "@tanstack/charts";
 import { Chart } from "@tanstack/charts/react";
 import { scaleLinear } from "@tanstack/charts/scales/linear";
@@ -52,7 +52,7 @@ export function YearChange({
 	ranking: RankedStation[];
 	year: string;
 	previousYear: string;
-}): JSX.Element {
+}) {
 	const [focusedId, setFocusedId] = useState<string | null>(null);
 
 	const rows = useMemo(

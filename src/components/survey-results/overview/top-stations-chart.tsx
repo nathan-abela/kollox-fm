@@ -1,6 +1,6 @@
 "use client";
 
-import { JSX, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import { getSurveyStation } from "@/lib/data/surveys/survey-stations";
 import { RankedStation } from "@/lib/survey-edition";
@@ -19,7 +19,7 @@ export function TopStationsChart({
 }: {
 	ranking: RankedStation[];
 	radioListeners: number;
-}): JSX.Element {
+}) {
 	const [focusedId, setFocusedId] = useState<string | null>(null);
 	const active =
 		ranking.find(({ stationId }) => stationId === focusedId) ?? ranking[0];
