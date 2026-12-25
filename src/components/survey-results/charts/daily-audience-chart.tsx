@@ -5,7 +5,6 @@ import { ChartSpline, RotateCcw, TrendingUp, X as XIcon } from "lucide-react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
 import { StationSummary } from "@/lib/types/survey";
-import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +33,7 @@ const DEFAULT_TOP_COUNT = 7;
 export interface DailyAudienceChartProps {
 	stations: StationSummary[];
 	days: string[];
+	surveyPeriod?: string;
 }
 
 /**
@@ -60,24 +60,6 @@ function getTopStations(
 }
 
 /**
- * Formats the survey days as a range, e.g. "14-20 September 2025".
- */
-function formatDayRange(days: string[]): string | null {
-	if (!days.length) return null;
-
-	const first = new Date(days[0]);
-	const last = new Date(days[days.length - 1]);
-	const lastLabel = formatDate(days[days.length - 1]);
-	const isSameMonth =
-		first.getUTCMonth() === last.getUTCMonth() &&
-		first.getUTCFullYear() === last.getUTCFullYear();
-
-	return isSameMonth
-		? `${first.getUTCDate()}-${lastLabel}`
-		: `${formatDate(days[0])} - ${lastLabel}`;
-}
-
-/**
  * Interactive daily audience chart with station selection.
  *
  * Displays daily listener counts for selected stations with a glowing line effect.
@@ -87,6 +69,7 @@ function formatDayRange(days: string[]): string | null {
  * @param props - Component props
  * @param props.stations - Array of station data including daily listener counts
  * @param props.days - Array of ISO date strings representing the survey week
+ * @param props.surveyPeriod - When the survey ran, ex. "14-20 September 2025" or "October 2015"
  *
  * @remarks
  * - Chart colors cycle through 7 CSS variables (--chart-1 to --chart-7)
@@ -97,6 +80,7 @@ function formatDayRange(days: string[]): string | null {
 export function DailyAudienceChart({
 	stations,
 	days,
+	surveyPeriod,
 }: DailyAudienceChartProps) {
 	const availableStations = useMemo(
 		() => stations.filter((s) => s.dailyListeners && s.id !== "no-radio"),
@@ -114,8 +98,6 @@ export function DailyAudienceChart({
 			}),
 		[days]
 	);
-
-	const surveyWeek = formatDayRange(days);
 
 	const defaultStations = useMemo(
 		() =>
@@ -206,7 +188,9 @@ export function DailyAudienceChart({
 						<span>Top {selectedLabels.length} shown</span>
 					</Badge>
 				</CardTitle>
-				<CardDescription>Week of {formatDate(days[0])}</CardDescription>
+				{surveyPeriod && (
+					<CardDescription>{surveyPeriod}</CardDescription>
+				)}
 			</CardHeader>
 
 			<CardContent>
@@ -376,8 +360,7 @@ export function DailyAudienceChart({
 
 			<CardFooter>
 				<p className="text-muted-foreground text-xs italic">
-					Average audience per half-hour on each day
-					{surveyWeek && ` (${surveyWeek})`}, not everyone who
+					Average audience per half-hour on each day, not everyone who
 					listened that day. Top {DEFAULT_TOP_COUNT} stations shown by
 					default.
 				</p>

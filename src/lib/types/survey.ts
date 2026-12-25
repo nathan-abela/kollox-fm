@@ -19,7 +19,7 @@ export type ListenerCount = number;
  * @property title - Human-readable title, ex. "Audience Survey - July 2024".
  * @property periodStart - Start of the assessment period (ISO).
  * @property periodEnd - End of the assessment period (ISO).
- * @property weekOfAssessment - Date range of survey taken, ex. "21-27 July 2024".
+ * @property weekOfAssessment - When the survey ran, ex. "21-27 July 2024", or only the month up to 2020.
  * @property publishedAt - Placeholder, the reports don't print a publication date.
  * @property sampleSize - Total respondents (N).
  * @property sampleRadioListeners - Respondents who are radio listeners (n).
