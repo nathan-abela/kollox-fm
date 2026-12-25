@@ -222,7 +222,6 @@ export const stations: RadioStation[] = [
 			instagram: "https://instagram.com/pureradiomalta",
 		},
 		lufs: -10.5,
-		corsBlocked: true, // Sends the headers, but timed out in one check.
 	},
 	{
 		id: "smash-radio",
