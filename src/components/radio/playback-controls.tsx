@@ -3,11 +3,11 @@
 import { ReactNode, RefObject } from "react";
 import {
 	Loader2,
+	Pause,
 	Play,
 	Shuffle,
 	SkipBack,
 	SkipForward,
-	Square,
 } from "lucide-react";
 
 import { useAudioPlayer } from "@/lib/hooks/audio-player";
@@ -15,7 +15,7 @@ import { RadioStation } from "@/lib/types/radio";
 import { Button } from "@/components/ui/button";
 
 /**
- * Random station, previous, play/stop and next, with `children` after
+ * Random station, previous, play/pause and next, with `children` after
  * them (volume on desktop, favourite on phones). Below `md` the row is a
  * `1fr auto 1fr` grid so play stays on the centre line; from `md` it is a
  * plain row.
@@ -71,14 +71,14 @@ export function PlaybackControls({
 				ref={playButtonRef}
 				size="icon"
 				onClick={togglePlayPause}
-				aria-label={isPlaying ? "Stop" : "Play"}
+				aria-label={isPlaying ? "Pause" : "Play"}
 				className="size-16 cursor-pointer rounded-full"
 				disabled={isLoading}
 			>
 				{isLoading ? (
 					<Loader2 className="size-7 animate-spin" />
 				) : isPlaying ? (
-					<Square className="size-5 fill-current" />
+					<Pause className="size-7" />
 				) : (
 					<Play className="size-7" />
 				)}

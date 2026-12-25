@@ -121,7 +121,7 @@ export function NowPlayingDesktop({
 						/>
 						<p className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1 text-xs">
 							<span>
-								<Kbd>Space</Kbd> play / stop
+								<Kbd>Space</Kbd> play / pause
 							</span>
 							<span>
 								<Kbd>←</Kbd> <Kbd>→</Kbd> station
