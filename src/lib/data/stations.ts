@@ -979,6 +979,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "fantasy-radio-malta",
 		name: "Fantasy Radio Malta",
+		isEnabled: false, // HTTPS stream returns no audio, HTTP is blocked as mixed content
 		streamUrl: "https://uk5freenew.listen2myradio.com/live.mp3?typeportmount=s1_29857_stream_31657570", // prettier-ignore
 		image: `${basePath}/images/stations/fantasy_radio_malta.jpg`,
 		website: "https://fantasyradiomalta.wixsite.com/fantasy-radio-malta",
