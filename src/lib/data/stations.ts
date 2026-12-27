@@ -193,7 +193,7 @@ export const stations: RadioStation[] = [
 		location: "Pieta",
 		description:
 			"Magic Malta is the music station of Public Broadcasting Services, Malta's public broadcaster, alongside Radju Malta and Radju Malta 2. It broadcasts on 91.7 FM, DAB+ and online from Pietà.",
-		genres: ["Hits", "Top 40", "Throwbacks"],
+		genres: ["Hits", "Pop", "Top 40"],
 		popularity: 3,
 		metadata: {
 			isEnabled: true,
@@ -414,7 +414,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/smooth_radio.jpg`,
 		website: "https://smooth.com.mt",
 		location: "Mosta",
-		genres: ["Hits", "Chill", "Relax"],
+		genres: ["Classic Hits", "Chill", "Relax"],
 		popularity: 7,
 		metadata: {
 			isEnabled: true,
@@ -435,7 +435,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/smooth_breeze.jpg`,
 		website: "https://smooth.com.mt/breeze",
 		location: "Mosta",
-		genres: ["Hits", "Pop", "Chill"],
+		genres: ["Hits", "Pop", "Throwbacks"],
 		popularity: 10,
 		metadata: {
 			isEnabled: true,
@@ -457,7 +457,7 @@ export const stations: RadioStation[] = [
 		location: "Mosta",
 		description:
 			"Maltin Biss is a station dedicated entirely to Maltese music, broadcasting on DAB+ and online.",
-		genres: ["Maltese", "Local", "Folk"],
+		genres: ["Maltese", "Local", "Pop"],
 		popularity: 18,
 		metadata: {
 			isEnabled: true,
@@ -518,7 +518,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/malta_sunshine_radio.jpg`,
 		website: "https://maltasunshineradio.wixsite.com/valletta",
 		location: "Valletta",
-		genres: ["Classic Hits", "Religion", "Maltese", "Italian"],
+		genres: ["Oldies", "Classic Hits", "Maltese", "Italian", "Religion"],
 		popularity: 21,
 		metadata: {
 			isEnabled: true,
@@ -744,7 +744,7 @@ export const stations: RadioStation[] = [
 		location: "Hamrun",
 		description:
 			"Radio 105 broadcasts on 105.0 FM from Ħamrun and runs the Radio 105 Network, a family of themed digital channels that includes Radio 105 Maltin for Maltese music and Radio 105 Eurovision.",
-		genres: ["Hits", "Pop", "Top 40"],
+		genres: ["Classic Hits", "Hits", "Throwbacks"],
 		popularity: 31,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
@@ -766,7 +766,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_retro.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Classic Hits", "Oldies", "Throwbacks", "70s", "80s"],
+		genres: ["Classic Hits", "Oldies", "Throwbacks", "70s", "80s", "90s"],
 		popularity: 32,
 		metadata: {
 			isEnabled: true,
@@ -832,7 +832,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_rock.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Rock", "70s", "80s"],
+		genres: ["Rock", "Classic Rock", "80s", "90s", "70s"],
 		popularity: 35,
 		metadata: {
 			isEnabled: true,
@@ -876,7 +876,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_cuore.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Italian", "Pop", "Romance"],
+		genres: ["Italian", "Pop"],
 		popularity: 37,
 		metadata: {
 			isEnabled: true,
@@ -898,7 +898,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_mellow.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Chill", "Relax"],
+		genres: ["Classic Hits", "Chill", "Relax"],
 		popularity: 38,
 		metadata: {
 			isEnabled: true,
@@ -920,7 +920,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_maltin.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Maltese", "Local", "Folk"],
+		genres: ["Maltese", "Local", "Pop"],
 		popularity: 39,
 		metadata: {
 			isEnabled: true,
@@ -942,7 +942,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_reggae.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Reggae", "Dancehall"],
+		genres: ["Reggae", "Roots"],
 		popularity: 40,
 		metadata: {
 			isEnabled: true,
@@ -964,7 +964,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_country.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Country", "Folk"],
+		genres: ["Country"],
 		popularity: 41,
 		metadata: {
 			isEnabled: true,
@@ -1055,7 +1055,7 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radju_luminaria.jpg`,
 		website: "https://www.nadurparish.com/media",
 		location: "Nadur",
-		genres: ["Classic Hits", "Religion", "Cultural"],
+		genres: ["Religion", "Spiritual", "Cultural"],
 		popularity: 45,
 		metadata: {
 			isEnabled: true,
