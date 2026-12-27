@@ -1064,6 +1064,30 @@ export const stations: RadioStation[] = [
 		lufs: -11.0,
 		corsBlocked: true,
 	},
+	{
+		id: "radju-marija",
+		name: "Radju Marija",
+		fmFrequency: "102.3",
+		streamUrl: "https://dreamsiteradiocp2.com/proxy/rmmalta2?mp=/stream",
+		image: `${basePath}/images/stations/radju_marija.jpg`,
+		website: "https://radjumarija.org",
+		location: "Rabat",
+		description:
+			"Radju Marija is a Catholic station in Rabat and part of the World Family of Radio Maria. It began in 1995 as the community station Radio 106 and moved to a national frequency in 2004. Its programming centres on prayer, Mass and religious teaching, broadcasting on 102.3 FM, DAB+ and online.",
+		genres: ["Religion", "Spiritual", "Talk"],
+		popularity: 47,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+			currentSongUrl: "https://dreamsiteradiocp2.com/proxy/rmmalta2/stats?sid=1&json=1", // prettier-ignore
+			currentSongMethod: "shoutcast-jsonp",
+		},
+		socials: {
+			facebook: "https://facebook.com/radjumarijamalta",
+			instagram: "https://instagram.com/radju_marija_malta",
+			youtube: "https://youtube.com/@RadjuMarijaMalta",
+		},
+		lufs: -18.0,
+	},
 	// Seasonal/ Special Stations
 	{
 		id: "christmas-radio-malta",
