@@ -597,7 +597,7 @@ export const stations: RadioStation[] = [
 		socials: {
 			facebook: "https://www.facebook.com/p/Radio-GrooveMalta-61584764137642", // prettier-ignore
 		},
-		lufs: -9.5,
+		lufs: -14.0,
 	},
 	{
 		id: "buzz-fm",
