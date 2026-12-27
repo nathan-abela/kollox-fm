@@ -144,15 +144,15 @@ Despite being from the same host, Radio 105 channels vary by several dB because 
 
 Most stream hosts used here send `Access-Control-Allow-Origin` (checked October 2026):
 
-| Host                                                       | Header                            |
-| ---------------------------------------------------------- | --------------------------------- |
-| stream.v3.network (Bay stations)                           | `*`                               |
-| radioca.st (Vibe, Campus, Radio 105 stations)              | `*`                               |
-| voscast.com (ONE, NET, Smooth, Maltin Biss, BKR, All Rock) | `*`                               |
-| zeno.fm (Malta Sunshine, Buzz stations)                    | `*`                               |
-| radioking.com, myradiostream.com, shoutca.st               | `*`                               |
-| 19cloudsnetwork.gr, radio.co, wannastream.com              | echoes the request origin         |
-| headend.smashmalta.com (Smash Radio)                       | only `https://www.smashmalta.com` |
+| Host                                                     | Header                            |
+| -------------------------------------------------------- | --------------------------------- |
+| stream.v3.network (Bay stations)                         | `*`                               |
+| radioca.st (Vibe, Campus, Radio 105 stations)            | `*`                               |
+| voscast.com (ONE, NET, Lite, Maltin Biss, BKR, All Rock) | `*`                               |
+| zeno.fm (Malta Sunshine, Buzz stations)                  | `*`                               |
+| radioking.com, myradiostream.com, shoutca.st             | `*`                               |
+| 19cloudsnetwork.gr, radio.co, wannastream.com            | echoes the request origin         |
+| headend.smashmalta.com (Smash Radio)                     | only `https://www.smashmalta.com` |
 
 Smash Radio therefore cannot use `boost`. It plays normally through the regular element and, at -11 LUFS, does not need a boost anyway.
 

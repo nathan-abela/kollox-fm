@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import { useAudioPlayer } from "@/lib/hooks/audio-player";
+import { useBackToClose } from "@/lib/hooks/use-back-to-close";
 import { useFavourites } from "@/lib/hooks/use-favourites";
 import {
 	LANDSCAPE_PHONE_QUERY,
@@ -32,8 +33,8 @@ const PHONE_SNAP_POINTS: (string | number)[] = ["448px", 1];
  * straight away. A phone on its side gets its own full-screen layout, which
  * ignores swipes so a loose tap cannot close it. Owns the drawer shell: snap
  * points, focus, keyboard shortcuts (← → station, R random, F favourite,
- * M mute, Esc close) and closing by swipe, Escape, the close button or a
- * station link.
+ * M mute, Esc close) and closing by swipe, Escape, the close button, a
+ * link or the browser's Back button.
  */
 export function NowPlayingDrawer({
 	open,
@@ -57,6 +58,12 @@ export function NowPlayingDrawer({
 	const [snap, setSnap] = useState<string | number | null>(PHONE_SNAP_POINTS[0]); // prettier-ignore
 	const playButtonRef = useRef<HTMLButtonElement>(null);
 
+	const handleOpenChange = (next: boolean) => {
+		if (!next) setSnap(PHONE_SNAP_POINTS[0]);
+		onOpenChange(next);
+	};
+	const handleLinkClick = useBackToClose(open, () => handleOpenChange(false)); // prettier-ignore
+
 	if (!currentStation) return null;
 
 	const snapProps: ComponentProps<typeof Drawer> = isPhone
@@ -69,10 +76,6 @@ export function NowPlayingDrawer({
 		: { handleOnly: isLandscapePhone };
 
 	const close = () => onOpenChange(false);
-	const handleOpenChange = (next: boolean) => {
-		if (!next) setSnap(PHONE_SNAP_POINTS[0]);
-		onOpenChange(next);
-	};
 	const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
 		if (e.metaKey || e.ctrlKey || e.altKey) return;
 		if ((e.target as HTMLElement).closest("[role=slider]")) return;
@@ -108,6 +111,7 @@ export function NowPlayingDrawer({
 				handle={false}
 				className="bg-background h-dvh data-[vaul-drawer-direction=bottom]:mt-0 data-[vaul-drawer-direction=bottom]:max-h-none data-[vaul-drawer-direction=bottom]:rounded-none data-[vaul-drawer-direction=bottom]:border-t-0"
 				onKeyDown={handleKeyDown}
+				onClickCapture={handleLinkClick}
 				onCloseAutoFocus={(e) => {
 					const opener = returnFocusRef.current;
 					if (opener?.isConnected) {

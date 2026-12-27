@@ -48,6 +48,7 @@ export function VolumeControl({ className }: { className?: string }) {
 				max={100}
 				step={1}
 				onValueChange={(value) => setVolume(value[0])}
+				formatValue={(value) => `${value}%`}
 				className="w-24 cursor-pointer"
 				aria-label="Volume control"
 				data-vaul-no-drag
