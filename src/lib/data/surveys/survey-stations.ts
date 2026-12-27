@@ -65,27 +65,10 @@ const SURVEY_ONLY_STATIONS: Partial<Record<SurveyStationId, SurveyStation>> = {
 	},
 	"radju-hompesh": { label: "Radju Hompesh" },
 	"radju-katidral": { label: "Radju Katidral" },
-	"radju-lehen-il-belt-victoria": { label: "Radju Lehen il-Belt Victoria" },
 	"radju-lehen-il-qala": { label: "Radju Lehen il-Qala" },
-	"radju-malta": {
-		label: "Radju Malta",
-		fmFrequency: "93.7",
-		location: "Pieta",
-	},
-	"radju-malta-2": {
-		label: "Radju Malta 2",
-		fmFrequency: "105.9",
-		location: "Pieta",
-	},
-	"radju-marija": {
-		label: "Radju Marija",
-		fmFrequency: "102.3",
-		location: "Rabat",
-	},
 	"radju-margerita": { label: "Radju Margerita" },
 	"radju-prekursur": { label: "Radju Prekursur" },
 	"radju-sokkors": { label: "Radju Sokkors" },
-	"smooth-70s": { label: "Smooth 70s", fmFrequency: "DAB+" },
 	"xfm-malta": {
 		label: "XFM Malta",
 		fmFrequency: "100.2",
