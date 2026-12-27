@@ -366,6 +366,47 @@ export const stations: RadioStation[] = [
 		lufs: -15.5,
 	},
 	{
+		id: "radju-malta",
+		name: "Radju Malta",
+		fmFrequency: "93.7",
+		streamUrl: "https://s38.myradiostream.com:6982/listen.mp3",
+		image: `${basePath}/images/stations/radju_malta.jpg`,
+		website: "https://tvmi.mt/live/6",
+		location: "Pieta",
+		description:
+			"Radju Malta is the main radio station of Public Broadcasting Services, Malta's public broadcaster, alongside Radju Malta 2 and Magic Malta. On air since 1973, it carries news, current affairs, cultural and music programming. It broadcasts on 93.7 FM, DAB+ and online from Pietà.",
+		genres: ["Talk", "News", "Cultural", "Classic Hits"],
+		popularity: 16,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+			currentSongUrl: "https://s38.myradiostream.com:6982/stats?sid=1&json=1", // prettier-ignore
+			currentSongMethod: "shoutcast-jsonp",
+		},
+		socials: {
+			facebook: "https://facebook.com/radjumalta1",
+		},
+		lufs: -18.5,
+	},
+	{
+		id: "radju-malta-2",
+		name: "Radju Malta 2",
+		fmFrequency: "105.9",
+		streamUrl: "https://s11.myradiostream.com:4954/listen.mp3",
+		image: `${basePath}/images/stations/radju_malta_2.jpg`,
+		website: "https://tvmi.mt/live/7",
+		location: "Pieta",
+		description:
+			"Radju Malta 2 is a station of Public Broadcasting Services, Malta's public broadcaster, alongside Radju Malta and Magic Malta. It carries parliamentary sittings as well as music and cultural programming, broadcasting on 105.9 FM, DAB+ and online from Pietà.",
+		genres: ["Politics", "Talk", "Cultural", "Maltese"],
+		popularity: 17,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+			currentSongUrl: "https://s11.myradiostream.com:4954/stats?sid=1&json=1", // prettier-ignore
+			currentSongMethod: "shoutcast-jsonp",
+		},
+		lufs: -6.5,
+	},
+	{
 		id: "smooth-radio",
 		name: "Smooth Radio",
 		network: "Smooth",
