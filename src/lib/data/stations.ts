@@ -570,6 +570,29 @@ export const stations: RadioStation[] = [
 		lufs: -5.5,
 	},
 	{
+		id: "smooth-70s",
+		name: "Smooth 70s",
+		network: "Smooth",
+		streamUrl: "https://s3.voscast.com:11377/default",
+		image: `${basePath}/images/stations/smooth_70s.jpg`,
+		website: "https://smooth.com.mt",
+		location: "Mosta",
+		description:
+			"Smooth 70s plays 1970s hits by artists such as Elton John, Queen and ABBA. It launched in 2024 as a sister station of Smooth Radio and Smooth Breeze, broadcasting on DAB+ and online.",
+		genres: ["70s", "Classic Hits", "Oldies"],
+		popularity: 23,
+		metadata: {
+			isEnabled: true,
+			currentSongUrl: "https://s3.voscast.com:11377/status-json.xsl",
+			currentSongMethod: "voscast",
+		},
+		socials: {
+			facebook: "https://facebook.com/LiteRadioMalta",
+			instagram: "https://instagram.com/smoothradiomalta",
+		},
+		lufs: -10.0,
+	},
+	{
 		id: "radio-groove-malta",
 		name: "Radio Groove Malta",
 		fmFrequency: "89.2",
