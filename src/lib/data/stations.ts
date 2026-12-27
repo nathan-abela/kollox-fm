@@ -368,6 +368,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radju-malta",
 		name: "Radju Malta",
+		network: "Radju Malta",
 		fmFrequency: "93.7",
 		streamUrl: "https://s38.myradiostream.com:6982/listen.mp3",
 		image: `${basePath}/images/stations/radju_malta.jpg`,
@@ -390,6 +391,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radju-malta-2",
 		name: "Radju Malta 2",
+		network: "Radju Malta",
 		fmFrequency: "105.9",
 		streamUrl: "https://s11.myradiostream.com:4954/listen.mp3",
 		image: `${basePath}/images/stations/radju_malta_2.jpg`,
