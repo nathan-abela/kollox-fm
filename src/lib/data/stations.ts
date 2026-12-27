@@ -408,12 +408,14 @@ export const stations: RadioStation[] = [
 	},
 	{
 		id: "smooth-radio",
-		name: "Smooth Radio",
-		network: "Smooth",
+		name: "Lite Radio",
+		network: "Lite",
 		streamUrl: "https://s3.voscast.com:9259/default",
-		image: `${basePath}/images/stations/smooth_radio.jpg`,
-		website: "https://smooth.com.mt",
+		image: `${basePath}/images/stations/lite_radio.jpg`,
+		website: "https://lite.mt",
 		location: "Mosta",
+		description:
+			"Lite Radio is an easy listening station playing relaxing songs by artists such as Michael Bublé, Stevie Wonder and Celine Dion. It launched in 2020 as Smooth Radio and is the main station of a network with The Breeze and Lite Retro, broadcasting on DAB+ and online.",
 		genres: ["Classic Hits", "Chill", "Relax"],
 		popularity: 7,
 		metadata: {
@@ -429,12 +431,14 @@ export const stations: RadioStation[] = [
 	},
 	{
 		id: "smooth-breeze",
-		name: "Smooth Breeze",
-		network: "Smooth",
+		name: "The Breeze",
+		network: "Lite",
 		streamUrl: "https://s1.voscast.com:11085/default",
-		image: `${basePath}/images/stations/smooth_breeze.jpg`,
-		website: "https://smooth.com.mt/breeze",
+		image: `${basePath}/images/stations/the_breeze.jpg`,
+		website: "https://lite.mt/breeze",
 		location: "Mosta",
+		description:
+			"The Breeze plays feel-good pop by artists such as Ed Sheeran, Rihanna and Coldplay. It launched in 2022 as a sister station of Lite Radio and was for a time called Smooth Breeze, broadcasting on DAB+ and online.",
 		genres: ["Hits", "Pop", "Throwbacks"],
 		popularity: 10,
 		metadata: {
@@ -554,14 +558,14 @@ export const stations: RadioStation[] = [
 	},
 	{
 		id: "smooth-70s",
-		name: "Smooth 70s",
-		network: "Smooth",
+		name: "Lite Retro",
+		network: "Lite",
 		streamUrl: "https://s3.voscast.com:11377/default",
-		image: `${basePath}/images/stations/smooth_70s.jpg`,
-		website: "https://smooth.com.mt",
+		image: `${basePath}/images/stations/lite_retro.jpg`,
+		website: "https://lite.mt",
 		location: "Mosta",
 		description:
-			"Smooth 70s plays 1970s hits by artists such as Elton John, Queen and ABBA. It launched in 2024 as a sister station of Smooth Radio and Smooth Breeze, broadcasting on DAB+ and online.",
+			"Lite Retro plays 1970s hits by artists such as Elton John, Queen and ABBA. It launched in 2024 as Smooth 70s, a sister station of Lite Radio and The Breeze, broadcasting on DAB+ and online.",
 		genres: ["70s", "Classic Hits", "Oldies"],
 		popularity: 23,
 		metadata: {

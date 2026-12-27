@@ -292,7 +292,7 @@ export const survey2024: Survey = {
 		},
 		{
 			id: "smooth-radio",
-			label: "Smooth Radio",
+			label: "Lite Radio",
 			fmFrequency: "DAB+",
 			location: "Mosta",
 			mostFollowedPct: 0.1,

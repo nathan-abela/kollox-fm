@@ -310,7 +310,7 @@ export const survey2021: Survey = {
 		},
 		{
 			id: "smooth-radio",
-			label: "Smooth Radio",
+			label: "Lite Radio",
 			fmFrequency: "DAB+",
 			location: "Mosta",
 			mostFollowedPct: 0.3,
