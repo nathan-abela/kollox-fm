@@ -1,3 +1,5 @@
+import { Ref } from "react";
+
 import { cn } from "@/lib/utils";
 
 const SHAPES = 3;
@@ -17,19 +19,23 @@ const spread = (i: number, seed: number) => ((i + 1) * seed * GOLDEN_RATIO) % 1;
  * playing state for assistive tech. Each bar loops one of three keyframe
  * shapes at its own duration and offset, so the row never lines up; the
  * animation runs on the compositor, with no per-frame script. Reduced
- * motion shows the bars still.
+ * motion shows the bars still. `SoundBars` drives them from the audio instead,
+ * through `data-measured` on the container.
  */
 export function LiveBars({
 	bars = 3,
 	active = true,
 	className,
+	ref,
 }: {
 	bars?: number;
 	active?: boolean;
 	className?: string;
+	ref?: Ref<HTMLSpanElement>;
 }) {
 	return (
 		<span
+			ref={ref}
 			aria-hidden="true"
 			className={cn("flex h-4 items-end gap-0.5", className)}
 		>
@@ -42,7 +48,7 @@ export function LiveBars({
 						key={i}
 						data-live-bar
 						className={cn(
-							"bg-live h-full w-1 origin-bottom rounded-full motion-reduce:animate-none! md:w-1.5",
+							"bg-live h-full w-1 origin-bottom rounded-full in-data-measured:animate-none! motion-reduce:animate-none! md:w-1.5",
 							!active && "bg-muted-foreground/30 h-1/4"
 						)}
 						style={

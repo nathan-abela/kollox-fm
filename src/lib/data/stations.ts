@@ -193,7 +193,7 @@ export const stations: RadioStation[] = [
 		location: "Pieta",
 		description:
 			"Magic Malta is the music station of Public Broadcasting Services, Malta's public broadcaster, alongside Radju Malta and Radju Malta 2. It broadcasts on 91.7 FM, DAB+ and online from Pietà.",
-		genres: ["Hits", "Top 40", "Throwbacks"],
+		genres: ["Hits", "Pop", "Top 40"],
 		popularity: 3,
 		metadata: {
 			isEnabled: true,
@@ -243,6 +243,7 @@ export const stations: RadioStation[] = [
 			youtube: "https://youtube.com/smashmalta",
 		},
 		lufs: -11.0,
+		corsBlocked: true,
 	},
 	{
 		id: "calypso-radio",
@@ -365,14 +366,57 @@ export const stations: RadioStation[] = [
 		lufs: -15.5,
 	},
 	{
+		id: "radju-malta",
+		name: "Radju Malta",
+		fmFrequency: "93.7",
+		streamUrl: "https://s38.myradiostream.com:6982/listen.mp3",
+		image: `${basePath}/images/stations/radju_malta.jpg`,
+		website: "https://tvmi.mt/live/6",
+		location: "Pieta",
+		description:
+			"Radju Malta is the main radio station of Public Broadcasting Services, Malta's public broadcaster, alongside Radju Malta 2 and Magic Malta. On air since 1973, it carries news, current affairs, cultural and music programming. It broadcasts on 93.7 FM, DAB+ and online from Pietà.",
+		genres: ["Talk", "News", "Cultural", "Classic Hits"],
+		popularity: 16,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+			currentSongUrl: "https://s38.myradiostream.com:6982/stats?sid=1&json=1", // prettier-ignore
+			currentSongMethod: "shoutcast-jsonp",
+		},
+		socials: {
+			facebook: "https://facebook.com/radjumalta1",
+		},
+		lufs: -18.5,
+	},
+	{
+		id: "radju-malta-2",
+		name: "Radju Malta 2",
+		fmFrequency: "105.9",
+		streamUrl: "https://s11.myradiostream.com:4954/listen.mp3",
+		image: `${basePath}/images/stations/radju_malta_2.jpg`,
+		website: "https://tvmi.mt/live/7",
+		location: "Pieta",
+		description:
+			"Radju Malta 2 is a station of Public Broadcasting Services, Malta's public broadcaster, alongside Radju Malta and Magic Malta. It carries parliamentary sittings as well as music and cultural programming, broadcasting on 105.9 FM, DAB+ and online from Pietà.",
+		genres: ["Politics", "Talk", "Cultural", "Maltese"],
+		popularity: 17,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+			currentSongUrl: "https://s11.myradiostream.com:4954/stats?sid=1&json=1", // prettier-ignore
+			currentSongMethod: "shoutcast-jsonp",
+		},
+		lufs: -6.5,
+	},
+	{
 		id: "smooth-radio",
-		name: "Smooth Radio",
-		network: "Smooth",
+		name: "Lite Radio",
+		network: "Lite",
 		streamUrl: "https://s3.voscast.com:9259/default",
-		image: `${basePath}/images/stations/smooth_radio.jpg`,
-		website: "https://smooth.com.mt",
+		image: `${basePath}/images/stations/lite_radio.jpg`,
+		website: "https://lite.mt",
 		location: "Mosta",
-		genres: ["Hits", "Chill", "Relax"],
+		description:
+			"Lite Radio is an easy listening station playing relaxing songs by artists such as Michael Bublé, Stevie Wonder and Celine Dion. It launched in 2020 as Smooth Radio and is the main station of a network with The Breeze and Lite Retro, broadcasting on DAB+ and online.",
+		genres: ["Classic Hits", "Chill", "Relax"],
 		popularity: 7,
 		metadata: {
 			isEnabled: true,
@@ -387,13 +431,15 @@ export const stations: RadioStation[] = [
 	},
 	{
 		id: "smooth-breeze",
-		name: "Smooth Breeze",
-		network: "Smooth",
+		name: "The Breeze",
+		network: "Lite",
 		streamUrl: "https://s1.voscast.com:11085/default",
-		image: `${basePath}/images/stations/smooth_breeze.jpg`,
-		website: "https://smooth.com.mt/breeze",
+		image: `${basePath}/images/stations/the_breeze.jpg`,
+		website: "https://lite.mt/breeze",
 		location: "Mosta",
-		genres: ["Hits", "Pop", "Chill"],
+		description:
+			"The Breeze plays feel-good pop by artists such as Ed Sheeran, Rihanna and Coldplay. It launched in 2022 as a sister station of Lite Radio and was for a time called Smooth Breeze, broadcasting on DAB+ and online.",
+		genres: ["Hits", "Pop", "Throwbacks"],
 		popularity: 10,
 		metadata: {
 			isEnabled: true,
@@ -415,8 +461,8 @@ export const stations: RadioStation[] = [
 		location: "Mosta",
 		description:
 			"Maltin Biss is a station dedicated entirely to Maltese music, broadcasting on DAB+ and online.",
-		genres: ["Maltese", "Local", "Folk"],
-		popularity: 16,
+		genres: ["Maltese", "Local", "Pop"],
+		popularity: 18,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://s4.voscast.com:8837/status-json.xsl",
@@ -438,7 +484,7 @@ export const stations: RadioStation[] = [
 		description:
 			"BKR Radio is the community radio station serving Birkirkara, broadcasting on 94.5 FM and online.",
 		genres: ["Oldies", "Religion", "Cultural", "Pop"],
-		popularity: 17,
+		popularity: 19,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://s3.voscast.com:10893/status-json.xsl",
@@ -450,23 +496,6 @@ export const stations: RadioStation[] = [
 		lufs: -20.0,
 	},
 	{
-		id: "radju-luminaria",
-		name: "Radju Luminaria",
-		fmFrequency: "106.9",
-		streamUrl: "https://az.wannastream.com/radio/8000/radjuluminaria",
-		image: `${basePath}/images/stations/radju_luminaria.jpg`,
-		website: "https://www.nadurparish.com/media",
-		location: "Nadur",
-		genres: ["Classic Hits", "Religion", "Cultural"],
-		popularity: 18,
-		metadata: {
-			isEnabled: true,
-			currentSongUrl: "https://az.wannastream.com/radio/8000/status-json.xsl", // prettier-ignore
-			currentSongMethod: "icecast",
-		},
-		lufs: -10.5,
-	},
-	{
 		id: "mics-radio",
 		name: "MICS Radio",
 		isEnabled: false, // HTTP only, blocked as mixed content
@@ -475,7 +504,7 @@ export const stations: RadioStation[] = [
 		website: "http://micsradiomalta.com",
 		location: "Rabat",
 		genres: ["Classic Hits", "Hits", "Pop", "Chill"],
-		popularity: 19,
+		popularity: 20,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
 			currentSongUrl: "http://micsradio.ddns.net:90/7.html",
@@ -493,8 +522,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/malta_sunshine_radio.jpg`,
 		website: "https://maltasunshineradio.wixsite.com/valletta",
 		location: "Valletta",
-		genres: ["Classic Hits", "Religion", "Maltese", "Italian"],
-		popularity: 20,
+		genres: ["Oldies", "Classic Hits", "Maltese", "Italian", "Religion"],
+		popularity: 21,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://api.zeno.fm/mounts/metadata/subscribe/14gzk46p7yzuv", // prettier-ignore
@@ -516,7 +545,7 @@ export const stations: RadioStation[] = [
 		description:
 			"All Rock is a digital rock station that launched on DAB+ in 2011. It covers every rock sub-genre, from classic to modern rock.",
 		genres: ["Rock", "Classic Rock", "Metal", "Alternative"],
-		popularity: 21,
+		popularity: 22,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://s6.voscast.com:11793/status-json.xsl",
@@ -528,6 +557,29 @@ export const stations: RadioStation[] = [
 		lufs: -5.5,
 	},
 	{
+		id: "smooth-70s",
+		name: "Lite Retro",
+		network: "Lite",
+		streamUrl: "https://s3.voscast.com:11377/default",
+		image: `${basePath}/images/stations/lite_retro.jpg`,
+		website: "https://lite.mt",
+		location: "Mosta",
+		description:
+			"Lite Retro plays 1970s hits by artists such as Elton John, Queen and ABBA. It launched in 2024 as Smooth 70s, a sister station of Lite Radio and The Breeze, broadcasting on DAB+ and online.",
+		genres: ["70s", "Classic Hits", "Oldies"],
+		popularity: 23,
+		metadata: {
+			isEnabled: true,
+			currentSongUrl: "https://s3.voscast.com:11377/status-json.xsl",
+			currentSongMethod: "voscast",
+		},
+		socials: {
+			facebook: "https://facebook.com/LiteRadioMalta",
+			instagram: "https://instagram.com/smoothradiomalta",
+		},
+		lufs: -10.0,
+	},
+	{
 		id: "radio-groove-malta",
 		name: "Radio Groove Malta",
 		fmFrequency: "89.2",
@@ -536,7 +588,7 @@ export const stations: RadioStation[] = [
 		website: "https://www.facebook.com/p/Radio-GrooveMalta-61584764137642",
 		location: "Luqa",
 		genres: ["Pop", "Dance", "Oldies"],
-		popularity: 22,
+		popularity: 24,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://api.radioking.io/widget/radio/radio-groovemalta/track/current", // prettier-ignore
@@ -545,7 +597,7 @@ export const stations: RadioStation[] = [
 		socials: {
 			facebook: "https://www.facebook.com/p/Radio-GrooveMalta-61584764137642", // prettier-ignore
 		},
-		lufs: -9.5,
+		lufs: -14.0,
 	},
 	{
 		id: "buzz-fm",
@@ -557,7 +609,7 @@ export const stations: RadioStation[] = [
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
 		location: "Sliema",
 		genres: ["Dance", "Trance", "Rock"],
-		popularity: 23,
+		popularity: 25,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://api.zeno.fm/mounts/metadata/subscribe/xwki3b2h2obvv", // prettier-ignore
@@ -580,7 +632,7 @@ export const stations: RadioStation[] = [
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
 		location: "Sliema",
 		genres: ["Trance", "Electronic", "EDM"],
-		popularity: 24,
+		popularity: 26,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://api.zeno.fm/mounts/metadata/subscribe/cw0dbcx67tbtv", // prettier-ignore
@@ -603,7 +655,7 @@ export const stations: RadioStation[] = [
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
 		location: "Sliema",
 		genres: ["Rock", "Classic Rock", "Alternative Rock"],
-		popularity: 25,
+		popularity: 27,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://api.zeno.fm/mounts/metadata/subscribe/phcdaasfpaovv", // prettier-ignore
@@ -626,7 +678,7 @@ export const stations: RadioStation[] = [
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
 		location: "Sliema",
 		genres: ["Pop", "Dance", "R&B"],
-		popularity: 26,
+		popularity: 28,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://api.zeno.fm/mounts/metadata/subscribe/soo2ygvbeouvv", // prettier-ignore
@@ -649,7 +701,7 @@ export const stations: RadioStation[] = [
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
 		location: "Sliema",
 		genres: ["Classic Hits", "Oldies", "80s"],
-		popularity: 27,
+		popularity: 29,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://api.zeno.fm/mounts/metadata/subscribe/elgpl9iqbhqtv", // prettier-ignore
@@ -672,7 +724,7 @@ export const stations: RadioStation[] = [
 		website: "https://buzz-fm-radio.yourwebsitespace.com",
 		location: "Sliema",
 		genres: ["Country"],
-		popularity: 28,
+		popularity: 30,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://api.zeno.fm/mounts/metadata/subscribe/pwunai6sotrvv", // prettier-ignore
@@ -696,8 +748,8 @@ export const stations: RadioStation[] = [
 		location: "Hamrun",
 		description:
 			"Radio 105 broadcasts on 105.0 FM from Ħamrun and runs the Radio 105 Network, a family of themed digital channels that includes Radio 105 Maltin for Maltese music and Radio 105 Eurovision.",
-		genres: ["Hits", "Pop", "Top 40"],
-		popularity: 29,
+		genres: ["Classic Hits", "Hits", "Throwbacks"],
+		popularity: 31,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
 			currentSongUrl: "https://radio105-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -718,8 +770,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_retro.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Classic Hits", "Oldies", "Throwbacks", "70s", "80s"],
-		popularity: 30,
+		genres: ["Classic Hits", "Oldies", "Throwbacks", "70s", "80s", "90s"],
+		popularity: 32,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://retro-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -741,7 +793,7 @@ export const stations: RadioStation[] = [
 		website: "https://radio105.mt",
 		location: "Hamrun",
 		genres: ["60s", "Oldies", "Classic Hits"],
-		popularity: 31,
+		popularity: 33,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://sixties-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -763,7 +815,7 @@ export const stations: RadioStation[] = [
 		website: "https://radio105.mt",
 		location: "Hamrun",
 		genres: ["90s", "Classic Hits", "Pop"],
-		popularity: 32,
+		popularity: 34,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://nineties-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -784,8 +836,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_rock.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Rock", "70s", "80s"],
-		popularity: 33,
+		genres: ["Rock", "Classic Rock", "80s", "90s", "70s"],
+		popularity: 35,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://rock-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -807,7 +859,7 @@ export const stations: RadioStation[] = [
 		website: "https://radio105.mt",
 		location: "Hamrun",
 		genres: ["Urban", "Hip Hop", "R&B"],
-		popularity: 34,
+		popularity: 36,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://urban-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -828,8 +880,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_cuore.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Italian", "Pop", "Romance"],
-		popularity: 35,
+		genres: ["Italian", "Pop"],
+		popularity: 37,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://cuore-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -850,8 +902,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_mellow.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Chill", "Relax"],
-		popularity: 36,
+		genres: ["Classic Hits", "Chill", "Relax"],
+		popularity: 38,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://mellow-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -872,8 +924,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_maltin.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Maltese", "Local", "Folk"],
-		popularity: 37,
+		genres: ["Maltese", "Local", "Pop"],
+		popularity: 39,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://maltin-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -894,8 +946,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_reggae.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Reggae", "Dancehall"],
-		popularity: 38,
+		genres: ["Reggae", "Roots"],
+		popularity: 40,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://reggae-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -916,8 +968,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_105_country.jpg`,
 		website: "https://radio105.mt",
 		location: "Hamrun",
-		genres: ["Country", "Folk"],
-		popularity: 39,
+		genres: ["Country"],
+		popularity: 41,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://country-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -939,7 +991,7 @@ export const stations: RadioStation[] = [
 		website: "https://radio105.mt",
 		location: "Hamrun",
 		genres: ["Eurovision", "Pop"],
-		popularity: 40,
+		popularity: 42,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://eurovision-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -962,7 +1014,7 @@ export const stations: RadioStation[] = [
 		website: "https://radio105.mt",
 		location: "Hamrun",
 		genres: ["Christmas", "Holiday", "Seasonal"],
-		popularity: 41,
+		popularity: 43,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://xmas-radio105network.radioca.st/currentsong", // prettier-ignore
@@ -978,6 +1030,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "fantasy-radio-malta",
 		name: "Fantasy Radio Malta",
+		isEnabled: false, // HTTPS stream returns no audio, HTTP is blocked as mixed content
 		streamUrl: "https://uk5freenew.listen2myradio.com/live.mp3?typeportmount=s1_29857_stream_31657570", // prettier-ignore
 		image: `${basePath}/images/stations/fantasy_radio_malta.jpg`,
 		website: "https://fantasyradiomalta.wixsite.com/fantasy-radio-malta",
@@ -985,7 +1038,7 @@ export const stations: RadioStation[] = [
 		description:
 			"Fantasy Radio Malta started on FM in 2000, playing popular music for listeners in Malta and Gozo. It was relaunched in 2022 as an internet station, aimed especially at Maltese living abroad.",
 		genres: ["80s", "Italian", "Eurovision"],
-		popularity: 42,
+		popularity: 44,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
 			currentSongUrl: "http://uk5freenew.listen2myradio.com:29857/7.html",
@@ -996,6 +1049,68 @@ export const stations: RadioStation[] = [
 			instagram: "https://www.instagram.com/fantasyradiomalta",
 		},
 		lufs: -11.0,
+		corsBlocked: true,
+	},
+	{
+		id: "radju-luminaria",
+		name: "Radju Luminaria",
+		fmFrequency: "106.9",
+		streamUrl: "https://az.wannastream.com/radio/8000/radjuluminaria",
+		image: `${basePath}/images/stations/radju_luminaria.jpg`,
+		website: "https://www.nadurparish.com/media",
+		location: "Nadur",
+		genres: ["Religion", "Spiritual", "Cultural"],
+		popularity: 45,
+		metadata: {
+			isEnabled: true,
+			currentSongUrl: "https://az.wannastream.com/radio/8000/status-json.xsl", // prettier-ignore
+			currentSongMethod: "icecast",
+		},
+		lufs: -10.5,
+	},
+	{
+		id: "radju-lehen-il-belt-victoria",
+		name: "Leħen il-Belt Victoria",
+		fmFrequency: "104",
+		streamUrl:
+			"https://az.wannastream.com/radio/8010/radjulehenil-beltvictoria",
+		image: `${basePath}/images/stations/lehen_il_belt_victoria.jpg`,
+		website: "https://www.stgeorge.org.mt/ministry/radio-lbv-104",
+		location: "Victoria",
+		description:
+			"Leħen il-Belt Victoria is the community station of St George's Parish in Victoria, Gozo. Founded in 1999, it combines Christian programming with literature, music, history and news, broadcasting on 104 FM and online.",
+		genres: ["Religion", "Cultural", "Talk"],
+		popularity: 46,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+			currentSongUrl: "https://az.wannastream.com/radio/8010/status-json.xsl", // prettier-ignore
+			currentSongMethod: "icecast",
+		},
+		lufs: -5.5,
+	},
+	{
+		id: "radju-marija",
+		name: "Radju Marija",
+		fmFrequency: "102.3",
+		streamUrl: "https://dreamsiteradiocp2.com/proxy/rmmalta2?mp=/stream",
+		image: `${basePath}/images/stations/radju_marija.jpg`,
+		website: "https://radjumarija.org",
+		location: "Rabat",
+		description:
+			"Radju Marija is a Catholic station in Rabat and part of the World Family of Radio Maria. It began in 1995 as the community station Radio 106 and moved to a national frequency in 2004. Its programming centres on prayer, Mass and religious teaching, broadcasting on 102.3 FM, DAB+ and online.",
+		genres: ["Religion", "Spiritual", "Talk"],
+		popularity: 47,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+			currentSongUrl: "https://dreamsiteradiocp2.com/proxy/rmmalta2/stats?sid=1&json=1", // prettier-ignore
+			currentSongMethod: "shoutcast-jsonp",
+		},
+		socials: {
+			facebook: "https://facebook.com/radjumarijamalta",
+			instagram: "https://instagram.com/radju_marija_malta",
+			youtube: "https://youtube.com/@RadjuMarijaMalta",
+		},
+		lufs: -18.0,
 	},
 	// Seasonal/ Special Stations
 	{

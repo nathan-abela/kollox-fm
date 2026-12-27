@@ -37,7 +37,7 @@ const WALL_COLUMNS = [
 	},
 	{
 		offset: -40,
-		logos: ["buzz_fm_divas", "smooth_radio", "bay", "bay_easy", "rtk_radio"], // prettier-ignore
+		logos: ["buzz_fm_divas", "lite_radio", "bay", "bay_easy", "rtk_radio"], // prettier-ignore
 	},
 	{
 		offset: 30,
