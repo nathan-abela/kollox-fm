@@ -9,7 +9,11 @@ import { report2022 } from "@/lib/data/surveys/2022";
 import { report2023 } from "@/lib/data/surveys/2023";
 import { report2024 } from "@/lib/data/surveys/2024";
 import { report2025 } from "@/lib/data/surveys/2025";
-import { toSurvey, toSurveyFromEarlier } from "@/lib/survey-from-report";
+import {
+	SurveyStationId,
+	getSurveyStation,
+} from "@/lib/data/surveys/survey-stations";
+import { toSurvey, toSurveyFromDistrictReport } from "@/lib/survey-from-report";
 import {
 	StationId,
 	StationSummary,
@@ -18,12 +22,12 @@ import {
 } from "@/lib/types/survey";
 
 const SURVEYS: Record<string, Survey> = {
-	[report2015.id]: toSurveyFromEarlier(report2015),
-	[report2016.id]: toSurveyFromEarlier(report2016),
-	[report2017.id]: toSurveyFromEarlier(report2017),
-	[report2018.id]: toSurveyFromEarlier(report2018),
-	[report2019.id]: toSurveyFromEarlier(report2019),
-	[report2020.id]: toSurveyFromEarlier(report2020),
+	[report2015.id]: toSurveyFromDistrictReport(report2015),
+	[report2016.id]: toSurveyFromDistrictReport(report2016),
+	[report2017.id]: toSurveyFromDistrictReport(report2017),
+	[report2018.id]: toSurveyFromDistrictReport(report2018),
+	[report2019.id]: toSurveyFromDistrictReport(report2019),
+	[report2020.id]: toSurveyFromDistrictReport(report2020),
 	[report2021.id]: toSurvey(report2021),
 	[report2022.id]: toSurvey(report2022),
 	[report2023.id]: toSurvey(report2023),
@@ -114,10 +118,11 @@ export function getStationSurveyHistory(
 }
 
 /**
- * A station's display label in one survey edition, as its station table prints it.
+ * A station's display label in one survey edition. A station with programmes but no
+ * row in the edition's station table, ex. XFM in 2022, keeps its usual name.
  * @param {Survey} survey - The survey edition.
  * @param {StationId | null} stationId - The station's id, ex. a programme's `stationId`.
- * @returns {string | null} The label, or null when the id is null or not in the edition.
+ * @returns {string | null} The label, or null when the id is null.
  */
 export function getSurveyStationLabel(
 	survey: Survey,
@@ -126,6 +131,6 @@ export function getSurveyStationLabel(
 	if (stationId == null) return null;
 	return (
 		survey.stations?.find((station) => station.id === stationId)?.label ??
-		null
+		getSurveyStation(stationId as SurveyStationId).label
 	);
 }

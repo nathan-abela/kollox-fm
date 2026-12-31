@@ -2,9 +2,8 @@ import type { SurveyStationId } from "@/lib/data/surveys/survey-stations";
 import type { SEGMENTS, WEEKDAYS } from "@/lib/survey-tables";
 
 /**
- * Types for survey editions stored the way the report prints them, one table in
- * the file for each table in the PDF. Editions still on the older `Survey` shape
- * move here one at a time, and `toSurvey` keeps the pages working until then.
+ * Types for the reports from 2021 on, stored the way the report prints them, one
+ * table in the file for each table in the PDF.
  */
 
 /** A printed cell. null is a "-" or a column the page leaves out, which means too few to show. Some reports print 0 instead. */

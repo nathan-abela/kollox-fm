@@ -1,47 +1,44 @@
 import { stations } from "@/lib/data/stations";
 
 /** Every id a survey table can use. Add new ones here first. */
-export const SURVEY_STATION_IDS = [
-	"all-groove",
-	"all-rock",
-	"bay-easy",
-	"bay-fm",
-	"bay-retro",
-	"bkr-radio",
-	"calypso-radio",
-	"campus-fm",
-	"community-station",
-	"foreign-station",
-	"kiss-fm",
-	"magic-malta",
-	"maltin-biss",
-	"mics-radio",
-	"net-fm",
-	"one-radio",
-	"other-station",
-	"pure-hd",
-	"radio-105",
-	"radju-bambina",
-	"radju-hompesh",
-	"radju-katidral",
-	"radju-lehen-il-belt-victoria",
-	"radju-lehen-il-qala",
-	"radju-luminaria",
-	"radju-malta",
-	"radju-malta-2",
-	"radju-margerita",
-	"radju-marija",
-	"radju-prekursur",
-	"radju-sokkors",
-	"rtk-103",
-	"smash-radio",
-	"smooth-70s",
-	"smooth-radio",
-	"vibe-fm",
-	"xfm-malta",
-] as const;
-
-export type SurveyStationId = (typeof SURVEY_STATION_IDS)[number];
+export type SurveyStationId =
+	| "all-groove"
+	| "all-rock"
+	| "bay-easy"
+	| "bay-fm"
+	| "bay-retro"
+	| "bkr-radio"
+	| "calypso-radio"
+	| "campus-fm"
+	| "community-station"
+	| "foreign-station"
+	| "kiss-fm"
+	| "magic-malta"
+	| "maltin-biss"
+	| "mics-radio"
+	| "net-fm"
+	| "one-radio"
+	| "other-station"
+	| "pure-hd"
+	| "radio-105"
+	| "radju-bambina"
+	| "radju-hompesh"
+	| "radju-katidral"
+	| "radju-lehen-il-belt-victoria"
+	| "radju-lehen-il-qala"
+	| "radju-luminaria"
+	| "radju-malta"
+	| "radju-malta-2"
+	| "radju-margerita"
+	| "radju-marija"
+	| "radju-prekursur"
+	| "radju-sokkors"
+	| "rtk-103"
+	| "smash-radio"
+	| "smooth-70s"
+	| "smooth-radio"
+	| "vibe-fm"
+	| "xfm-malta";
 
 /** How a station is shown in a survey. */
 export interface SurveyStation {
@@ -77,9 +74,8 @@ const SURVEY_ONLY_STATIONS: Partial<Record<SurveyStationId, SurveyStation>> = {
 };
 
 /**
- * Current name, frequency and location of a station in a survey.
- * @param {SurveyStationId} id - The station's id, ex. "bay-fm".
- * @returns {SurveyStation} Its facts, from the site's station list where it has them.
+ * Current name, frequency and location of a station in a survey, from the site's station
+ * list where it has them.
  */
 export function getSurveyStation(id: SurveyStationId): SurveyStation {
 	const station = stations.find((entry) => entry.id === id);

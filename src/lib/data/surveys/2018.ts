@@ -1,12 +1,12 @@
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
-import { EARLIER_SEGMENTS, table } from "@/lib/survey-tables";
-import { EarlierSurveyReport } from "@/lib/types/earlier-survey-report";
+import { SEGMENTS_WITH_DISTRICTS, table } from "@/lib/survey-tables";
 import { SurveyTable, Weekday } from "@/lib/types/survey-report";
+import { SurveyReportWithDistricts } from "@/lib/types/survey-report-with-districts";
 
 // prettier-ignore
-const LISTENERS: EarlierSurveyReport["listeners"] = table({
+const LISTENERS: SurveyReportWithDistricts["listeners"] = table({
 	source: "p. 19",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [430523, 217614, 212909, 60845, 51651, 140177, 96684, 81166, 74285, 138143, 62965, 54985, 70259, 29886],
 	rows: {
 		"yes":     [236578, 122881, 113696, 19709, 28430, 93143, 49648, 45648, 41422, 73935, 34326, 33930, 39116, 13849],
@@ -16,9 +16,9 @@ const LISTENERS: EarlierSurveyReport["listeners"] = table({
 });
 
 // prettier-ignore
-const REACH: EarlierSurveyReport["reach"] = table({
+const REACH: SurveyReportWithDistricts["reach"] = table({
 	source: "p. 17",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	rows: {
 		"bay-fm":            [22.39, 19.52, 25.38, 74.58, 38.52, 29.33,  3.76,  null, 18.46, 22.23, 20.67, 21.96, 28.15, 24.13],
 		"one-radio":         [17.61, 21.08,  14.0,  2.14,  2.56, 11.64, 32.97,  26.4, 24.52,  16.3, 23.36, 17.73, 11.06,  7.42],
@@ -100,9 +100,9 @@ const PEAK_PEOPLE: SurveyTable<Weekday, SurveyStationId> = table({
 });
 
 // prettier-ignore
-const FREQUENCY: EarlierSurveyReport["frequency"] = table({
+const FREQUENCY: SurveyReportWithDistricts["frequency"] = table({
 	source: "p. 25",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	rows: {
 		"every-day":     [246276, 129388, 116888, 17023, 30840, 96912, 55008, 46493, 41879, 78480, 36973, 34419, 41266, 13259],
 		"once-a-week":   [ 67677,  32074,  35603, 16424,  5764, 16494, 15809, 13186, 10666, 23907,  9180,  7921, 10880,  5123],
@@ -114,9 +114,9 @@ const FREQUENCY: EarlierSurveyReport["frequency"] = table({
 });
 
 // prettier-ignore
-const DAB_OWNERS: NonNullable<EarlierSurveyReport["dab"]>["owners"] = table({
+const DAB_OWNERS: NonNullable<SurveyReportWithDistricts["dab"]>["owners"] = table({
 	source: "p. 27",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [430523, 217614, 212909, 60845, 51651, 140177, 96684, 81166, 74285, 138143, 62965, 54985, 70259, 29886],
 	rows: {
 		"no-radio-set": [ 10115,   2645,   7469,  1308,   830,  2228,  3004,  2746,  1474,  5527,  1281,   583,   795,   455],
@@ -128,9 +128,9 @@ const DAB_OWNERS: NonNullable<EarlierSurveyReport["dab"]>["owners"] = table({
 });
 
 // prettier-ignore
-const DAB_USE: NonNullable<EarlierSurveyReport["dab"]>["use"] = table({
+const DAB_USE: NonNullable<SurveyReportWithDistricts["dab"]>["use"] = table({
 	source: "p. 27",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [57380, 29496, 27884, 6344, 10959, 26018, 10231, 3828, 9026, 19225, 9474, 7084, 9042, 3529],
 	rows: {
 		"local-only":        [39798, 17273, 22526, 4016, 9353, 16402, 6996, 3031, 6109, 13837, 5202, 5809, 6682, 2161],
@@ -140,8 +140,8 @@ const DAB_USE: NonNullable<EarlierSurveyReport["dab"]>["use"] = table({
 	},
 });
 
-/** {@link EarlierSurveyReport} of the October 2018 survey. */
-export const report2018: EarlierSurveyReport = {
+/** The Broadcasting Authority survey of October 2018. */
+export const report2018: SurveyReportWithDistricts = {
 	id: "2018",
 	title: "Audience Survey - October 2018",
 	month: "2018-10",

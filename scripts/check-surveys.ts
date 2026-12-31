@@ -1,6 +1,9 @@
 /**
  * Checks each survey edition's tables against each other, to catch figures copied
  * wrongly from the report. Run with: npm run check:surveys
+ *
+ * Every check returns a message for each problem it finds. The first part checks reports
+ * from 2021 on, the second part the older ones with districts.
  */
 
 import { report2015 } from "../src/lib/data/surveys/2015";
@@ -22,15 +25,62 @@ import { halfHours2024 } from "../src/lib/data/surveys/half-hours/2024";
 import { halfHours2025 } from "../src/lib/data/surveys/half-hours/2025";
 import { AGE_BANDS, WEEKDAYS, unscale } from "../src/lib/survey-tables";
 import {
-	EarlierSurveyHalfHours,
-	EarlierSurveyReport,
-} from "../src/lib/types/earlier-survey-report";
-import {
 	Cell,
 	SurveyHalfHours,
 	SurveyReport,
 	SurveyTable,
 } from "../src/lib/types/survey-report";
+import {
+	SurveyHalfHours2020,
+	SurveyReportWithDistricts,
+} from "../src/lib/types/survey-report-with-districts";
+
+const HALF_HOURS_IN_DAY = 48;
+/** Scaled figures are rounded to whole people, so sums drift by a few. */
+const ROUNDING_PEOPLE = 4;
+
+function sum(cells: readonly Cell[], scale?: number): number {
+	return cells.reduce<number>(
+		(total, cell) =>
+			total + (scale ? unscale(cell ?? 0, scale) : (cell ?? 0)),
+		0
+	);
+}
+
+/** Row order sets the ranking, so a swapped label shows as a row out of order. */
+function checkReachOrder(
+	rows: Partial<Record<string, readonly Cell[]>>
+): string[] {
+	const totals = Object.values(rows).map((cells) => cells?.[0] ?? 0);
+	return Object.keys(rows).flatMap((id, row) =>
+		totals[row] > (totals[row - 1] ?? totals[row])
+			? [`${id}: out of order in reach`]
+			: []
+	);
+}
+
+/** A programme's station has to be one the report ranks. */
+function checkProgrammeStations(
+	programmes: readonly { name: string; stationId: string | null }[],
+	reach: object
+): string[] {
+	return programmes.flatMap(({ name, stationId }) =>
+		stationId && !(stationId in reach)
+			? [`${name}: ${stationId} not in reach`]
+			: []
+	);
+}
+
+/** Whether a table has a row for each half-hour of the day, in order. */
+function hasEveryHalfHour(rows: object): boolean {
+	const expected = Array.from({ length: HALF_HOURS_IN_DAY }, (_, index) => {
+		const hour = String(Math.floor(index / 2)).padStart(2, "0");
+		return `${hour}:${index % 2 ? "30" : "00"}`;
+	});
+	return Object.keys(rows).join() === expected.join();
+}
+
+// Reports from 2021 on
 
 interface Edition {
 	report: SurveyReport;
@@ -47,6 +97,9 @@ const EDITIONS: Edition[] = [
 		report: report2022,
 		halfHours: halfHours2022,
 		knownDifferences: [
+			// The report lists XFM's programmes but leaves XFM out of its station table
+			"XFM Big Breakfast: xfm-malta not in reach",
+			"XFM Big Drive Home: xfm-malta not in reach",
 			// Its days average 41 people more, from rounding the scaled counts
 			"radio listeners: 281301",
 		],
@@ -82,21 +135,10 @@ const EDITIONS: Edition[] = [
 	},
 ];
 
-const HALF_HOURS_IN_DAY = 48;
-/** Scaled figures are rounded to whole people, so sums drift by a few. */
-const ROUNDING_PEOPLE = 4;
 /** How far the stations can be from the total for all radio, as a fraction. */
 const ROUNDING_ALL_RADIO = 0.02;
 /** Shares are printed to one decimal. */
 const ROUNDING_SHARE = 0.06;
-
-function sum(cells: readonly Cell[], scale?: number): number {
-	return cells.reduce<number>(
-		(total, cell) =>
-			total + (scale ? unscale(cell ?? 0, scale) : (cell ?? 0)),
-		0
-	);
-}
 
 /** Everyone has one age and one gender, so each adds up to the row's total. */
 function checkSegments(
@@ -215,20 +257,55 @@ function checkSharedCounts(
 	];
 }
 
+/** A station's weekly share is the average of its share on each day. */
+function checkWeeklyShares(
+	{ averageAudience, weeklyShare }: SurveyReport,
+	shareRounding: number
+): string[] {
+	if (!weeklyShare) return [];
+	const days = WEEKDAYS.map((day) => averageAudience.rows[day] ?? []);
+	return averageAudience.columns.flatMap((station, column) => {
+		const dailyShares = days.map(
+			(cells) => ((cells[column] ?? 0) / sum(cells)) * 100
+		);
+		const share = sum(dailyShares) / days.length;
+		const printed = weeklyShare.shares[station];
+		return printed === undefined ||
+			Math.abs(share - printed) > shareRounding
+			? [
+					`${station}: weekly share ${printed}, daily figures give ${share.toFixed(2)}`,
+				]
+			: [];
+	});
+}
+
+/** Two stations with the same figures every day usually means one was copied twice. */
+function checkTwinStations({
+	columns,
+	rows,
+}: SurveyReport["averageAudience"]): string[] {
+	const seen = new Map<string, string>();
+	return columns.flatMap((station, column) => {
+		const figures = WEEKDAYS.map((day) => rows[day]?.[column]).join();
+		const twin = seen.get(figures);
+		seen.set(figures, station);
+		return twin ? [`${station}: same daily figures as ${twin}`] : [];
+	});
+}
+
 /** Checks a report's tables, apart from the half-hours. */
 function checkReport({
 	report,
 	shareRounding = ROUNDING_SHARE,
 }: Edition): string[] {
-	const { reach, reception, programmes, averageAudience, weeklyShare } =
-		report;
+	const { reach, programmes } = report;
 	const scale = report.countScale;
 	const segmentTables = [
 		report.listeners,
 		report.hours?.weekday,
 		report.hours?.weekend,
 		reach,
-		reception,
+		report.reception,
 		report.dabStations,
 		report.onDemand?.listened,
 	].filter((table) => table !== undefined);
@@ -236,7 +313,7 @@ function checkReport({
 		...programmes.rows,
 		...(report.onDemand?.programmes.rows ?? []),
 	];
-	const problems = [
+	return [
 		...checkSegments("programmes base", programmes.base, scale),
 		...checkSegments("no preference", programmes.noPreference, scale),
 		...segmentTables.flatMap(({ source, base, rows }) => [
@@ -258,70 +335,18 @@ function checkReport({
 			scale
 		),
 		...checkSharedCounts(report, scale),
+		...checkWeeklyShares(report, shareRounding),
+		...checkReachOrder(reach.rows),
+		...checkProgrammeStations(programmes.rows, reach.rows),
+		...checkTwinStations(report.averageAudience),
 	];
-
-	const days = WEEKDAYS.map((day) => averageAudience.rows[day] ?? []);
-	averageAudience.columns.forEach((station, column) => {
-		const dailyShares = days.map(
-			(cells) => ((cells[column] ?? 0) / sum(cells)) * 100
-		);
-		const share = sum(dailyShares) / days.length;
-		const printed = weeklyShare?.shares[station];
-		if (
-			weeklyShare &&
-			(printed === undefined || Math.abs(share - printed) > shareRounding)
-		) {
-			problems.push(
-				`${station}: weekly share ${printed}, daily figures give ${share.toFixed(2)}`
-			);
-		}
-	});
-
-	const totals = Object.values(reach.rows).map((cells) => cells?.[0] ?? 0);
-	totals.forEach((total, row) => {
-		if (total > (totals[row - 1] ?? total)) {
-			problems.push(
-				`${Object.keys(reach.rows)[row]}: out of order in reach`
-			);
-		}
-	});
-
-	const seen = new Map<string, string>();
-	averageAudience.columns.forEach((station, column) => {
-		const figures = days.map((cells) => cells[column]).join();
-		const twin = seen.get(figures);
-		if (twin) problems.push(`${station}: same daily figures as ${twin}`);
-		seen.set(figures, station);
-	});
-	return problems;
 }
 
-function hasEveryHalfHour(rows: object): boolean {
-	const expected = Array.from({ length: HALF_HOURS_IN_DAY }, (_, index) => {
-		const hour = String(Math.floor(index / 2)).padStart(2, "0");
-		return `${hour}:${index % 2 ? "30" : "00"}`;
-	});
-	return Object.keys(rows).join() === expected.join();
-}
-
-/** Checks the half-hours against the peak and each station's daily average. */
-function checkHalfHours({ report, halfHours }: Edition): string[] {
+/** The week's half-hours split by age and by gender, and hold the report's peak. */
+function checkWeek({ report, halfHours }: Edition): string[] {
 	const problems: string[] = [];
-	const weekRows = Object.entries(halfHours.week.rows);
-	if (!hasEveryHalfHour(halfHours.week.rows)) {
-		problems.push("week: half-hours missing or out of order");
-	}
-
-	const dailyListeners = Object.values(halfHours.radioListeners.days);
-	const averageListeners = sum(dailyListeners) / dailyListeners.length;
-	if (Math.abs(averageListeners - report.radioListeners) > ROUNDING_PEOPLE) {
-		problems.push(
-			`radio listeners: ${report.radioListeners}, days average ${averageListeners.toFixed(0)}`
-		);
-	}
-
 	let busiest = { halfHour: "", listeners: 0 };
-	for (const [halfHour, cells] of weekRows) {
+	for (const [halfHour, cells] of Object.entries(halfHours.week.rows)) {
 		const ages = sum(cells?.slice(0, AGE_BANDS.length) ?? []);
 		const genders = sum(cells?.slice(AGE_BANDS.length) ?? []);
 		if (Math.abs(ages - genders) > ROUNDING_PEOPLE) {
@@ -331,64 +356,97 @@ function checkHalfHours({ report, halfHours }: Edition): string[] {
 			busiest = { halfHour, listeners: genders };
 		}
 	}
+
+	const { peak } = report;
 	if (
-		busiest.halfHour !== report.peak.halfHour ||
-		Math.abs(busiest.listeners - report.peak.listeners) > ROUNDING_PEOPLE
+		busiest.halfHour !== peak.halfHour ||
+		Math.abs(busiest.listeners - peak.listeners) > ROUNDING_PEOPLE
 	) {
 		problems.push(
-			`peak: ${report.peak.halfHour} with ${report.peak.listeners}, half-hours give ${busiest.halfHour} with ${busiest.listeners}`
+			`peak: ${peak.halfHour} with ${peak.listeners}, half-hours give ${busiest.halfHour} with ${busiest.listeners}`
 		);
-	}
-
-	const allRadio =
-		sum(
-			weekRows.map(([, cells]) =>
-				sum(cells?.slice(AGE_BANDS.length) ?? [])
-			)
-		) / HALF_HOURS_IN_DAY;
-	const allStations =
-		(sum(
-			WEEKDAYS.map((day) => sum(report.averageAudience.rows[day] ?? []))
-		) /
-			WEEKDAYS.length) *
-		(report.stationAudienceScale ?? 1);
-	if (Math.abs(allStations / allRadio - 1) > ROUNDING_ALL_RADIO) {
-		problems.push(
-			`all radio: averages ${allRadio.toFixed(0)}, stations add up to ${allStations.toFixed(0)}`
-		);
-	}
-
-	for (const day of WEEKDAYS) {
-		const { columns, rows } = halfHours.days[day];
-		const cells = Object.values(rows);
-		if (!hasEveryHalfHour(rows)) {
-			problems.push(`${day}: half-hours missing or out of order`);
-		}
-		report.averageAudience.columns.forEach((station, column) => {
-			const printed = report.averageAudience.rows[day]?.[column] ?? 0;
-			const index = columns.indexOf(station);
-			const average =
-				index === -1
-					? 0
-					: sum(cells.map((row) => row?.[index] ?? null)) /
-						HALF_HOURS_IN_DAY;
-			if (Math.abs(average - printed) > 1) {
-				problems.push(
-					`${day} ${station}: half-hours average ${average.toFixed(0)}, printed ${printed}`
-				);
-			}
-		});
 	}
 	return problems;
 }
 
-interface EarlierEdition {
-	report: EarlierSurveyReport;
-	halfHours?: EarlierSurveyHalfHours;
+/** The days' radio listeners average out to the week's. */
+function checkRadioListeners({ report, halfHours }: Edition): string[] {
+	const days = Object.values(halfHours.radioListeners.days);
+	const average = sum(days) / days.length;
+	return Math.abs(average - report.radioListeners) > ROUNDING_PEOPLE
+		? [
+				`radio listeners: ${report.radioListeners}, days average ${average.toFixed(0)}`,
+			]
+		: [];
+}
+
+/** All stations together come close to the table for all radio. */
+function checkAllRadio({ report, halfHours }: Edition): string[] {
+	const halfHourTotals = Object.values(halfHours.week.rows).map((cells) =>
+		sum(cells?.slice(AGE_BANDS.length) ?? [])
+	);
+	const allRadio = sum(halfHourTotals) / HALF_HOURS_IN_DAY;
+	const dayTotals = WEEKDAYS.map((day) =>
+		sum(report.averageAudience.rows[day] ?? [])
+	);
+	const allStations =
+		(sum(dayTotals) / WEEKDAYS.length) * (report.stationAudienceScale ?? 1);
+	return Math.abs(allStations / allRadio - 1) > ROUNDING_ALL_RADIO
+		? [
+				`all radio: averages ${allRadio.toFixed(0)}, stations add up to ${allStations.toFixed(0)}`,
+			]
+		: [];
+}
+
+/** Each station's half-hours average out to its printed figure for the day. */
+function checkDailyAverages({ report, halfHours }: Edition): string[] {
+	const { averageAudience } = report;
+	return WEEKDAYS.flatMap((day) => {
+		const { columns, rows } = halfHours.days[day];
+		return averageAudience.columns.flatMap((station, column) => {
+			const printed = averageAudience.rows[day]?.[column] ?? 0;
+			// -1 when nobody listened that day, so every cell below is missing
+			const index = columns.indexOf(station);
+			const figures = Object.values(rows).map(
+				(row) => row?.[index] ?? null
+			);
+			const average = sum(figures) / HALF_HOURS_IN_DAY;
+			return Math.abs(average - printed) > 1
+				? [
+						`${day} ${station}: half-hours average ${average.toFixed(0)}, printed ${printed}`,
+					]
+				: [];
+		});
+	});
+}
+
+/** Checks the half-hours against each other and the report's tables. */
+function checkHalfHours(edition: Edition): string[] {
+	const { week, days } = edition.halfHours;
+	const incomplete = [
+		...(hasEveryHalfHour(week.rows) ? [] : ["week"]),
+		...WEEKDAYS.filter((day) => !hasEveryHalfHour(days[day].rows)),
+	];
+	return [
+		...incomplete.map(
+			(name) => `${name}: half-hours missing or out of order`
+		),
+		...checkRadioListeners(edition),
+		...checkWeek(edition),
+		...checkAllRadio(edition),
+		...checkDailyAverages(edition),
+	];
+}
+
+// Reports with districts
+
+interface EditionWithDistricts {
+	report: SurveyReportWithDistricts;
+	halfHours?: SurveyHalfHours2020;
 	knownDifferences: readonly string[];
 }
 
-const EARLIER_EDITIONS: EarlierEdition[] = [
+const EDITIONS_WITH_DISTRICTS: EditionWithDistricts[] = [
 	{
 		report: report2015,
 		// The report's chart and text both print a share its daily figures don't give
@@ -415,8 +473,14 @@ const EARLIER_EDITIONS: EarlierEdition[] = [
 
 /** Shares of stations named are printed to one or two decimals, for up to 18 stations. */
 const ROUNDING_REACH = 0.6;
+/** People per station are rounded up to the thousand, and drift a little more for the biggest ones. */
+const ROUNDING_REACH_PEOPLE = 1000;
+const DRIFT_REACH_PEOPLE = 0.04;
 /** How far the ratio between a day's people and percent can be from the day's other stations. */
 const ROUNDING_RATIO = 0.02;
+/** How far a printed weekly share can be from the daily figures, in percent. */
+const ROUNDING_WEEKLY_SHARE = 0.5;
+/** The columns that split everyone, by gender, by age and by district. */
 const SEGMENT_GROUPS = [
 	/^(male|female)$/,
 	/^\d/,
@@ -424,7 +488,7 @@ const SEGMENT_GROUPS = [
 ];
 
 /** Gender, age and district each split the same people. */
-function checkEarlierSegments(
+function checkSegmentsWithDistricts(
 	name: string,
 	columns: readonly string[],
 	cells: readonly Cell[]
@@ -441,16 +505,16 @@ function checkEarlierSegments(
 }
 
 /** A table where each person is in one row. */
-function checkEarlierCounts(
+function checkCountsWithDistricts(
 	name: string,
 	table: SurveyTable<string, string> | undefined
 ): string[] {
 	if (!table) return [];
 	const { columns, base = [], rows } = table;
 	return [
-		...checkEarlierSegments(`${name} base`, columns, base),
+		...checkSegmentsWithDistricts(`${name} base`, columns, base),
 		...Object.entries(rows).flatMap(([id, cells]) =>
-			checkEarlierSegments(`${name} ${id}`, columns, cells ?? [])
+			checkSegmentsWithDistricts(`${name} ${id}`, columns, cells ?? [])
 		),
 		...base.flatMap((expected, column) => {
 			const added = sum(
@@ -468,7 +532,7 @@ function checkEarlierCounts(
 /** People and percent are printed in two tables, so a slipped figure shows as an odd ratio. */
 function checkPeopleAgainstPercent(
 	name: string,
-	{ percent, people }: EarlierSurveyReport["averageAudience"]
+	{ percent, people }: SurveyReportWithDistricts["averageAudience"]
 ): string[] {
 	if (!people) return [];
 	return WEEKDAYS.flatMap((day) => {
@@ -491,92 +555,155 @@ function checkPeopleAgainstPercent(
 	});
 }
 
-/** Checks a report up to 2020. */
-function checkEarlierReport({ report, halfHours }: EarlierEdition): string[] {
-	const { reach, averageAudience, peakAudience, weeklyShare } = report;
-	const problems = [
-		...checkEarlierCounts("listeners", report.listeners),
-		...checkEarlierCounts("frequency", report.frequency),
-		...checkEarlierCounts("DAB+ owners", report.dab?.owners),
-		...checkEarlierCounts("DAB+ use", report.dab?.use),
-		...checkEarlierCounts("answers", report.programmes?.answers),
-		...checkEarlierCounts("genres", report.programmes?.genres),
-		...(report.programmes
-			? checkEarlierCounts("programmes", {
-					source: report.programmes.specific.source,
-					columns: report.programmes.answers.columns,
-					base: report.programmes.specific.base,
-					rows: Object.fromEntries(
-						report.programmes.specific.rows.map(
-							({ name, stationId, cells }) => [
-								`${name} ${stationId}`,
-								cells,
-							]
-						)
-					),
-				})
-			: []),
-		...checkPeopleAgainstPercent("average", averageAudience),
-		...checkPeopleAgainstPercent("peak", peakAudience),
-	];
-
-	reach.columns.forEach((segment, column) => {
+/** Reach is each station's share of all stations named, so it adds up to 100. */
+function checkReachTotals({
+	columns,
+	rows,
+}: SurveyReportWithDistricts["reach"]): string[] {
+	return columns.flatMap((segment, column) => {
 		const added = sum(
-			Object.values(reach.rows).map((cells) => cells?.[column] ?? null)
+			Object.values(rows).map((cells) => cells?.[column] ?? null)
 		);
-		if (Math.abs(added - 100) > ROUNDING_REACH) {
-			problems.push(`reach ${segment}: adds up to ${added.toFixed(2)}`);
-		}
+		return Math.abs(added - 100) > ROUNDING_REACH
+			? [`reach ${segment}: adds up to ${added.toFixed(2)}`]
+			: [];
 	});
+}
 
-	const stations = averageAudience.percent.columns;
-	const daily = averageAudience.people ?? averageAudience.percent;
-	const week = stations.map((_, column) =>
-		sum(WEEKDAYS.map((day) => daily.rows[day]?.[column] ?? null))
+/** People per station follow its share of the stations named. */
+function checkReachPeople({
+	reach,
+	reachPeople,
+}: SurveyReportWithDistricts): string[] {
+	const percents = new Map<string, Cell>(
+		Object.entries(reach.rows).map(([id, cells]) => [id, cells[0]])
 	);
-	stations.forEach((station, column) => {
+	const named = Object.entries(reachPeople?.people ?? {}).map(
+		([id, people]) => ({ id, people, percent: percents.get(id) ?? 0 })
+	);
+	const peoplePerPercent =
+		sum(named.map(({ people }) => people)) /
+		sum(named.map(({ percent }) => percent));
+	return named.flatMap(({ id, people, percent }) => {
+		const expected = percent * peoplePerPercent;
+		const allowed = ROUNDING_REACH_PEOPLE + expected * DRIFT_REACH_PEOPLE;
+		return Math.abs(people - expected) > allowed
+			? [
+					`${id}: ${people} people, but its share gives ${Math.round(expected)}`,
+				]
+			: [];
+	});
+}
+
+/** A station's weekly share is its part of the week's audience. */
+function checkWeeklySharesWithDistricts({
+	reach,
+	averageAudience,
+	weeklyShare,
+}: SurveyReportWithDistricts): string[] {
+	const { columns, rows } = averageAudience.people ?? averageAudience.percent;
+	const week = columns.map((_, column) =>
+		sum(WEEKDAYS.map((day) => rows[day]?.[column] ?? null))
+	);
+	return columns.flatMap((station, column) => {
 		const printed = weeklyShare.shares[station];
 		const share = (week[column] / sum(week)) * 100;
-		if (printed === undefined || Math.abs(share - printed) > 0.5) {
-			problems.push(
-				`${station}: weekly share ${printed}, daily figures give ${share.toFixed(2)}`
-			);
-		}
-		if (!reach.rows[station]) problems.push(`${station}: not in reach`);
-
-		for (const day of WEEKDAYS) {
-			const average = averageAudience.percent.rows[day]?.[column];
-			const peak = peakAudience.percent.rows[day]?.[column];
-			if ((average ?? 0) > (peak ?? 0)) {
-				problems.push(
-					`${day} ${station}: average ${average} above peak ${peak}`
-				);
-			}
-			if (!halfHours) continue;
-			const figures = Object.values(halfHours.days[day].rows).map(
-				(cells) => cells?.[column] ?? null
-			);
-			const printedAverage =
-				averageAudience.people?.rows[day]?.[column] ?? 0;
-			const printedPeak = peakAudience.people?.rows[day]?.[column] ?? 0;
-			if (
-				Math.abs(sum(figures) / HALF_HOURS_IN_DAY - printedAverage) >
-					1 ||
-				Math.max(...figures.map((figure) => figure ?? 0)) !==
-					printedPeak
-			) {
-				problems.push(
-					`${day} ${station}: half-hours don't match its average ${printedAverage} and peak ${printedPeak}`
-				);
-			}
-		}
+		return [
+			...(printed === undefined ||
+			Math.abs(share - printed) > ROUNDING_WEEKLY_SHARE
+				? [
+						`${station}: weekly share ${printed}, daily figures give ${share.toFixed(2)}`,
+					]
+				: []),
+			...(reach.rows[station] ? [] : [`${station}: not in reach`]),
+		];
 	});
-	for (const day of halfHours ? WEEKDAYS : []) {
-		if (!hasEveryHalfHour(halfHours?.days[day].rows ?? {})) {
-			problems.push(`${day}: half-hours missing or out of order`);
-		}
-	}
-	return problems;
+}
+
+/** A day's average can't be above its busiest half-hour. */
+function checkPeaks({
+	averageAudience,
+	peakAudience,
+}: SurveyReportWithDistricts): string[] {
+	return WEEKDAYS.flatMap((day) =>
+		averageAudience.percent.columns.flatMap((station, column) => {
+			const average = averageAudience.percent.rows[day]?.[column] ?? 0;
+			const peak = peakAudience.percent.rows[day]?.[column] ?? 0;
+			return average > peak
+				? [`${day} ${station}: average ${average} above peak ${peak}`]
+				: [];
+		})
+	);
+}
+
+/** Each station's half-hours give its printed average and peak for the day. */
+function checkHalfHoursWithDistricts(
+	{ averageAudience, peakAudience }: SurveyReportWithDistricts,
+	{ days }: SurveyHalfHours2020
+): string[] {
+	return WEEKDAYS.flatMap((day) => {
+		const { rows } = days[day];
+		const incomplete = hasEveryHalfHour(rows)
+			? []
+			: [`${day}: half-hours missing or out of order`];
+		const mismatches = averageAudience.percent.columns.flatMap(
+			(station, column) => {
+				const figures = Object.values(rows).map(
+					(cells) => cells?.[column] ?? 0
+				);
+				const average =
+					averageAudience.people?.rows[day]?.[column] ?? 0;
+				const peak = peakAudience.people?.rows[day]?.[column] ?? 0;
+				return Math.abs(sum(figures) / HALF_HOURS_IN_DAY - average) >
+					1 || Math.max(...figures) !== peak
+					? [
+							`${day} ${station}: half-hours don't match its average ${average} and peak ${peak}`,
+						]
+					: [];
+			}
+		);
+		return [...incomplete, ...mismatches];
+	});
+}
+
+/** The same as `checkReport` and `checkHalfHours`, for reports with districts. */
+function checkReportWithDistricts({
+	report,
+	halfHours,
+}: EditionWithDistricts): string[] {
+	const { reach, programmes, dab } = report;
+	const programmeRows = programmes?.specific.rows ?? [];
+	return [
+		...checkCountsWithDistricts("listeners", report.listeners),
+		...checkCountsWithDistricts("frequency", report.frequency),
+		...checkCountsWithDistricts("DAB+ owners", dab?.owners),
+		...checkCountsWithDistricts("DAB+ use", dab?.use),
+		...checkCountsWithDistricts("answers", programmes?.answers),
+		...checkCountsWithDistricts("genres", programmes?.genres),
+		...checkCountsWithDistricts(
+			"programmes",
+			programmes && {
+				source: programmes.specific.source,
+				columns: programmes.answers.columns,
+				base: programmes.specific.base,
+				rows: Object.fromEntries(
+					programmeRows.map(({ name, stationId, cells }) => [
+						`${name} ${stationId}`,
+						cells,
+					])
+				),
+			}
+		),
+		...checkPeopleAgainstPercent("average", report.averageAudience),
+		...checkPeopleAgainstPercent("peak", report.peakAudience),
+		...checkReachTotals(reach),
+		...checkReachOrder(reach.rows),
+		...checkReachPeople(report),
+		...checkProgrammeStations(programmeRows, reach.rows),
+		...checkWeeklySharesWithDistricts(report),
+		...checkPeaks(report),
+		...(halfHours ? checkHalfHoursWithDistricts(report, halfHours) : []),
+	];
 }
 
 /** Prints an edition's problems, leaving out the known ones. Returns whether any are left. */
@@ -597,10 +724,10 @@ function reportProblems(
 }
 
 const failed = [
-	...EARLIER_EDITIONS.map((edition) =>
+	...EDITIONS_WITH_DISTRICTS.map((edition) =>
 		reportProblems(
 			edition.report.id,
-			checkEarlierReport(edition),
+			checkReportWithDistricts(edition),
 			edition.knownDifferences
 		)
 	),

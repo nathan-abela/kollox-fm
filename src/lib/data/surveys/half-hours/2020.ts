@@ -1,12 +1,12 @@
 import { table } from "@/lib/survey-tables";
-import { EarlierSurveyHalfHours } from "@/lib/types/earlier-survey-report";
+import { SurveyHalfHours2020 } from "@/lib/types/survey-report-with-districts";
 
 // prettier-ignore
 const STATIONS = ["radju-malta", "radju-malta-2", "magic-malta", "one-radio", "net-fm", "bay-fm", "calypso-radio", "rtk-103", "smash-radio", "radju-marija", "campus-fm", "vibe-fm", "xfm-malta", "all-rock", "bkr-radio", "bay-easy", "community-station", "foreign-station"] as const;
 
+/** Half-hour audiences from the March 2020 survey. */
 // prettier-ignore
-/** {@link EarlierSurveyHalfHours} of the March 2020 survey. */
-export const halfHours2020: EarlierSurveyHalfHours = {
+export const halfHours2020: SurveyHalfHours2020 = {
 	days: {
 		sun: table({
 			source: "p. 51",

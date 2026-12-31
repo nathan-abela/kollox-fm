@@ -1,15 +1,16 @@
 import { basePath } from "@/lib/config";
 import {
+	SurveyStation,
 	SurveyStationId,
 	getSurveyStation,
 } from "@/lib/data/surveys/survey-stations";
 import { WEEKDAYS, unscale } from "@/lib/survey-tables";
-import { EarlierSurveyReport } from "@/lib/types/earlier-survey-report";
 import {
 	AgeDemographics,
 	DabOwnership,
 	GenderDemographics,
 	ProgrammeSummary,
+	StationSummary,
 	Survey,
 } from "@/lib/types/survey";
 import {
@@ -17,9 +18,19 @@ import {
 	NoAnswer,
 	ReceptionMethod,
 	SurveyReport,
+	Weekday,
 } from "@/lib/types/survey-report";
+import { SurveyReportWithDistricts } from "@/lib/types/survey-report-with-districts";
 import { formatPeriodWeek } from "@/lib/utils";
 
+/*
+ * Turns a report's tables into the `Survey` shape the pages read, working out
+ * shares, dates and labels. It goes away once the pages read the tables themselves.
+ */
+
+/**
+ * Labels for the different reception methods.
+ */
 const RECEPTION_LABELS: Record<
 	ReceptionMethod,
 	{ label: string; shortLabel: string }
@@ -36,18 +47,36 @@ const RECEPTION_LABELS: Record<
 	tv: { label: "TV set", shortLabel: "TV" },
 };
 
+/**
+ * The different types of "no answer" responses.
+ */
 const NO_ANSWERS: readonly string[] = [
 	"no-particular-station",
 	"dont-remember",
 	"refused",
 ] satisfies NoAnswer[];
 
+/**
+ * The programme row for people without a favourite.
+ */
+const NO_PREFERENCE = "No preferred programme";
+
+/**
+ * Answers the reports list among the programmes that name none.
+ */
+const NOT_PROGRAMMES = ["More than one preferred programme", "Other"];
+
+/**
+ * A share of the people asked, in percent to one decimal.
+ */
 function percent(count: number, base: number, scale?: number): number {
 	const share = unscale(count, scale) / unscale(base, scale);
 	return Math.round(share * 1000) / 10;
 }
 
-/** Average of a station's share on each day, which is how the reports work out the week. */
+/**
+ * Average of a station's share on each day, which is how the reports work out the week.
+ */
 function averageDailyShare(
 	{ rows }: SurveyReport["averageAudience"],
 	column: number
@@ -62,6 +91,9 @@ function averageDailyShare(
 	return Math.round(average * 10) / 10;
 }
 
+/**
+ * Converts a row of cells into age and gender demographics.
+ */
 function toDemographics(
 	cells: readonly Cell[],
 	base: readonly number[],
@@ -99,6 +131,9 @@ function toDemographics(
 	};
 }
 
+/**
+ * Converts a text string into a URL-friendly slug.
+ */
 function toSlug(text: string): string {
 	return text
 		.normalize("NFD")
@@ -109,12 +144,28 @@ function toSlug(text: string): string {
 		.replace(/^-|-$/g, "");
 }
 
+/**
+ * A programme's id. The station is part of it, since several have a "News Bulletin".
+ */
+function toProgrammeId(
+	name: string,
+	stationId: SurveyStationId | null
+): string {
+	return toSlug(stationId ? `${name} ${stationId}` : name);
+}
+
+/**
+ * Adds a number of days to an ISO date string.
+ */
 function addDays(isoDate: string, days: number): string {
 	const date = new Date(`${isoDate}T00:00:00Z`);
 	date.setUTCDate(date.getUTCDate() + days);
 	return date.toISOString().slice(0, 10);
 }
 
+/**
+ * Calculates the end time of a half-hour period given its start time.
+ */
 function endOfHalfHour(start: string): string {
 	const [hours, minutes] = start.split(":").map(Number);
 	return minutes === 0
@@ -123,86 +174,134 @@ function endOfHalfHour(start: string): string {
 }
 
 /**
- * Turns a report's tables into the `Survey` shape the pages read. It goes away
- * once every edition is stored as tables and the pages read those.
- * @param {SurveyReport} report - The edition's tables.
- * @returns {Survey} The same edition for the current pages.
+ * A station's name, location and frequency, with the frequency it had at the time.
  */
-export function toSurvey(report: SurveyReport): Survey {
-	const { reach, averageAudience, weeklyShare, reception, programmes } =
-		report;
-	const scale = report.countScale;
+function toStationDetails(
+	id: SurveyStationId,
+	pastFrequencies: SurveyReport["pastFrequencies"]
+): SurveyStation {
+	const fmFrequency = pastFrequencies?.[id];
+	return { ...getSurveyStation(id), ...(fmFrequency && { fmFrequency }) };
+}
+
+/**
+ * The station rows, best first, with a "No radio" row for those who did not listen.
+ */
+function toStations(report: SurveyReport): StationSummary[] {
+	const { reach, averageAudience, weeklyShare, countScale } = report;
 	const audienceScale = report.stationAudienceScale ?? 1;
 	const reachBase = reach.base?.[0] ?? 0;
-	const periodEnd = addDays(report.weekStart, 6);
-	const week = formatPeriodWeek(report.weekStart, periodEnd);
-
 	const surveyDays = WEEKDAYS.map((_, index) => {
 		const date = addDays(report.weekStart, index);
 		return { date, day: WEEKDAYS[new Date(date).getUTCDay()] };
 	});
 
-	const pastFrequency = (id: SurveyStationId) => {
-		const fmFrequency = report.pastFrequencies?.[id];
-		return fmFrequency ? { fmFrequency } : {};
-	};
+	return Object.entries(reach.rows)
+		.filter(([id]) => !NO_ANSWERS.includes(id))
+		.map(([id, cells]) => {
+			const respondents = cells[0] ?? 0;
+			const share = {
+				mostFollowedPct: percent(respondents, reachBase, countScale),
+				stationListeners: Math.round(
+					(unscale(respondents, countScale) /
+						unscale(reachBase, countScale)) *
+						report.radioListeners
+				),
+			};
+			if (id === "did-not-listen") {
+				return { id: "no-radio", label: "No radio", ...share };
+			}
 
-	const answers = Object.entries(reach.rows).filter(
-		([id]) => !NO_ANSWERS.includes(id)
-	);
-	const stations = answers.map(([id, cells]) => {
-		const respondents = cells[0] ?? 0;
-		const share = {
-			mostFollowedPct: percent(respondents, reachBase, scale),
-			stationListeners: Math.round(
-				(unscale(respondents, scale) / unscale(reachBase, scale)) *
-					report.radioListeners
-			),
-		};
-		if (id === "did-not-listen") {
-			return { id: "no-radio", label: "No radio", ...share };
-		}
-		const stationId = id as SurveyStationId;
-		const column = averageAudience.columns.indexOf(stationId);
-		return {
+			const stationId = id as SurveyStationId;
+			const column = averageAudience.columns.indexOf(stationId);
+			return {
+				id,
+				...toStationDetails(stationId, report.pastFrequencies),
+				...share,
+				weeklySharePct: weeklyShare
+					? (weeklyShare.shares[stationId] ?? null)
+					: averageDailyShare(averageAudience, column),
+				dailyListeners: Object.fromEntries(
+					surveyDays.map(({ date, day }) => [
+						date,
+						Math.round(
+							(averageAudience.rows[day]?.[column] ?? 0) *
+								audienceScale
+						),
+					])
+				),
+			};
+		});
+}
+
+/**
+ * The favourite programmes, after a row for those who have none.
+ */
+function toProgrammes({
+	programmes,
+	countScale,
+}: SurveyReport): ProgrammeSummary[] {
+	const { base, noPreference, rows } = programmes;
+	return [
+		{ name: NO_PREFERENCE, stationId: null, cells: noPreference },
+		...rows.filter(({ name }) => !NOT_PROGRAMMES.includes(name)),
+	].map(({ name, stationId, cells }) => ({
+		id: toProgrammeId(name, stationId),
+		name,
+		stationId,
+		totalRespondents: cells[0] ?? 0,
+		percentage: percent(cells[0] ?? 0, base[0], countScale),
+		...toDemographics(cells, base, countScale),
+	}));
+}
+
+/**
+ * The ways people listen to radio.
+ */
+function toReceptionTypes({
+	reception,
+	countScale,
+}: SurveyReport): Survey["receptionTypes"] {
+	const base = reception.base ?? [];
+	return Object.entries(reception.rows)
+		.filter(([id]) => !NO_ANSWERS.includes(id))
+		.map(([id, cells]) => ({
 			id,
-			...getSurveyStation(stationId),
-			...pastFrequency(stationId),
-			...share,
-			weeklySharePct: weeklyShare
-				? (weeklyShare.shares[stationId] ?? null)
-				: averageDailyShare(averageAudience, column),
-			dailyListeners: Object.fromEntries(
-				surveyDays.map(({ date, day }) => [
-					date,
-					Math.round(
-						(averageAudience.rows[day]?.[column] ?? 0) *
-							audienceScale
-					),
-				])
-			),
-		};
-	});
+			...RECEPTION_LABELS[id as ReceptionMethod],
+			respondents: cells[0] ?? 0,
+			percentage: percent(cells[0] ?? 0, base[0], countScale),
+			...toDemographics(cells, base, countScale),
+		}));
+}
+
+/**
+ * Turns a report's tables into the `Survey` shape, for reports from 2021 on.
+ */
+export function toSurvey(report: SurveyReport): Survey {
+	const { weekStart, title, peak, radioListeners } = report;
+	const periodEnd = addDays(weekStart, 6);
+	const stations = toStations(report);
 	const leader = stations.find((station) => station.id !== "no-radio");
 
 	return {
 		meta: {
 			id: report.id,
-			title: report.title,
-			periodStart: report.weekStart,
+			title,
+			periodStart: weekStart,
 			periodEnd,
-			weekOfAssessment: week ?? undefined,
-			publishedAt: report.weekStart,
+			weekOfAssessment:
+				formatPeriodWeek(weekStart, periodEnd) ?? undefined,
+			publishedAt: weekStart,
 			sampleSize: report.listeners.base?.[0] ?? 0,
-			sampleRadioListeners: reachBase,
+			sampleRadioListeners: report.reach.base?.[0] ?? 0,
 			notes: [
-				`Figures and metrics are from the Broadcasting Authority - ${report.title.replace(" - ", " ")}.`,
+				`Figures and metrics are from the Broadcasting Authority - ${title.replace(" - ", " ")}.`,
 			],
 			rawSourcePath: `${basePath}/reports/${report.reportFile}`,
 		},
 		metrics: {
-			populationListening: report.radioListeners,
-			totalRadioListeners: report.radioListeners,
+			populationListening: radioListeners,
+			totalRadioListeners: radioListeners,
 		},
 		highlights: {
 			mostFollowedStation: leader && {
@@ -210,42 +309,19 @@ export function toSurvey(report: SurveyReport): Survey {
 				mostFollowedPct: leader.mostFollowedPct,
 			},
 			peakTimeband: {
-				timeband: `${report.peak.halfHour}-${endOfHalfHour(report.peak.halfHour)}`,
-				listeners: report.peak.listeners,
+				timeband: `${peak.halfHour}-${endOfHalfHour(peak.halfHour)}`,
+				listeners: peak.listeners,
 			},
 		},
 		stations,
-		programmes: [
-			{
-				name: "No preferred programme",
-				stationId: null,
-				cells: programmes.noPreference,
-			},
-			...programmes.rows,
-		].map(({ name, stationId, cells }) => ({
-			id: toSlug(stationId ? `${name} ${stationId}` : name),
-			name,
-			stationId,
-			totalRespondents: cells[0] ?? 0,
-			percentage: percent(cells[0] ?? 0, programmes.base[0], scale),
-			...toDemographics(cells, programmes.base, scale),
-		})),
-		receptionTypes: Object.entries(reception.rows)
-			.filter(([id]) => !NO_ANSWERS.includes(id))
-			.map(([id, cells]) => ({
-				id,
-				...RECEPTION_LABELS[id as ReceptionMethod],
-				respondents: cells[0] ?? 0,
-				percentage: percent(
-					cells[0] ?? 0,
-					reception.base?.[0] ?? 0,
-					scale
-				),
-				...toDemographics(cells, reception.base ?? [], scale),
-			})),
+		programmes: toProgrammes(report),
+		receptionTypes: toReceptionTypes(report),
 	};
 }
 
+/**
+ * Labels for what DAB+ owners listen to.
+ */
 const DAB_USE_LABELS = {
 	"local-only": {
 		id: "dab-local",
@@ -264,18 +340,26 @@ const DAB_USE_LABELS = {
 	},
 } as const;
 
-/** For people worked out from a printed percent, which isn't exact to the person. */
+/**
+ * For people worked out from a printed percent, which isn't exact to the person.
+ */
 function roundToHundred(people: number): number {
 	return Math.round(people / 100) * 100;
 }
 
+/**
+ * The first Sunday of a month, ex. "2020-03" gives "2020-03-01".
+ */
 function firstSunday(month: string): string {
 	const first = `${month}-01`;
 	return addDays(first, (7 - new Date(first).getUTCDay()) % 7);
 }
 
-/** Ages of 31-50 and 51-70 go under their first ten years, where `getAgeBrackets` looks for them. */
-function toEarlierDemographics(
+/**
+ * The same as `toDemographics`, for reports with districts. Ages of 31-50 and 51-70 go
+ * under their first ten years, where `getAgeBrackets` looks for them.
+ */
+function toWideAgeDemographics(
 	columns: readonly string[],
 	cells: readonly Cell[],
 	base: readonly number[]
@@ -305,10 +389,13 @@ function toEarlierDemographics(
 	};
 }
 
+/**
+ * How many own a DAB+ radio, and what they listen to on it.
+ */
 function toDabOwnership({
 	owners,
 	use,
-}: NonNullable<EarlierSurveyReport["dab"]>): DabOwnership {
+}: NonNullable<SurveyReportWithDistricts["dab"]>): DabOwnership {
 	const totalOwners = owners.rows.yes?.[0] ?? 0;
 	return {
 		ownershipPct: percent(totalOwners, owners.base?.[0] ?? 0),
@@ -321,32 +408,35 @@ function toDabOwnership({
 				...DAB_USE_LABELS[id],
 				respondents: cells[0] ?? 0,
 				percentage: percent(cells[0] ?? 0, use.base?.[0] ?? 0),
-				...toEarlierDemographics(use.columns, cells, use.base ?? []),
+				...toWideAgeDemographics(use.columns, cells, use.base ?? []),
 			};
 		}),
 	};
 }
 
-function toEarlierProgrammes({
+/**
+ * The same as `toProgrammes`, for reports with districts.
+ */
+function toWideAgeProgrammes({
 	answers,
 	specific,
-}: NonNullable<EarlierSurveyReport["programmes"]>): ProgrammeSummary[] {
+}: NonNullable<SurveyReportWithDistricts["programmes"]>): ProgrammeSummary[] {
 	const summary = (
 		name: string,
 		stationId: SurveyStationId | null,
 		cells: readonly Cell[],
 		base: readonly number[]
 	) => ({
-		id: toSlug(stationId ? `${name} ${stationId}` : name),
+		id: toProgrammeId(name, stationId),
 		name,
 		stationId,
 		totalRespondents: cells[0] ?? 0,
 		percentage: percent(cells[0] ?? 0, base[0]),
-		...toEarlierDemographics(answers.columns, cells, base),
+		...toWideAgeDemographics(answers.columns, cells, base),
 	});
 	return [
 		summary(
-			"No preferred programme",
+			NO_PREFERENCE,
 			null,
 			answers.rows["no-favourite"] ?? [],
 			answers.base ?? []
@@ -358,54 +448,66 @@ function toEarlierProgrammes({
 }
 
 /**
- * The same as `toSurvey`, for reports up to 2020. They only name the month, so
+ * The same as `toStations`, for reports with districts. They have no "No radio" row.
+ */
+function toStationsFromDistrictReport(
+	report: SurveyReportWithDistricts,
+	periodStart: string
+): StationSummary[] {
+	const { reach, reachPeople, averageAudience, weeklyShare } = report;
+	const population = report.listeners.base?.[0] ?? 0;
+	const radioListeners = report.listeners.rows.yes?.[0] ?? 0;
+	const { percent: dailyPercent, people: dailyPeople } = averageAudience;
+
+	const audienceOn = (day: Weekday, column: number) => {
+		if (dailyPeople) return dailyPeople.rows[day]?.[column] ?? 0;
+		const share = dailyPercent.rows[day]?.[column] ?? 0;
+		return Math.round((share / 100) * population);
+	};
+
+	return (
+		Object.entries(reach.rows)
+			// A leftover row, not a station to rank
+			.filter(([id]) => id !== "other-station")
+			.map(([id, cells]) => {
+				const stationId = id as SurveyStationId;
+				const mostFollowedPct = cells?.[0] ?? 0;
+				const column = dailyPercent.columns.indexOf(stationId);
+				return {
+					id,
+					...toStationDetails(stationId, report.pastFrequencies),
+					mostFollowedPct,
+					weeklySharePct: weeklyShare.shares[stationId] ?? null,
+					stationListeners:
+						reachPeople?.people[stationId] ??
+						roundToHundred(
+							(mostFollowedPct / 100) * radioListeners
+						),
+					dailyListeners: Object.fromEntries(
+						WEEKDAYS.map((day, index) => [
+							addDays(periodStart, index),
+							audienceOn(day, column),
+						])
+					),
+				};
+			})
+	);
+}
+
+/**
+ * The same as `toSurvey`, for reports with districts. They only name the month, so
  * `periodStart` is its first Sunday, there to place the weekdays. Show
  * `weekOfAssessment` instead.
- * @param {EarlierSurveyReport} report - The edition's tables.
- * @returns {Survey} The same edition for the current pages.
  */
-export function toSurveyFromEarlier(report: EarlierSurveyReport): Survey {
-	const { reach, reachPeople, averageAudience, weeklyShare, listeners } =
-		report;
+export function toSurveyFromDistrictReport(
+	report: SurveyReportWithDistricts
+): Survey {
+	const { listeners, peak, programmes, dab } = report;
 	const population = listeners.base?.[0] ?? 0;
 	const radioListeners = listeners.rows.yes?.[0] ?? 0;
 	const periodStart = firstSunday(report.month);
 	const month = report.title.replace("Audience Survey - ", "");
-
-	// Its leftover "Other Station" row isn't a station to rank
-	const named = Object.entries(reach.rows).filter(
-		([id]) => id !== "other-station"
-	);
-	const stations = named.map(([id, cells]) => {
-		const stationId = id as SurveyStationId;
-		const mostFollowedPct = cells?.[0] ?? 0;
-		const column = averageAudience.percent.columns.indexOf(stationId);
-		const fmFrequency = report.pastFrequencies?.[stationId];
-		const averageOn = (day: (typeof WEEKDAYS)[number]) =>
-			averageAudience.people
-				? (averageAudience.people.rows[day]?.[column] ?? 0)
-				: Math.round(
-						((averageAudience.percent.rows[day]?.[column] ?? 0) /
-							100) *
-							population
-					);
-		return {
-			id,
-			...getSurveyStation(stationId),
-			...(fmFrequency ? { fmFrequency } : {}),
-			mostFollowedPct,
-			weeklySharePct: weeklyShare.shares[stationId] ?? null,
-			stationListeners:
-				reachPeople?.people[stationId] ??
-				roundToHundred((mostFollowedPct / 100) * radioListeners),
-			dailyListeners: Object.fromEntries(
-				WEEKDAYS.map((day, index) => [
-					addDays(periodStart, index),
-					averageOn(day),
-				])
-			),
-		};
-	});
+	const stations = toStationsFromDistrictReport(report, periodStart);
 
 	return {
 		meta: {
@@ -434,17 +536,12 @@ export function toSurveyFromEarlier(report: EarlierSurveyReport): Survey {
 				mostFollowedPct: stations[0].mostFollowedPct,
 			},
 			peakTimeband: {
-				timeband: `${report.peak.halfHour}-${endOfHalfHour(report.peak.halfHour)}`,
-				listeners:
-					Math.round(
-						((report.peak.percent / 100) * population) / 100
-					) * 100,
+				timeband: `${peak.halfHour}-${endOfHalfHour(peak.halfHour)}`,
+				listeners: roundToHundred((peak.percent / 100) * population),
 			},
 		},
 		stations,
-		...(report.programmes && {
-			programmes: toEarlierProgrammes(report.programmes),
-		}),
-		...(report.dab && { dabOwnership: toDabOwnership(report.dab) }),
+		...(programmes && { programmes: toWideAgeProgrammes(programmes) }),
+		...(dab && { dabOwnership: toDabOwnership(dab) }),
 	};
 }
