@@ -103,6 +103,24 @@ export function programme(
 }
 
 /**
+ * Answers the reports list among the programmes that name none.
+ */
+const NOT_PROGRAMMES = [
+	"More than one preferred programme",
+	"Other",
+	"Don't remember",
+];
+
+/**
+ * Leaves out the answers that name no programme.
+ */
+export function onlyProgrammes<Row extends { name: string }>(
+	rows: readonly Row[]
+): Row[] {
+	return rows.filter(({ name }) => !NOT_PROGRAMMES.includes(name));
+}
+
+/**
  * The same as `programme`, for reports with districts, with cells in
  * `SEGMENTS_WITH_DISTRICTS` order.
  */

@@ -56,7 +56,11 @@ export function YearChange({
 	const [focusedId, setFocusedId] = useState<string | null>(null);
 
 	const rows = useMemo(
-		() => ranking.filter((row): row is Mover => row.change != null),
+		() =>
+			ranking.filter(
+				(row): row is Mover =>
+					row.change != null && row.stationId !== "foreign-station"
+			),
 		[ranking]
 	);
 	const clear = rows.filter(({ isClearChange }) => isClearChange);

@@ -33,6 +33,7 @@ const DASHES = { weekday: undefined, weekend: "4 4" };
 const MARGIN = { top: 16, right: 12, bottom: 32, left: 44 };
 /** Space above the highest peak, so its glow is not cut off. */
 const HEADROOM = 1.06;
+const LISTENER_TICKS = [50_000, 100_000, 150_000, 200_000];
 const HOUR_TICKS = ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"];
 const curve = d3Curve(curveCatmullRom.alpha(0.5));
 
@@ -81,7 +82,14 @@ function Leaders({
  * Radio listening through an average day, with weekdays and weekends behind. Rests on
  * the peak, and follows the pointer, a finger or the arrow keys.
  */
-export function ListeningDayChart({ slots }: { slots: ListeningSlot[] }) {
+export function ListeningDayChart({
+	slots,
+	note,
+}: {
+	slots: ListeningSlot[];
+	/** Where the figures differ from the report's. */
+	note?: string;
+}) {
 	const [dayType, setDayType] = useState<DayType>("week");
 	const [focused, setFocused] = useState<number | null>(null);
 
@@ -175,7 +183,9 @@ export function ListeningDayChart({ slots }: { slots: ListeningSlot[] }) {
 						axis: {
 							line: false,
 							ticks: {
-								values: [50_000, 100_000, 150_000, 200_000],
+								values: LISTENER_TICKS.filter(
+									(value) => value <= yMax
+								),
 								size: 0,
 								format: (value: number) => `${value / 1000}K`,
 							},
@@ -379,7 +389,7 @@ export function ListeningDayChart({ slots }: { slots: ListeningSlot[] }) {
 				</div>
 				<p className="text-muted-foreground mt-4 text-xs">
 					Adds up every station, so someone listening to two at once
-					counts twice.
+					counts twice. {note}
 				</p>
 			</CardContent>
 		</Card>

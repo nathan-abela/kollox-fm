@@ -9,10 +9,12 @@ import {
 	getSegmentShare,
 	getStationAudiences,
 	getStationSegments,
+	scaleStationAudiences,
 } from "@/lib/survey-edition";
+import { onlyProgrammes } from "@/lib/survey-tables";
 import { Survey } from "@/lib/types/survey";
 import { SurveyHalfHours, SurveyReport } from "@/lib/types/survey-report";
-import { formatNumber } from "@/lib/utils";
+import { cn, formatNumber } from "@/lib/utils";
 import { HoursChart } from "@/components/survey-results/audience/hours-chart";
 import { LeadingStations } from "@/components/survey-results/audience/leading-stations";
 import { StationAudienceChart } from "@/components/survey-results/audience/station-audience-chart";
@@ -37,15 +39,32 @@ import { SurveyTabs } from "@/components/survey-results/survey-tabs";
 /** One survey edition, read straight from the report's tables. */
 export function SurveyEdition({
 	survey,
-	report,
+	report: printed,
 	previous,
-	halfHours,
+	halfHours: printedHalfHours,
 }: {
 	survey: Survey;
 	report: SurveyReport;
-	previous: SurveyReport;
+	/** The survey before, if the two can be compared. */
+	previous?: SurveyReport;
 	halfHours: SurveyHalfHours;
 }) {
+	const { averageAudience, halfHours } = scaleStationAudiences(
+		printed.averageAudience,
+		printedHalfHours,
+		printed.stationAudienceScale
+	);
+	const report: SurveyReport = {
+		...printed,
+		averageAudience,
+		programmes: {
+			...printed.programmes,
+			rows: onlyProgrammes(printed.programmes.rows),
+		},
+	};
+	const audienceNote = report.stationAudienceScale
+		? `Audiences are ${report.stationAudienceScale.toFixed(1)} times what the report prints for each station, to match its total for all radio.`
+		: undefined;
 	const ranking = getRanking(report, previous);
 	const stationSegments = getStationSegments(report);
 	const audiences = getStationAudiences(report, halfHours);
@@ -83,6 +102,7 @@ export function SurveyEdition({
 							/>
 							<ListeningDayChart
 								slots={getListeningDay(halfHours)}
+								note={audienceNote}
 							/>
 							<div className="grid gap-6 lg:grid-cols-2">
 								<TopStationsChart
@@ -99,7 +119,7 @@ export function SurveyEdition({
 								<div className="grid min-w-0 lg:col-span-3">
 									<StationRanking
 										ranking={ranking}
-										previousYear={previous.id}
+										previousYear={previous?.id}
 										radioListeners={report.radioListeners}
 										pastFrequencies={report.pastFrequencies}
 									/>
@@ -112,18 +132,28 @@ export function SurveyEdition({
 								</div>
 							</div>
 							<div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
-								<div className="grid min-w-0 grid-cols-1 lg:col-span-3">
+								<div
+									className={cn(
+										"grid min-w-0 grid-cols-1",
+										previous
+											? "lg:col-span-3"
+											: "lg:col-span-5"
+									)}
+								>
 									<StationSegments
 										stations={stationSegments}
+										isFullWidth={!previous}
 									/>
 								</div>
-								<div className="grid min-w-0 grid-cols-1 lg:col-span-2">
-									<YearChange
-										ranking={ranking}
-										year={report.id}
-										previousYear={previous.id}
-									/>
-								</div>
+								{previous && (
+									<div className="grid min-w-0 grid-cols-1 lg:col-span-2">
+										<YearChange
+											ranking={ranking}
+											year={report.id}
+											previousYear={previous.id}
+										/>
+									</div>
+								)}
 							</div>
 						</>
 					),
@@ -133,6 +163,7 @@ export function SurveyEdition({
 								times={audiences.times}
 								dayNames={dayNames}
 								stations={audiences.stations}
+								note={audienceNote}
 							/>
 							<LeadingStations
 								runs={getLeadingRuns(halfHours)}

@@ -1,9 +1,9 @@
 "use client";
 
 import { ReactNode, useState } from "react";
-import { ChevronDown } from "lucide-react";
 
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
+import { AGE_BANDS } from "@/lib/survey-tables";
 import { Segment } from "@/lib/types/survey-report";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +16,7 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import { ChartReadout } from "@/components/survey-results/shared/chart-readout";
+import { ExpandButton } from "@/components/survey-results/shared/expand-button";
 import { StationLogo } from "@/components/survey-results/shared/station-logo";
 import { StationName } from "@/components/survey-results/shared/station-name";
 
@@ -35,6 +36,24 @@ export interface SegmentTableColumn {
 	/** Leaves a gap before the column, ex. between ages and genders. */
 	startsGroup?: boolean;
 }
+
+/** Everyone, then each age, then men and women. For a table the width of the page. */
+export const AGE_AND_GENDER_COLUMNS: SegmentTableColumn[] = [
+	{ id: "total", label: "All" },
+	...AGE_BANDS.map((band, index) => ({
+		id: band,
+		label: band,
+		startsGroup: index === 0,
+	})),
+	{ id: "male", label: "Men", startsGroup: true },
+	{ id: "female", label: "Women" },
+];
+
+/** Each age. For a table that shares its row with another card. */
+export const AGE_COLUMNS: SegmentTableColumn[] = AGE_BANDS.map((band) => ({
+	id: band,
+	label: band,
+}));
 
 interface CellPosition {
 	rowId: string;
@@ -214,20 +233,12 @@ export function SegmentTable({
 					</TableBody>
 				</Table>
 				{hiddenCount > 0 && (
-					<button
-						type="button"
-						aria-expanded={isExpanded}
-						onClick={() => setIsExpanded(!isExpanded)}
-						className="text-muted-foreground hover:text-foreground mt-4 flex cursor-pointer items-center gap-1.5 text-sm transition-colors"
-					>
-						{isExpanded ? "Show fewer" : `${hiddenCount} more`}
-						<ChevronDown
-							className={cn(
-								"h-4 w-4 transition-transform",
-								isExpanded && "rotate-180"
-							)}
-						/>
-					</button>
+					<ExpandButton
+						hiddenCount={hiddenCount}
+						isExpanded={isExpanded}
+						onToggle={() => setIsExpanded(!isExpanded)}
+						className="mt-4"
+					/>
 				)}
 			</CardContent>
 		</Card>

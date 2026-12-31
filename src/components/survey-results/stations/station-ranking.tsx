@@ -16,8 +16,11 @@ import {
 import { StationLogo } from "@/components/survey-results/shared/station-logo";
 import { StationName } from "@/components/survey-results/shared/station-name";
 
+const ROW = "grid items-center gap-2 sm:gap-3";
 const COLUMNS =
-	"grid grid-cols-[minmax(0,1fr)_5rem_3rem] items-center gap-2 sm:gap-3 sm:grid-cols-[1.25rem_minmax(0,1fr)_4rem_6rem_4rem]";
+	"grid-cols-[minmax(0,1fr)_5rem] sm:grid-cols-[1.25rem_minmax(0,1fr)_4rem_6rem]";
+const COLUMNS_WITH_PREVIOUS =
+	"grid-cols-[minmax(0,1fr)_5rem_3rem] sm:grid-cols-[1.25rem_minmax(0,1fr)_4rem_6rem_4rem]";
 
 type SortKey = "reachPct" | "previousPct";
 
@@ -29,7 +32,8 @@ export function StationRanking({
 	pastFrequencies,
 }: {
 	ranking: RankedStation[];
-	previousYear: string;
+	/** Missing when no earlier survey can be compared with this one. */
+	previousYear?: string;
 	/** Everyone who listens to radio, to turn a percentage into people. */
 	radioListeners: number;
 	pastFrequencies: SurveyReport["pastFrequencies"];
@@ -39,6 +43,7 @@ export function StationRanking({
 		isAscending: false,
 	});
 	const max = ranking[0].reachPct;
+	const rowClass = cn(ROW, previousYear ? COLUMNS_WITH_PREVIOUS : COLUMNS);
 	const rows = ranking
 		.map((row, index) => ({
 			...row,
@@ -89,7 +94,7 @@ export function StationRanking({
 			<CardContent>
 				<div
 					className={cn(
-						COLUMNS,
+						rowClass,
 						"text-muted-foreground border-b pb-2 text-xs"
 					)}
 				>
@@ -99,7 +104,8 @@ export function StationRanking({
 					<div className="col-start-2 flex justify-end sm:col-start-4">
 						{renderSort("reachPct", "Of listeners")}
 					</div>
-					{renderSort("previousPct", `In ${previousYear}`)}
+					{previousYear &&
+						renderSort("previousPct", `In ${previousYear}`)}
 				</div>
 				<RankedRows>
 					{rows.map((row) => {
@@ -122,7 +128,7 @@ export function StationRanking({
 						return (
 							<RankedRow
 								key={row.stationId}
-								className={cn(COLUMNS, "py-2 text-sm")}
+								className={cn(rowClass, "py-2 text-sm")}
 							>
 								<span className="text-muted-foreground hidden text-xs tabular-nums sm:block">
 									{row.rank}
@@ -169,19 +175,22 @@ export function StationRanking({
 									)}
 									{row.reachPct.toFixed(1)}%
 								</span>
-								<span className="text-muted-foreground text-right text-xs tabular-nums">
-									{row.previousPct == null
-										? "-"
-										: `${row.previousPct.toFixed(1)}%`}
-								</span>
+								{previousYear && (
+									<span className="text-muted-foreground text-right text-xs tabular-nums">
+										{row.previousPct == null
+											? "-"
+											: `${row.previousPct.toFixed(1)}%`}
+									</span>
+								)}
 							</RankedRow>
 						);
 					})}
 				</RankedRows>
 				<p className="text-muted-foreground mt-4 text-xs">
 					Everyone who named the station among up to three from the
-					day before. An arrow marks a change since {previousYear}{" "}
-					larger than the margin of error.
+					day before.
+					{previousYear &&
+						` An arrow marks a change since ${previousYear} larger than the margin of error.`}
 				</p>
 			</CardContent>
 		</Card>

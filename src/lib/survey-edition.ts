@@ -2,6 +2,7 @@ import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
 import { getDayTimes } from "@/lib/listening-day";
 import { AGE_BANDS, SEGMENTS, WEEKDAYS, unscale } from "@/lib/survey-tables";
 import {
+	Cell,
 	HoursBand,
 	Segment,
 	SurveyHalfHours,
@@ -91,18 +92,19 @@ function getReach(
 		});
 }
 
-/** Every station in an edition, most heard first, against the edition before. */
+/** Every station in an edition, most heard first, against the edition before if there is one to compare with. */
 export function getRanking(
 	report: SurveyReport,
-	previous: SurveyReport
+	previous?: SurveyReport
 ): RankedStation[] {
 	const size = unscale(report.reach.base?.[0] ?? 0, report.countScale);
 	const previousSize = unscale(
-		previous.reach.base?.[0] ?? 0,
-		previous.countScale
+		previous?.reach.base?.[0] ?? 0,
+		previous?.countScale
 	);
 	const before = new Map(
-		getReach(previous, 0).map((row) => [row.stationId, row.proportion])
+		previous &&
+			getReach(previous, 0).map((row) => [row.stationId, row.proportion])
 	);
 
 	return getReach(report, 0)
@@ -153,7 +155,10 @@ export function getReachByAge(
 		AGE_BANDS.map((band) => [
 			band,
 			getReach(report, report.reach.columns.indexOf(band))
-				.filter(({ stationId }) => stationId !== "foreign-station")
+				.filter(
+					({ stationId, respondents }) =>
+						stationId !== "foreign-station" && respondents > 0
+				)
 				.sort((a, b) => b.respondents - a.respondents)
 				.map(({ stationId, proportion }) => ({
 					stationId,
@@ -163,17 +168,19 @@ export function getReachByAge(
 	) as Record<AgeBand, AgeReach[]>;
 }
 
-/** Percent of each age and gender in one row of a table. */
+/** Percent of each age and gender in one row of a table. `scale` is the report's `countScale`. */
 export function getSegmentShare<Row extends string>(
 	{ rows, base = [], columns }: SurveyTable<Row, Segment>,
-	row: Row
+	row: Row,
+	scale?: number
 ): SegmentShare {
 	const cells: readonly (number | null)[] | undefined = rows[row];
 	return Object.fromEntries(
 		SEGMENTS.map((segment) => {
 			const column = columns.indexOf(segment);
-			const size = base[column] ?? 0;
-			return [segment, size ? ((cells?.[column] ?? 0) / size) * 100 : 0];
+			const size = unscale(base[column] ?? 0, scale);
+			const count = unscale(cells?.[column] ?? 0, scale);
+			return [segment, size ? (count / size) * 100 : 0];
 		})
 	) as SegmentShare;
 }
@@ -183,8 +190,12 @@ export function getListeningShare(
 	listeners: SurveyReport["listeners"]
 ): SegmentShare {
 	const none = getSegmentShare(listeners, "none");
+	const refused = getSegmentShare(listeners, "refused");
 	return Object.fromEntries(
-		SEGMENTS.map((segment) => [segment, 100 - none[segment]])
+		SEGMENTS.map((segment) => [
+			segment,
+			100 - none[segment] - refused[segment],
+		])
 	) as SegmentShare;
 }
 
@@ -196,7 +207,7 @@ export function getStationSegments(
 		.sort((a, b) => b.respondents - a.respondents)
 		.map(({ stationId }) => ({
 			stationId,
-			share: getSegmentShare(report.reach, stationId),
+			share: getSegmentShare(report.reach, stationId, report.countScale),
 		}));
 }
 
@@ -241,9 +252,49 @@ const DAYS_IN_VIEW: Record<DayView, readonly Weekday[]> = {
 	sat: ["sat"],
 };
 
+function scaleRows<Row extends string, Column extends string>(
+	table: SurveyTable<Row, Column>,
+	scale: number
+): SurveyTable<Row, Column> {
+	return {
+		...table,
+		rows: Object.fromEntries(
+			Object.entries<readonly Cell[] | undefined>(table.rows).map(
+				([row, cells]) => [
+					row,
+					cells?.map((cell) => (cell == null ? null : cell * scale)),
+				]
+			)
+		) as SurveyTable<Row, Column>["rows"],
+	};
+}
+
+/** Applies the report's `stationAudienceScale` to every station audience. */
+export function scaleStationAudiences(
+	averageAudience: SurveyReport["averageAudience"],
+	halfHours: SurveyHalfHours,
+	scale = 1
+): Pick<SurveyReport, "averageAudience"> & { halfHours: SurveyHalfHours } {
+	return {
+		averageAudience: scaleRows(averageAudience, scale),
+		halfHours: {
+			...halfHours,
+			days: Object.fromEntries(
+				WEEKDAYS.map((day) => [
+					day,
+					scaleRows(halfHours.days[day], scale),
+				])
+			) as SurveyHalfHours["days"],
+		},
+	};
+}
+
 /** Every station's audience over the week and through each day, largest first. */
 export function getStationAudiences(
-	{ averageAudience, weeklyShare }: SurveyReport,
+	{
+		averageAudience,
+		weeklyShare,
+	}: Pick<SurveyReport, "averageAudience" | "weeklyShare">,
 	halfHours: SurveyHalfHours
 ): { times: string[]; stations: StationAudience[] } {
 	const times = getDayTimes(halfHours);

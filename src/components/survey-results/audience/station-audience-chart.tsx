@@ -53,11 +53,14 @@ export function StationAudienceChart({
 	times,
 	dayNames,
 	stations,
+	note,
 }: {
 	times: string[];
 	/** Ex. "Monday 15 September". */
 	dayNames: Record<Weekday, string>;
 	stations: StationAudience[];
+	/** Where the figures differ from the report's. */
+	note?: string;
 }) {
 	const isPhone = useIsPhone();
 	const [isWeek, setIsWeek] = useState(false);
@@ -405,6 +408,7 @@ export function StationAudienceChart({
 				<StationList
 					rows={rows}
 					heading={heading}
+					note={note}
 					isFull={isFull}
 					onToggle={toggle}
 					onHover={setHoveredId}

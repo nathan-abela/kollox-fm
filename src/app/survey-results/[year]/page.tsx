@@ -3,10 +3,13 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { getAllSurveys, getSurveyById } from "@/lib/data/surveys";
+import { report2021 } from "@/lib/data/surveys/2021";
 import { report2022 } from "@/lib/data/surveys/2022";
 import { report2023 } from "@/lib/data/surveys/2023";
 import { report2024 } from "@/lib/data/surveys/2024";
 import { report2025 } from "@/lib/data/surveys/2025";
+import { halfHours2021 } from "@/lib/data/surveys/half-hours/2021";
+import { halfHours2022 } from "@/lib/data/surveys/half-hours/2022";
 import { halfHours2023 } from "@/lib/data/surveys/half-hours/2023";
 import { halfHours2024 } from "@/lib/data/surveys/half-hours/2024";
 import { halfHours2025 } from "@/lib/data/surveys/half-hours/2025";
@@ -17,13 +20,22 @@ import { SurveyEdition } from "@/components/survey-results/survey-edition";
 
 interface Edition {
 	report: SurveyReport;
-	/** The survey before, which changes are measured against. */
-	previous: SurveyReport;
+	/** The survey before, if the two can be compared. Reports up to 2020 measure stations differently. */
+	previous?: SurveyReport;
 	halfHours: SurveyHalfHours;
 }
 
 /** The surveys on the new page. The others keep the old one until they are migrated. */
 const EDITIONS: Partial<Record<string, Edition>> = {
+	"2021": {
+		report: report2021,
+		halfHours: halfHours2021,
+	},
+	"2022": {
+		report: report2022,
+		previous: report2021,
+		halfHours: halfHours2022,
+	},
 	"2023": {
 		report: report2023,
 		previous: report2022,

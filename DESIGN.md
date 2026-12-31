@@ -171,7 +171,7 @@ The home hero, the station name and the 404 heading are deliberate variants of t
 
 ## Survey pages
 
-The redesign covers 2023 to 2025 so far. `src/components/survey-results/old/*` draws every other year and goes away once they move over, so only swap classes and tokens there. Do not change its layout or charts.
+The redesign covers 2021 to 2025 so far. `src/components/survey-results/old/*` draws every other year and goes away once they move over, so only swap classes and tokens there. Do not change its layout or charts.
 
 ## Checks
 

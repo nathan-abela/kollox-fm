@@ -1,3 +1,4 @@
+import { onlyProgrammes } from "@/lib/survey-tables";
 import { SurveyReport } from "@/lib/types/survey-report";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,10 +14,8 @@ export function OnDemand({
 }: {
 	onDemand: NonNullable<SurveyReport["onDemand"]>;
 }) {
-	const named = programmes.rows.reduce(
-		(sum, { cells }) => sum + (cells[0] ?? 0),
-		0
-	);
+	const rows = onlyProgrammes(programmes.rows);
+	const named = rows.reduce((sum, { cells }) => sum + (cells[0] ?? 0), 0);
 
 	return (
 		<Card data-slot="on-demand">
@@ -34,7 +33,7 @@ export function OnDemand({
 			</CardHeader>
 			<CardContent>
 				<RankedRows className="gap-x-12 md:columns-2 [&>li]:break-inside-avoid">
-					{programmes.rows.map(({ name, stationId, cells }) => (
+					{rows.map(({ name, stationId, cells }) => (
 						<RankedRow
 							key={name}
 							className="flex items-center gap-3 py-1.5 text-sm"

@@ -2,24 +2,14 @@
 
 import { getSurveyStation } from "@/lib/data/surveys/survey-stations";
 import { SegmentShare, describeSegment } from "@/lib/survey-edition";
-import { AGE_BANDS, SEGMENTS } from "@/lib/survey-tables";
+import { SEGMENTS } from "@/lib/survey-tables";
 import { SurveyReport } from "@/lib/types/survey-report";
 import {
+	AGE_AND_GENDER_COLUMNS,
 	SegmentTable,
-	SegmentTableColumn,
 } from "@/components/survey-results/shared/segment-table";
 
 const VISIBLE_COUNT = 10;
-const COLUMNS: SegmentTableColumn[] = [
-	{ id: "total", label: "All" },
-	...AGE_BANDS.map((band, index) => ({
-		id: band,
-		label: band,
-		startsGroup: index === 0,
-	})),
-	{ id: "male", label: "Men", startsGroup: true },
-	{ id: "female", label: "Women" },
-];
 
 /** The share of each age group and gender that named each programme its favourite. */
 export function ProgrammeSegments({
@@ -51,7 +41,7 @@ export function ProgrammeSegments({
 		<SegmentTable
 			title="Every programme by age and gender"
 			rowHeading="Programme"
-			columns={COLUMNS}
+			columns={AGE_AND_GENDER_COLUMNS}
 			rows={rows}
 			visibleCount={VISIBLE_COUNT}
 			describeCell={({ label }, segment) => (

@@ -4,7 +4,7 @@ import {
 	SurveyStationId,
 	getSurveyStation,
 } from "@/lib/data/surveys/survey-stations";
-import { WEEKDAYS, unscale } from "@/lib/survey-tables";
+import { WEEKDAYS, onlyProgrammes, unscale } from "@/lib/survey-tables";
 import {
 	AgeDemographics,
 	DabOwnership,
@@ -60,11 +60,6 @@ const NO_ANSWERS: readonly string[] = [
  * The programme row for people without a favourite.
  */
 const NO_PREFERENCE = "No preferred programme";
-
-/**
- * Answers the reports list among the programmes that name none.
- */
-const NOT_PROGRAMMES = ["More than one preferred programme", "Other"];
 
 /**
  * A share of the people asked, in percent to one decimal.
@@ -244,7 +239,7 @@ function toProgrammes({
 	const { base, noPreference, rows } = programmes;
 	return [
 		{ name: NO_PREFERENCE, stationId: null, cells: noPreference },
-		...rows.filter(({ name }) => !NOT_PROGRAMMES.includes(name)),
+		...onlyProgrammes(rows),
 	].map(({ name, stationId, cells }) => ({
 		id: toProgrammeId(name, stationId),
 		name,
