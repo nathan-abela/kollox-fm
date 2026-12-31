@@ -70,8 +70,14 @@ const SURVEY_ONLY_STATIONS: Partial<Record<SurveyStationId, SurveyStation>> = {
 	"radju-hompesh": { label: "Radju Hompesh" },
 	"radju-katidral": { label: "Radju Katidral" },
 	"radju-lehen-il-qala": { label: "Radju Lehen il-Qala" },
-	"radju-margerita": { label: "Radju Margerita" },
-	"radju-prekursur": { label: "Radju Prekursur" },
+	"radju-margerita": {
+		label: "Radju Margerita",
+		image: `${basePath}/images/stations/radju_margerita.jpg`,
+	},
+	"radju-prekursur": {
+		label: "Radju Prekursur",
+		image: `${basePath}/images/stations/radju_prekursur.jpg`,
+	},
 	"radju-sokkors": { label: "Radju Sokkors" },
 	"xfm-malta": {
 		label: "XFM Malta",
