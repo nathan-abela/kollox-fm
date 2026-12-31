@@ -30,8 +30,8 @@ export function WaysOfListening({
 					How people listen
 				</CardTitle>
 			</CardHeader>
-			<CardContent>
-				<RankedRows>
+			<CardContent className="flex flex-1 flex-col">
+				<RankedRows className="flex flex-1 flex-col justify-between">
 					{rows.map(({ method, count, pct }) => (
 						<RankedRow key={method} className="py-2 text-sm">
 							<div className="flex justify-between gap-3">
@@ -48,7 +48,7 @@ export function WaysOfListening({
 							<RankedBar
 								value={pct}
 								max={100}
-								className="mt-1.5"
+								className="mt-1.5 lg:h-6"
 							/>
 						</RankedRow>
 					))}

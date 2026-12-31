@@ -101,6 +101,7 @@ export function SurveyEdition({
 										ranking={ranking}
 										previousYear={previous.id}
 										radioListeners={report.radioListeners}
+										pastFrequencies={report.pastFrequencies}
 									/>
 								</div>
 								<div className="grid min-w-0 gap-6 lg:col-span-2 lg:grid-rows-[auto_1fr]">
@@ -155,15 +156,8 @@ export function SurveyEdition({
 					),
 					reception: (
 						<>
-							<div className="grid items-start gap-6 lg:grid-cols-2">
-								<div className="grid min-w-0 gap-6">
-									<WaysOfListening
-										reception={report.reception}
-									/>
-									{report.onDemand && (
-										<OnDemand onDemand={report.onDemand} />
-									)}
-								</div>
+							<div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+								<WaysOfListening reception={report.reception} />
 								<ReceptionChart
 									shares={{
 										"radio-set": getSegmentShare(
@@ -185,6 +179,9 @@ export function SurveyEdition({
 									}}
 								/>
 							</div>
+							{report.onDemand && (
+								<OnDemand onDemand={report.onDemand} />
+							)}
 							{report.dabStations && (
 								<DabStations dabStations={report.dabStations} />
 							)}

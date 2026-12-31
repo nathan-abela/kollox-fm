@@ -1,6 +1,10 @@
 import { SurveyReport } from "@/lib/types/survey-report";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+	RankedRow,
+	RankedRows,
+} from "@/components/survey-results/shared/ranked-row";
 import { StationLogo } from "@/components/survey-results/shared/station-logo";
 
 /** Programmes played after they aired. Too few people for a chart. */
@@ -29,25 +33,23 @@ export function OnDemand({
 				</p>
 			</CardHeader>
 			<CardContent>
-				<ul className="grid gap-3">
+				<RankedRows className="gap-x-12 md:columns-2 [&>li]:break-inside-avoid">
 					{programmes.rows.map(({ name, stationId, cells }) => (
-						<li
+						<RankedRow
 							key={name}
-							className="flex items-center gap-3 text-sm"
+							className="flex items-center gap-3 py-1.5 text-sm"
 						>
-							{stationId && (
-								<StationLogo
-									stationId={stationId}
-									className="size-8"
-								/>
-							)}
+							<StationLogo
+								stationId={stationId}
+								className="size-8"
+							/>
 							<span className="min-w-0 flex-1">{name}</span>
 							<span className="font-medium tabular-nums">
 								{cells[0]}
 							</span>
-						</li>
+						</RankedRow>
 					))}
-				</ul>
+				</RankedRows>
 			</CardContent>
 		</Card>
 	);

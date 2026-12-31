@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartReadout } from "@/components/survey-results/shared/chart-readout";
 
-const UP = "var(--chart-6)";
-const DOWN = "var(--chart-8)";
+const UP = "var(--increase)";
+const DOWN = "var(--decrease)";
 const HEIGHT = 520;
 const MARGIN = { top: 16, right: 112, bottom: 28, left: 44 };
 const PLOT_HEIGHT = HEIGHT - MARGIN.top - MARGIN.bottom;

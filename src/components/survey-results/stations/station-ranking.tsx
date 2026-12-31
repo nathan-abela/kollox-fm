@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, ChevronDown, ChevronUp } from "lucide-react";
 
 import { getSurveyStation } from "@/lib/data/surveys/survey-stations";
 import { RankedStation } from "@/lib/survey-edition";
+import { SurveyReport } from "@/lib/types/survey-report";
 import { cn, formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -25,11 +26,13 @@ export function StationRanking({
 	ranking,
 	previousYear,
 	radioListeners,
+	pastFrequencies,
 }: {
 	ranking: RankedStation[];
 	previousYear: string;
 	/** Everyone who listens to radio, to turn a percentage into people. */
 	radioListeners: number;
+	pastFrequencies: SurveyReport["pastFrequencies"];
 }) {
 	const [sort, setSort] = useState<{ key: SortKey; isAscending: boolean }>({
 		key: "reachPct",
@@ -108,7 +111,10 @@ export function StationRanking({
 								(row.reachPct * radioListeners) / 10000
 							) * 100
 						);
-						const details = [fmFrequency, location]
+						const details = [
+							pastFrequencies?.[row.stationId] ?? fmFrequency,
+							location,
+						]
 							.filter(Boolean)
 							.join(", ");
 						const isUp = (row.change ?? 0) > 0;
@@ -154,10 +160,10 @@ export function StationRanking({
 										<ChangeIcon
 											aria-label={`${isUp ? "Up" : "Down"} since ${previousYear}`}
 											className={cn(
-												"size-3",
+												"size-3.5",
 												isUp
-													? "text-chart-6"
-													: "text-chart-8"
+													? "text-increase"
+													: "text-decrease"
 											)}
 										/>
 									)}
@@ -165,7 +171,7 @@ export function StationRanking({
 								</span>
 								<span className="text-muted-foreground text-right text-xs tabular-nums">
 									{row.previousPct == null
-										? "New"
+										? "-"
 										: `${row.previousPct.toFixed(1)}%`}
 								</span>
 							</RankedRow>

@@ -1,6 +1,6 @@
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
 import { getDayTimes } from "@/lib/listening-day";
-import { AGE_BANDS, SEGMENTS, WEEKDAYS } from "@/lib/survey-tables";
+import { AGE_BANDS, SEGMENTS, WEEKDAYS, unscale } from "@/lib/survey-tables";
 import {
 	HoursBand,
 	Segment,
@@ -77,26 +77,30 @@ function getReach(
 	report: SurveyReport,
 	column: number
 ): { stationId: SurveyStationId; respondents: number; proportion: number }[] {
-	const base = report.reach.base?.[column] ?? 0;
-	return Object.entries(report.reach.rows)
+	const { reach, countScale } = report;
+	const base = unscale(reach.base?.[column] ?? 0, countScale);
+	return Object.entries(reach.rows)
 		.filter(([id]) => !NOT_STATIONS.has(id))
-		.map(([id, cells]) => ({
-			stationId: id as SurveyStationId,
-			respondents: cells[column] ?? 0,
-			proportion: base > 0 ? (cells[column] ?? 0) / base : 0,
-		}));
+		.map(([id, cells]) => {
+			const respondents = unscale(cells[column] ?? 0, countScale);
+			return {
+				stationId: id as SurveyStationId,
+				respondents,
+				proportion: base > 0 ? respondents / base : 0,
+			};
+		});
 }
 
-/**
- * Every station in an edition, most heard first, against the edition before.
- * Counts are used as printed, so it does not suit 2022, whose counts are scaled up.
- */
+/** Every station in an edition, most heard first, against the edition before. */
 export function getRanking(
 	report: SurveyReport,
 	previous: SurveyReport
 ): RankedStation[] {
-	const size = report.reach.base?.[0] ?? 0;
-	const previousSize = previous.reach.base?.[0] ?? 0;
+	const size = unscale(report.reach.base?.[0] ?? 0, report.countScale);
+	const previousSize = unscale(
+		previous.reach.base?.[0] ?? 0,
+		previous.countScale
+	);
 	const before = new Map(
 		getReach(previous, 0).map((row) => [row.stationId, row.proportion])
 	);

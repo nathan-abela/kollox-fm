@@ -3,6 +3,10 @@ import { AGE_BANDS, SEGMENTS } from "@/lib/survey-tables";
 import { SurveyReport } from "@/lib/types/survey-report";
 import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+	RankedRow,
+	RankedRows,
+} from "@/components/survey-results/shared/ranked-row";
 import { StationLogo } from "@/components/survey-results/shared/station-logo";
 
 const TOP_COUNT = 3;
@@ -56,25 +60,23 @@ export function FavouritesByGroup({
 										<h3 className="text-muted-foreground text-xs font-medium">
 											{label}
 										</h3>
-										<ol className="mt-3 grid grid-cols-1 gap-3">
+										<RankedRows className="mt-3 grid grid-cols-1 gap-3">
 											{top.map(
 												({
 													name,
 													stationId,
 													cells,
 												}) => (
-													<li
+													<RankedRow
 														key={`${name}-${stationId}`}
 														className="flex items-center gap-3 text-sm"
 													>
-														{stationId && (
-															<StationLogo
-																stationId={
-																	stationId
-																}
-																className="size-8"
-															/>
-														)}
+														<StationLogo
+															stationId={
+																stationId
+															}
+															className="size-8"
+														/>
 														<div className="min-w-0 flex-1">
 															<p
 																className="line-clamp-2 font-medium"
@@ -102,10 +104,10 @@ export function FavouritesByGroup({
 															).toFixed(1)}
 															%
 														</span>
-													</li>
+													</RankedRow>
 												)
 											)}
-										</ol>
+										</RankedRows>
 									</li>
 								);
 							})}

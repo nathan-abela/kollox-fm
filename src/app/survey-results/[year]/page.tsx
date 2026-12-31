@@ -3,12 +3,43 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { getAllSurveys, getSurveyById } from "@/lib/data/surveys";
+import { report2022 } from "@/lib/data/surveys/2022";
+import { report2023 } from "@/lib/data/surveys/2023";
 import { report2024 } from "@/lib/data/surveys/2024";
 import { report2025 } from "@/lib/data/surveys/2025";
+import { halfHours2023 } from "@/lib/data/surveys/half-hours/2023";
+import { halfHours2024 } from "@/lib/data/surveys/half-hours/2024";
 import { halfHours2025 } from "@/lib/data/surveys/half-hours/2025";
+import { SurveyHalfHours, SurveyReport } from "@/lib/types/survey-report";
 import { Button } from "@/components/ui/button";
 import SurveyResults from "@/components/survey-results/old/survey-results";
 import { SurveyEdition } from "@/components/survey-results/survey-edition";
+
+interface Edition {
+	report: SurveyReport;
+	/** The survey before, which changes are measured against. */
+	previous: SurveyReport;
+	halfHours: SurveyHalfHours;
+}
+
+/** The surveys on the new page. The others keep the old one until they are migrated. */
+const EDITIONS: Partial<Record<string, Edition>> = {
+	"2023": {
+		report: report2023,
+		previous: report2022,
+		halfHours: halfHours2023,
+	},
+	"2024": {
+		report: report2024,
+		previous: report2023,
+		halfHours: halfHours2024,
+	},
+	"2025": {
+		report: report2025,
+		previous: report2024,
+		halfHours: halfHours2025,
+	},
+};
 
 type SurveyPageProps = { params: Promise<{ year: string }> };
 
@@ -40,6 +71,7 @@ export default async function SurveyPage({ params }: SurveyPageProps) {
 		);
 	}
 
+	const edition = EDITIONS[year];
 	const surveys = getAllSurveys();
 	const index = surveys.findIndex((s) => s.meta.id === year);
 	const prev = index < surveys.length - 1 ? surveys[index + 1] : null;
@@ -47,13 +79,8 @@ export default async function SurveyPage({ params }: SurveyPageProps) {
 
 	return (
 		<div>
-			{year === report2025.id ? (
-				<SurveyEdition
-					survey={survey}
-					report={report2025}
-					previous={report2024}
-					halfHours={halfHours2025}
-				/>
+			{edition ? (
+				<SurveyEdition survey={survey} {...edition} />
 			) : (
 				<SurveyResults survey={survey} />
 			)}
