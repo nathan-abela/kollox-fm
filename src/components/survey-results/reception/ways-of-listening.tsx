@@ -1,27 +1,46 @@
+"use client";
+
+import { useMemo, useState } from "react";
+
 import { ReceptionMethod, SurveyReport } from "@/lib/types/survey-report";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { RECEPTION_LABELS } from "@/components/survey-results/reception/reception-labels";
 import {
-	RankedBar,
-	RankedRow,
-	RankedRows,
-} from "@/components/survey-results/shared/ranked-row";
+	RECEPTION_ANSWERS,
+	RECEPTION_LABELS,
+} from "@/components/survey-results/reception/reception-labels";
+import { ChartReadout } from "@/components/survey-results/shared/chart-readout";
+import { ColumnChart } from "@/components/survey-results/shared/column-chart";
 
-/** How people listen. Someone can use several, so the bars never add to 100%. */
+const SERIES = [{ label: "Listeners", color: "var(--chart-6)" }];
+
+const formatPercent = (value: number): string => `${value.toFixed(1)}%`;
+
+/** How people listen. Someone can use several, so the columns never add to 100%. */
 export function WaysOfListening({
 	reception,
 }: {
 	reception: SurveyReport["reception"];
 }) {
+	const [focusedMethod, setFocusedMethod] = useState<string | null>(null);
+
 	const size = reception.base?.[0] ?? 0;
-	const rows = (Object.keys(RECEPTION_LABELS) as ReceptionMethod[])
-		.map((method) => ({
-			method,
-			count: reception.rows[method]?.[0] ?? 0,
-			pct: ((reception.rows[method]?.[0] ?? 0) / size) * 100,
-		}))
-		.sort((a, b) => b.pct - a.pct);
+	const ways = useMemo(
+		() =>
+			(Object.keys(RECEPTION_LABELS) as ReceptionMethod[])
+				.map((method) => {
+					const count = reception.rows[method]?.[0] ?? 0;
+					return {
+						key: method,
+						label: RECEPTION_LABELS[method],
+						count,
+						values: [(count / size) * 100],
+					};
+				})
+				.sort((a, b) => b.count - a.count),
+		[reception, size]
+	);
+	const shown = ways.find(({ key }) => key === focusedMethod) ?? ways[0];
 
 	return (
 		<Card data-slot="ways-of-listening">
@@ -29,33 +48,24 @@ export function WaysOfListening({
 				<CardTitle className="text-lg font-semibold">
 					How people listen
 				</CardTitle>
+				<ChartReadout value={formatPercent(shown.values[0])}>
+					of listeners {RECEPTION_ANSWERS[shown.key]},{" "}
+					{formatNumber(shown.count)} of the {formatNumber(size)}{" "}
+					asked
+				</ChartReadout>
 			</CardHeader>
-			<CardContent className="flex flex-1 flex-col">
-				<RankedRows className="flex flex-1 flex-col justify-between">
-					{rows.map(({ method, count, pct }) => (
-						<RankedRow key={method} className="py-2 text-sm">
-							<div className="flex justify-between gap-3">
-								<span className="font-medium">
-									{RECEPTION_LABELS[method]}
-								</span>
-								<span className="font-medium tabular-nums">
-									<span className="text-muted-foreground mr-3 text-xs font-normal">
-										{formatNumber(count)} people
-									</span>
-									{pct.toFixed(1)}%
-								</span>
-							</div>
-							<RankedBar
-								value={pct}
-								max={100}
-								className="mt-1.5 lg:h-6"
-							/>
-						</RankedRow>
-					))}
-				</RankedRows>
-				<p className="text-muted-foreground mt-3 text-xs">
-					Of {formatNumber(size)} listeners asked. People could pick
-					more than one.
+			<CardContent className="flex flex-1 flex-col justify-between">
+				<ColumnChart
+					columns={ways}
+					series={SERIES}
+					max={100}
+					ariaLabel={`Ways of listening. ${ways.map(({ label, values }) => `${label} ${formatPercent(values[0])}`).join(", ")}.`}
+					format={formatPercent}
+					height={320}
+					onFocus={setFocusedMethod}
+				/>
+				<p className="text-muted-foreground mt-4 text-xs">
+					People could pick more than one.
 				</p>
 			</CardContent>
 		</Card>
