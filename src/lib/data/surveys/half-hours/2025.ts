@@ -1,6 +1,7 @@
 import { AGE_BANDS, table } from "@/lib/survey-tables";
 import { SurveyHalfHours } from "@/lib/types/survey-report";
 
+/** Half-hour audiences from the September 2025 survey. */
 // prettier-ignore
 export const halfHours2025: SurveyHalfHours = {
 	week: table({

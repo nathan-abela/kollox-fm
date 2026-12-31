@@ -368,6 +368,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radju-malta",
 		name: "Radju Malta",
+		network: "Radju Malta",
 		fmFrequency: "93.7",
 		streamUrl: "https://s38.myradiostream.com:6982/listen.mp3",
 		image: `${basePath}/images/stations/radju_malta.jpg`,
@@ -390,6 +391,7 @@ export const stations: RadioStation[] = [
 	{
 		id: "radju-malta-2",
 		name: "Radju Malta 2",
+		network: "Radju Malta",
 		fmFrequency: "105.9",
 		streamUrl: "https://s11.myradiostream.com:4954/listen.mp3",
 		image: `${basePath}/images/stations/radju_malta_2.jpg`,
@@ -587,6 +589,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_groove_malta.jpg`,
 		website: "https://www.facebook.com/p/Radio-GrooveMalta-61584764137642",
 		location: "Luqa",
+		description:
+			"Radio Groove Malta is a community station playing groove music and classic hits from the 60s, 70s and 80s, broadcasting on 89.2 FM and online.",
 		genres: ["Pop", "Dance", "Oldies"],
 		popularity: 24,
 		metadata: {

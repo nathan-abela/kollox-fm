@@ -1,16 +1,14 @@
 import { AgeDemographics } from "@/lib/types/survey";
 
-/** First edition in the current report format, which changed the share basis and the age brackets */
-const FIRST_CURRENT_FORMAT_YEAR = 2021;
+/** The 2021 report changed what shares are worked out from, and the age brackets. */
+const YEAR_FORMAT_CHANGED = 2021;
 
 /**
  * Whether an edition's most-followed figures are a share of radio listeners.
  * Before 2021 they are a share of all stations named, so the two don't compare.
- * @param {string} surveyId - The survey's id, ex. "2024".
- * @returns {boolean} True from the 2021 edition on.
  */
 export function isShareOfListeners(surveyId: string): boolean {
-	return Number(surveyId) >= FIRST_CURRENT_FORMAT_YEAR;
+	return Number(surveyId) >= YEAR_FORMAT_CHANGED;
 }
 
 interface AgeBracket {
@@ -44,12 +42,10 @@ const AGE_BRACKETS_2017: AgeBracket[] = [
 /**
  * The age brackets an edition's report uses. Reports before 2021 have wider
  * brackets, stored under the key of the bracket's first ten years.
- * @param {string} surveyId - The survey's id, ex. "2024".
- * @returns {AgeBracket[]} Brackets in age order, youngest first.
  */
 export function getAgeBrackets(surveyId: string): AgeBracket[] {
 	if (surveyId === "2017") return AGE_BRACKETS_2017;
-	return Number(surveyId) < FIRST_CURRENT_FORMAT_YEAR
+	return Number(surveyId) < YEAR_FORMAT_CHANGED
 		? WIDE_AGE_BRACKETS
 		: AGE_BRACKETS;
 }

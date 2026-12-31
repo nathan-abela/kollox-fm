@@ -1,12 +1,12 @@
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
-import { EARLIER_SEGMENTS, table } from "@/lib/survey-tables";
-import { EarlierSurveyReport } from "@/lib/types/earlier-survey-report";
+import { SEGMENTS_WITH_DISTRICTS, table } from "@/lib/survey-tables";
 import { SurveyTable, Weekday } from "@/lib/types/survey-report";
+import { SurveyReportWithDistricts } from "@/lib/types/survey-report-with-districts";
 
 // prettier-ignore
-const LISTENERS: EarlierSurveyReport["listeners"] = table({
+const LISTENERS: SurveyReportWithDistricts["listeners"] = table({
 	source: "p. 3",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [387270, 193116, 194154, 50777, 50504, 114618, 110611, 60760, 72387, 114282, 59519, 53347, 58894, 28841],
 	rows: {
 		"yes": [191109,  92800, 98308, 15897, 27857, 59794, 56254, 31306, 34819, 54925, 31453, 29511, 29555, 10846],
@@ -15,9 +15,9 @@ const LISTENERS: EarlierSurveyReport["listeners"] = table({
 });
 
 // prettier-ignore
-const REACH: EarlierSurveyReport["reach"] = table({
+const REACH: SurveyReportWithDistricts["reach"] = table({
 	source: "p. 4, totals from the chart",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	rows: {
 		"bay-fm":            [24.92, 24.3, 25.5, 77.3, 42.7, 35.1,  3.9,  0.9, 14.7, 27.1, 34.7, 23.0, 22.5, 27.6],
 		"one-radio":         [14.89, 17.2, 12.7, null,  3.6,  8.2, 25.2, 26.7, 26.3, 15.0, 19.5,  8.1,  5.7,  7.5],
@@ -74,7 +74,7 @@ const PEAK_PERCENT: SurveyTable<Weekday, SurveyStationId> = table({
 const STATIONS = ["radju-malta", "radju-malta-2", "magic-malta", "one-radio", "net-fm", "bay-fm", "calypso-radio", "rtk-103", "smash-radio", "radju-marija", "campus-fm", "vibe-fm", "xfm-malta", "bkr-radio", "community-station", "foreign-station", "other-station"] as const;
 
 // prettier-ignore
-const DAY_PARTS: EarlierSurveyReport["dayParts"] = {
+const DAY_PARTS: SurveyReportWithDistricts["dayParts"] = {
 	sun: table({
 		source: "p. 10",
 		columns: STATIONS,
@@ -168,8 +168,8 @@ const DAY_PARTS: EarlierSurveyReport["dayParts"] = {
 	}),
 };
 
-/** {@link EarlierSurveyReport} of the October 2015 survey. */
-export const report2015: EarlierSurveyReport = {
+/** The Broadcasting Authority survey of October 2015. */
+export const report2015: SurveyReportWithDistricts = {
 	id: "2015",
 	title: "Audience Survey - October 2015",
 	month: "2015-10",

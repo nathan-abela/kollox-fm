@@ -1,12 +1,16 @@
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
-import { EARLIER_SEGMENTS, earlierProgramme, table } from "@/lib/survey-tables";
-import { EarlierSurveyReport } from "@/lib/types/earlier-survey-report";
+import {
+	SEGMENTS_WITH_DISTRICTS,
+	programmeWithDistricts,
+	table,
+} from "@/lib/survey-tables";
 import { SurveyTable, Weekday } from "@/lib/types/survey-report";
+import { SurveyReportWithDistricts } from "@/lib/types/survey-report-with-districts";
 
 // prettier-ignore
-const LISTENERS: EarlierSurveyReport["listeners"] = table({
+const LISTENERS: SurveyReportWithDistricts["listeners"] = table({
 	source: "p. 19",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [448543, 229268, 219275, 64639, 51619, 149589, 94592, 88104, 75718, 146627, 64889, 56105, 74606, 30598],
 	rows: {
 		"yes": [244283, 131878, 112405, 22008, 26709, 88266, 56807, 50493, 39103, 80384, 36464, 34492, 42229, 11612],
@@ -15,9 +19,9 @@ const LISTENERS: EarlierSurveyReport["listeners"] = table({
 });
 
 // prettier-ignore
-const REACH: EarlierSurveyReport["reach"] = table({
+const REACH: SurveyReportWithDistricts["reach"] = table({
 	source: "p. 17",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	rows: {
 		"bay-fm":            [20.78, 19.29,  22.5, 76.33, 39.12, 24.84,  4.09,  0.65, 13.61, 23.67, 22.07, 18.76, 21.23, 25.83],
 		"one-radio":         [16.38, 18.21, 14.26,  null,  2.19,  9.34, 22.27, 36.41, 25.33, 12.81, 22.34, 10.87,  14.3, 13.45],
@@ -99,9 +103,9 @@ const PEAK_PEOPLE: SurveyTable<Weekday, SurveyStationId> = table({
 });
 
 // prettier-ignore
-const FREQUENCY: EarlierSurveyReport["frequency"] = table({
+const FREQUENCY: SurveyReportWithDistricts["frequency"] = table({
 	source: "p. 37",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	rows: {
 		"every-day":     [258118, 133105, 125013, 24027, 29220, 95446, 56679, 52746, 41606, 87579, 37077, 35512, 43279, 13065],
 		"once-a-week":   [ 66053,  35277,  30776, 13439,  9804, 18257, 14389, 10165,  9839, 21221, 10375,  8477, 11726,  4414],
@@ -112,9 +116,9 @@ const FREQUENCY: EarlierSurveyReport["frequency"] = table({
 });
 
 // prettier-ignore
-const DAB_OWNERS: NonNullable<EarlierSurveyReport["dab"]>["owners"] = table({
+const DAB_OWNERS: NonNullable<SurveyReportWithDistricts["dab"]>["owners"] = table({
 	source: "p. 39",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [448543, 229268, 219275, 64639, 51619, 149589, 94592, 88104, 75718, 146627, 64889, 56105, 74606, 30598],
 	rows: {
 		"no-radio-set": [  5665,   1427,   4238,   367,     0,   2000,  1257,  2041,  1316,    501,  1800,   282,   177,  1588],
@@ -126,9 +130,9 @@ const DAB_OWNERS: NonNullable<EarlierSurveyReport["dab"]>["owners"] = table({
 });
 
 // prettier-ignore
-const DAB_USE: NonNullable<EarlierSurveyReport["dab"]>["use"] = table({
+const DAB_USE: NonNullable<SurveyReportWithDistricts["dab"]>["use"] = table({
 	source: "p. 39",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [58645, 36108, 22537, 7068, 8567, 22946, 13453, 6612, 9043, 19522, 7811, 9858, 9654, 2756],
 	rows: {
 		"local-only":        [32032, 17241, 14791, 1679, 4279, 16271, 6443, 3360, 6324, 8608, 5085, 6032, 4868, 1115],
@@ -139,9 +143,9 @@ const DAB_USE: NonNullable<EarlierSurveyReport["dab"]>["use"] = table({
 });
 
 // prettier-ignore
-const PROGRAMME_ANSWERS: NonNullable<EarlierSurveyReport["programmes"]>["answers"] = table({
+const PROGRAMME_ANSWERS: NonNullable<SurveyReportWithDistricts["programmes"]>["answers"] = table({
 	source: "p. 27",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [448543, 229268, 219275, 64639, 51619, 149589, 94592, 88104, 75718, 146627, 64889, 56105, 74606, 30598],
 	rows: {
 		"genre":              [170513, 84506, 86007, 22139, 18556, 57918, 36170, 35731, 29049, 55626, 24974, 22955, 28479,  9429],
@@ -154,9 +158,9 @@ const PROGRAMME_ANSWERS: NonNullable<EarlierSurveyReport["programmes"]>["answers
 });
 
 // prettier-ignore
-const PROGRAMME_GENRES: NonNullable<EarlierSurveyReport["programmes"]>["genres"] = table({
+const PROGRAMME_GENRES: NonNullable<SurveyReportWithDistricts["programmes"]>["genres"] = table({
 	source: "p. 29",
-	columns: EARLIER_SEGMENTS,
+	columns: SEGMENTS_WITH_DISTRICTS,
 	base: [200261, 99136, 101125, 25184, 20736, 68000, 44207, 42135, 32864, 67256, 28977, 26824, 32132, 12208],
 	rows: {
 		"Music":               [117589, 57480, 60108, 22139, 17668, 45558, 21919, 10305, 19703, 40343, 16096, 16892, 19357, 5198],
@@ -181,50 +185,50 @@ const PROGRAMME_GENRES: NonNullable<EarlierSurveyReport["programmes"]>["genres"]
 });
 
 // prettier-ignore
-const PROGRAMMES: EarlierSurveyReport["programmes"] = {
+const PROGRAMMES: SurveyReportWithDistricts["programmes"] = {
 	answers: PROGRAMME_ANSWERS,
 	genres: PROGRAMME_GENRES,
 	specific: {
 		source: "pp. 35-36",
 		base: [46765, 21171, 25594, 1123, 5523, 17867, 12280, 9973, 8156, 14274, 8243, 5890, 8162, 2040],
 		rows: [
-			earlierProgramme("Familja Waħda - Lilian Maistre",                          "radju-malta",   [12175, 3748, 8426, null,  468, 1743, 5829, 4135, 3209, 4120, 1615, 1588, 1357,  286]),
-			earlierProgramme("The Morning Vibe - Abel, JD & Martina",                   "vibe-fm",       [ 7328, 2120, 5208, null, 2808, 4520, null, null,  279, 3817,  449, 1187, 1597, null]),
-			earlierProgramme("Bay Breakfast with Daniel & Ylenia",                      "bay-fm",        [ 6612, 2375, 4236, 1123, 1020, 4160, null,  309,  946, 1182, 1277, 1205, 1597,  405]),
-			earlierProgramme("Linja Diretta - Emanuel Cuschieri",                       "one-radio",     [ 6327, 4632, 1695, null, null, null, 2446, 3881, 1206, 1736,  998,  500, 1362,  526]),
-			earlierProgramme("The Fat Harry's Big Breakfast - Oz & Jay",                "xfm-malta",     [ 2703, 2254,  449, null, null, 2703, null, null,  667, null, 1277,  759, null, null]),
-			earlierProgramme("Carlo's Breakfast Cafe - Carlo Borg Bonaci",              "magic-malta",   [ 2698, 1503, 1195, null, null, 2448,  251, null, null, 1025,  449, null, 1224, null]),
-			earlierProgramme("Nate, Frank & Rossi",                                     "vibe-fm",       [ 1914, 1418,  496, null,  644, 1271, null, null, null,  775,  644, null,  496, null]),
-			earlierProgramme("Kartolina - Alfred Zammit",                               "one-radio",     [  733,  275,  458, null, null,  279,  275,  179,  554, null,  179, null, null, null]),
-			earlierProgramme("Fhemiet - Philip Borg, Alfred Grixti & Anthony Ellul",    "one-radio",     [  584,  584, null, null,  584, null, null, null, null, null, null, null, null,  584]),
-			earlierProgramme("Follow Up - Dulcima Aquilina",                            "net-fm",        [  427, null,  427, null, null, null,  427, null, null,  251, null, null,  177, null]),
-			earlierProgramme("Sibt Il-Punt - Manuel Micallef, and news",                "one-radio",     [  396, null,  396, null, null, null,  396, null, null, null,  179,  218, null, null]),
-			earlierProgramme("Mid Morning Show - Ray Bajada",                           "radju-malta-2", [  309,  309, null, null, null, null,  309, null, null,  309, null, null, null, null]),
-			earlierProgramme("The Mid-Morning Show - Renato Vella & Simone Debattista", "one-radio",     [  309,  309, null, null, null, null, null,  309, null,  309, null, null, null, null]),
-			earlierProgramme("ONE Breakfast - Noel Camilleri",                          "one-radio",     [  279, null,  279, null, null,  279, null, null,  279, null, null, null, null, null]),
-			earlierProgramme("Bonġu Kafè - Joe Julian Farrugia",                        "radju-malta",   [  275,  275, null, null, null, null,  275, null,  275, null, null, null, null, null]),
-			earlierProgramme("Brunch - Stephanie Chircop (Marbeck Spiteri)",            "net-fm",        [  275,  275, null, null, null, null,  275, null,  275, null, null, null, null, null]),
-			earlierProgramme("Magaziner - Joe Fenech",                                  "radju-marija",  [  275,  275, null, null, null, null, null,  275,  275, null, null, null, null, null]),
-			earlierProgramme("Għaqqad Il-Kelma - Anton Falzon",                         "one-radio",     [  273,  273, null, null, null, null,  273, null, null, null,  273, null, null, null]),
-			earlierProgramme("Italo Bello - Mario Sammut",                              "radju-malta",   [  273,  273, null, null, null, null,  273, null, null, null,  273, null, null, null]),
-			earlierProgramme("Kuntatt",                                                 "radju-marija",  [  273,  273, null, null, null,  273, null, null, null, null,  273, null, null, null]),
-			earlierProgramme("Wake-up Call",                                            "net-fm",        [  251, null,  251, null, null, null,  251, null, null,  251, null, null, null, null]),
-			earlierProgramme("Buckle Up - Martin Sapiano & Ron Briffa",                 "rtk-103",       [  251, null,  251, null, null, null,  251, null, null,  251, null, null, null, null]),
-			earlierProgramme("Profili Ta' Nostalġija - Eddie Darmanin",                 "radju-malta",   [  251, null,  251, null, null, null, null,  251, null,  251, null, null, null, null]),
-			earlierProgramme("Is-Suġġett - Claudette Abela Baldacchino",                "one-radio",     [  239, null,  239, null, null, null, null,  239, null, null, null, null, null,  239]),
-			earlierProgramme("Ma' Natalie - Natalie Mercieca",                          "radju-malta",   [  218, null,  218, null, null, null,  218, null, null, null, null,  218, null, null]),
-			earlierProgramme("Problemi tal-Qalb - Ivan Gaffiero & Joan Agius",          "one-radio",     [  218, null,  218, null, null, null, null,  218, null, null, null,  218, null, null]),
-			earlierProgramme("Iva, Ma' Father Joe Borg - Fr Joe Borg",                  "rtk-103",       [  191, null,  191, null, null,  191, null, null,  191, null, null, null, null, null]),
-			earlierProgramme("Għandi Xi Nghid - Andrew Azzopardi",                      "radju-malta",   [  179, null,  179, null, null, null,  179, null, null, null,  179, null, null, null]),
-			earlierProgramme("Parliament",                                              "radju-malta-2", [  179, null,  179, null, null, null, null,  179, null, null,  179, null, null, null]),
-			earlierProgramme("Seher Il-Malti",                                          "radju-malta",   [  177, null,  177, null, null, null,  177, null, null, null, null, null,  177, null]),
-			earlierProgramme("Il-Polz Taċ-Ċittadin - Tonio Bonello",                    "radju-malta",   [  177, null,  177, null, null, null,  177, null, null, null, null, null,  177, null]),
+			programmeWithDistricts("Familja Waħda - Lilian Maistre",                          "radju-malta",   [12175, 3748, 8426, null,  468, 1743, 5829, 4135, 3209, 4120, 1615, 1588, 1357,  286]),
+			programmeWithDistricts("The Morning Vibe - Abel, JD & Martina",                   "vibe-fm",       [ 7328, 2120, 5208, null, 2808, 4520, null, null,  279, 3817,  449, 1187, 1597, null]),
+			programmeWithDistricts("Bay Breakfast with Daniel & Ylenia",                      "bay-fm",        [ 6612, 2375, 4236, 1123, 1020, 4160, null,  309,  946, 1182, 1277, 1205, 1597,  405]),
+			programmeWithDistricts("Linja Diretta - Emanuel Cuschieri",                       "one-radio",     [ 6327, 4632, 1695, null, null, null, 2446, 3881, 1206, 1736,  998,  500, 1362,  526]),
+			programmeWithDistricts("The Fat Harry's Big Breakfast - Oz & Jay",                "xfm-malta",     [ 2703, 2254,  449, null, null, 2703, null, null,  667, null, 1277,  759, null, null]),
+			programmeWithDistricts("Carlo's Breakfast Cafe - Carlo Borg Bonaci",              "magic-malta",   [ 2698, 1503, 1195, null, null, 2448,  251, null, null, 1025,  449, null, 1224, null]),
+			programmeWithDistricts("Nate, Frank & Rossi",                                     "vibe-fm",       [ 1914, 1418,  496, null,  644, 1271, null, null, null,  775,  644, null,  496, null]),
+			programmeWithDistricts("Kartolina - Alfred Zammit",                               "one-radio",     [  733,  275,  458, null, null,  279,  275,  179,  554, null,  179, null, null, null]),
+			programmeWithDistricts("Fhemiet - Philip Borg, Alfred Grixti & Anthony Ellul",    "one-radio",     [  584,  584, null, null,  584, null, null, null, null, null, null, null, null,  584]),
+			programmeWithDistricts("Follow Up - Dulcima Aquilina",                            "net-fm",        [  427, null,  427, null, null, null,  427, null, null,  251, null, null,  177, null]),
+			programmeWithDistricts("Sibt Il-Punt - Manuel Micallef, and news",                "one-radio",     [  396, null,  396, null, null, null,  396, null, null, null,  179,  218, null, null]),
+			programmeWithDistricts("Mid Morning Show - Ray Bajada",                           "radju-malta-2", [  309,  309, null, null, null, null,  309, null, null,  309, null, null, null, null]),
+			programmeWithDistricts("The Mid-Morning Show - Renato Vella & Simone Debattista", "one-radio",     [  309,  309, null, null, null, null, null,  309, null,  309, null, null, null, null]),
+			programmeWithDistricts("ONE Breakfast - Noel Camilleri",                          "one-radio",     [  279, null,  279, null, null,  279, null, null,  279, null, null, null, null, null]),
+			programmeWithDistricts("Bonġu Kafè - Joe Julian Farrugia",                        "radju-malta",   [  275,  275, null, null, null, null,  275, null,  275, null, null, null, null, null]),
+			programmeWithDistricts("Brunch - Stephanie Chircop (Marbeck Spiteri)",            "net-fm",        [  275,  275, null, null, null, null,  275, null,  275, null, null, null, null, null]),
+			programmeWithDistricts("Magaziner - Joe Fenech",                                  "radju-marija",  [  275,  275, null, null, null, null, null,  275,  275, null, null, null, null, null]),
+			programmeWithDistricts("Għaqqad Il-Kelma - Anton Falzon",                         "one-radio",     [  273,  273, null, null, null, null,  273, null, null, null,  273, null, null, null]),
+			programmeWithDistricts("Italo Bello - Mario Sammut",                              "radju-malta",   [  273,  273, null, null, null, null,  273, null, null, null,  273, null, null, null]),
+			programmeWithDistricts("Kuntatt",                                                 "radju-marija",  [  273,  273, null, null, null,  273, null, null, null, null,  273, null, null, null]),
+			programmeWithDistricts("Wake-up Call",                                            "net-fm",        [  251, null,  251, null, null, null,  251, null, null,  251, null, null, null, null]),
+			programmeWithDistricts("Buckle Up - Martin Sapiano & Ron Briffa",                 "rtk-103",       [  251, null,  251, null, null, null,  251, null, null,  251, null, null, null, null]),
+			programmeWithDistricts("Profili Ta' Nostalġija - Eddie Darmanin",                 "radju-malta",   [  251, null,  251, null, null, null, null,  251, null,  251, null, null, null, null]),
+			programmeWithDistricts("Is-Suġġett - Claudette Abela Baldacchino",                "one-radio",     [  239, null,  239, null, null, null, null,  239, null, null, null, null, null,  239]),
+			programmeWithDistricts("Ma' Natalie - Natalie Mercieca",                          "radju-malta",   [  218, null,  218, null, null, null,  218, null, null, null, null,  218, null, null]),
+			programmeWithDistricts("Problemi tal-Qalb - Ivan Gaffiero & Joan Agius",          "one-radio",     [  218, null,  218, null, null, null, null,  218, null, null, null,  218, null, null]),
+			programmeWithDistricts("Iva, Ma' Father Joe Borg - Fr Joe Borg",                  "rtk-103",       [  191, null,  191, null, null,  191, null, null,  191, null, null, null, null, null]),
+			programmeWithDistricts("Għandi Xi Nghid - Andrew Azzopardi",                      "radju-malta",   [  179, null,  179, null, null, null,  179, null, null, null,  179, null, null, null]),
+			programmeWithDistricts("Parliament",                                              "radju-malta-2", [  179, null,  179, null, null, null, null,  179, null, null,  179, null, null, null]),
+			programmeWithDistricts("Seher Il-Malti",                                          "radju-malta",   [  177, null,  177, null, null, null,  177, null, null, null, null, null,  177, null]),
+			programmeWithDistricts("Il-Polz Taċ-Ċittadin - Tonio Bonello",                    "radju-malta",   [  177, null,  177, null, null, null,  177, null, null, null, null, null,  177, null]),
 		],
 	},
 };
 
-/** {@link EarlierSurveyReport} of the November 2019 survey. */
-export const report2019: EarlierSurveyReport = {
+/** The Broadcasting Authority survey of November 2019. */
+export const report2019: SurveyReportWithDistricts = {
 	id: "2019",
 	title: "Audience Survey - November 2019",
 	month: "2019-11",

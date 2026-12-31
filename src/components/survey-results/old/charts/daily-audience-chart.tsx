@@ -33,6 +33,7 @@ const DEFAULT_TOP_COUNT = 7;
 export interface DailyAudienceChartProps {
 	stations: StationSummary[];
 	days: string[];
+	/** When the survey ran, ex. "14-20 September 2025" or "October 2015". */
 	surveyPeriod?: string;
 }
 
@@ -69,7 +70,6 @@ function getTopStations(
  * @param props - Component props
  * @param props.stations - Array of station data including daily listener counts
  * @param props.days - Array of ISO date strings representing the survey week
- * @param props.surveyPeriod - When the survey ran, ex. "14-20 September 2025" or "October 2015"
  *
  * @remarks
  * - Chart colors cycle through 7 CSS variables (--chart-1 to --chart-7)

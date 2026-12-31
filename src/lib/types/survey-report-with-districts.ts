@@ -1,17 +1,20 @@
 import type { SurveyStationId } from "@/lib/data/surveys/survey-stations";
-import type { EARLIER_SEGMENTS, SEGMENTS_2017 } from "@/lib/survey-tables";
+import type {
+	SEGMENTS_WITH_DISTRICTS,
+	SEGMENTS_WITH_DISTRICTS_2017,
+} from "@/lib/survey-tables";
 import type { Cell, SurveyTable, Weekday } from "@/lib/types/survey-report";
 
 /**
- * Types for the reports up to 2020. They cover much the same questions as
- * `SurveyReport`, but print shares and population estimates instead of
- * respondents, use wider age groups and add districts.
+ * Types for the reports with districts, which are those before 2021. They cover
+ * much the same questions as `SurveyReport`, but also split people by district, use
+ * wider age groups, and print shares and population estimates instead of respondents.
  */
 
 /** A column in a table by gender, age and district. */
-export type EarlierSegment =
-	| (typeof EARLIER_SEGMENTS)[number]
-	| (typeof SEGMENTS_2017)[number];
+export type SegmentWithDistricts =
+	| (typeof SEGMENTS_WITH_DISTRICTS)[number]
+	| (typeof SEGMENTS_WITH_DISTRICTS_2017)[number];
 
 /** A figure per station on each day of the week. */
 export interface StationsByWeekday {
@@ -22,15 +25,15 @@ export interface StationsByWeekday {
 }
 
 /** One programme, in people. */
-export interface EarlierProgrammeRow {
+export interface ProgrammeRowWithDistricts {
 	name: string;
 	/** null when the report names no single station. */
 	stationId: SurveyStationId | null;
 	cells: readonly Cell[];
 }
 
-/** One edition's report, up to 2020. */
-export interface EarlierSurveyReport {
+/** One edition's report with districts. */
+export interface SurveyReportWithDistricts {
 	/** The year, used in the page address, ex. "2020". */
 	id: string;
 	title: string;
@@ -45,9 +48,9 @@ export interface EarlierSurveyReport {
 	/** The half-hour with the most listeners across the week, in percent of the population. */
 	peak: { source: string; halfHour: string; percent: number };
 	/** Whether people listened to radio the day before, in people. */
-	listeners: SurveyTable<"yes" | "no" | "refused", EarlierSegment>;
+	listeners: SurveyTable<"yes" | "no" | "refused", SegmentWithDistricts>;
 	/** Percent of all stations named, up to 3 each, so every column adds up to 100. */
-	reach: SurveyTable<SurveyStationId, EarlierSegment>;
+	reach: SurveyTable<SurveyStationId, SegmentWithDistricts>;
 	/** People who named each station, rounded up to the thousand. */
 	reachPeople?: {
 		source: string;
@@ -81,18 +84,18 @@ export interface EarlierSurveyReport {
 		| "do-not-listen"
 		| "no-radio-set"
 		| "refused",
-		EarlierSegment
+		SegmentWithDistricts
 	>;
 	/** DAB+ radios, in people. */
 	dab?: {
 		owners: SurveyTable<
 			"yes" | "no" | "dont-know" | "no-radio-set" | "refused",
-			EarlierSegment
+			SegmentWithDistricts
 		>;
 		/** What owners listen to on it. */
 		use: SurveyTable<
 			"local-only" | "foreign-only" | "local-and-foreign" | "none",
-			EarlierSegment
+			SegmentWithDistricts
 		>;
 		/** Whether each station's listeners own one. Printed in 2017 only. */
 		byStation?: SurveyTable<
@@ -103,14 +106,14 @@ export interface EarlierSurveyReport {
 	/** Favourite programme or type of programme, in people. */
 	programmes?: {
 		/** What kind of answer people gave. */
-		answers: SurveyTable<ProgrammeAnswer, EarlierSegment>;
+		answers: SurveyTable<ProgrammeAnswer, SegmentWithDistricts>;
 		/** Types of programme, from those who named one or said "all". */
-		genres: SurveyTable<string, EarlierSegment>;
+		genres: SurveyTable<string, SegmentWithDistricts>;
 		/** From those who named a specific programme. */
 		specific: {
 			source: string;
 			base: readonly number[];
-			rows: readonly EarlierProgrammeRow[];
+			rows: readonly ProgrammeRowWithDistricts[];
 		};
 	};
 }
@@ -136,6 +139,6 @@ export type ProgrammeAnswer =
 	| "no-favourite";
 
 /** Audience of every half-hour in 2020, in people scaled to the population. */
-export interface EarlierSurveyHalfHours {
+export interface SurveyHalfHours2020 {
 	days: Record<Weekday, SurveyTable<string, SurveyStationId>>;
 }

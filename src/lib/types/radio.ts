@@ -49,7 +49,13 @@ export interface RadioStation {
  * A brand shared by several stations, printed as "More from <network>" on their
  * pages. It is the public brand, not the company that owns the stations.
  */
-export type StationNetwork = "Bay" | "Buzz FM" | "Lite" | "Magic" | "Radio 105";
+export type StationNetwork =
+	| "Bay"
+	| "Buzz FM"
+	| "Lite"
+	| "Magic"
+	| "Radio 105"
+	| "Radju Malta";
 
 /**
  * Metadata information for a radio station.

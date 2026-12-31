@@ -5,9 +5,6 @@ import { twMerge } from "tailwind-merge";
  * Combines multiple class names into a single string, optimizing for Tailwind CSS classes.
  * Uses `clsx` to handle conditional class names and `twMerge` to handle duplicate Tailwind classes.
  *
- * @param inputs - A list of class names, which can be strings, objects, or arrays. Conditional class names are supported.
- * @returns A single string with the merged class names, optimized for use with Tailwind CSS.
- *
  * @example
  * cn("bg-red-500", "text-white");
  * // returns "bg-red-500 text-white"
@@ -17,10 +14,8 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /**
- * Formats a date string into a human-readable date in "en-GB" locale (e.g., "1 January 2024").
- *
- * @param dateString - The date string to format. If not provided or invalid, returns `null`.
- * @returns The formatted date string or `null` if the input is invalid.
+ * Formats a date string into a human-readable date in "en-GB" locale (ex. "1 January 2024"),
+ * or `null` when it is missing or invalid.
  *
  * @example
  * formatDate("2023-10-25");
@@ -69,10 +64,7 @@ export function formatNumber(num?: number | null): string | undefined {
  * Formats a period defined by a start and end date into a human-readable string.
  * - If both dates are in the same month and year, returns a compact format (e.g., "21-27 July 2024").
  * - Otherwise, returns a full range (e.g., "July 21, 2024 - August 2, 2024").
- *
- * @param periodStart - The start date string (ISO format recommended).
- * @param periodEnd - The end date string (ISO format recommended).
- * @returns The formatted period string, or "-" if inputs are missing, or the raw input if parsing fails.
+ * - Returns "-" when a date is missing, or the raw input if parsing fails.
  *
  * @example
  * formatPeriodWeek("2024-07-21", "2024-07-27");

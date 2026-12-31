@@ -208,6 +208,7 @@ const ON_DEMAND_PROGRAMMES = [
 	programme("Sibt il-Punt (Manuel Micallef)", "one-radio", [1, null, 1, null, null, null, null, null, null, 1]),
 ];
 
+/** The Broadcasting Authority survey of September 2025. */
 export const report2025: SurveyReport = {
 	id: "2025",
 	title: "Audience Survey - September 2025",

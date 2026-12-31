@@ -1,10 +1,10 @@
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
-import { EarlierProgrammeRow } from "@/lib/types/earlier-survey-report";
 import {
 	CellsFor,
 	SurveyProgrammeRow,
 	SurveyTable,
 } from "@/lib/types/survey-report";
+import { ProgrammeRowWithDistricts } from "@/lib/types/survey-report-with-districts";
 
 /** The age groups the reports have used since 2021. */
 export const AGE_BANDS = [
@@ -20,7 +20,7 @@ export const AGE_BANDS = [
 /** The columns of every "by Age & Gender" table since 2021. */
 export const SEGMENTS = ["total", ...AGE_BANDS, "male", "female"] as const;
 
-/** The districts of tables up to 2020. */
+/** The districts in the tables of reports before 2021. */
 const DISTRICTS = [
 	"south-harbour",
 	"north-harbour",
@@ -30,8 +30,8 @@ const DISTRICTS = [
 	"gozo-comino",
 ] as const;
 
-/** The columns of tables by gender, age and district up to 2020, apart from 2017. */
-export const EARLIER_SEGMENTS = [
+/** The columns of tables by gender, age and district, apart from 2017. */
+export const SEGMENTS_WITH_DISTRICTS = [
 	"total",
 	"male",
 	"female",
@@ -44,7 +44,7 @@ export const EARLIER_SEGMENTS = [
 ] as const;
 
 /** The same for 2017, which only asked people aged 16 and over. */
-export const SEGMENTS_2017 = [
+export const SEGMENTS_WITH_DISTRICTS_2017 = [
 	"total",
 	"male",
 	"female",
@@ -55,7 +55,7 @@ export const SEGMENTS_2017 = [
 	...DISTRICTS,
 ] as const;
 
-/** Sunday first, to match `Date.getUTCDay()`. */
+/** The day keys of every table, which `Weekday` comes from. Sunday first, to match `Date.getUTCDay()`. */
 export const WEEKDAYS = [
 	"sun",
 	"mon",
@@ -83,16 +83,17 @@ export function table<
 }
 
 /**
- * Undoes the scaling of a printed count, so that figures add up exactly.
- * @param {number} count - The count as printed.
- * @param {number} scale - The report's `countScale`.
- * @returns {number} The number of answers behind it.
+ * The number of answers behind a printed count, so that figures add up exactly.
+ * `scale` is the report's `countScale`.
  */
 export function unscale(count: number, scale = 1): number {
 	return Math.round(count / scale);
 }
 
-/** One row of the favourite programmes table, with cells in `SEGMENTS` order. */
+/**
+ * One row of the favourite programmes table, with cells in `SEGMENTS` order. The station
+ * is null when the report names no single one.
+ */
 export function programme(
 	name: string,
 	stationId: SurveyStationId | null,
@@ -101,11 +102,14 @@ export function programme(
 	return { name, stationId, cells };
 }
 
-/** The same for reports up to 2020, with cells in `EARLIER_SEGMENTS` order. */
-export function earlierProgramme(
+/**
+ * The same as `programme`, for reports with districts, with cells in
+ * `SEGMENTS_WITH_DISTRICTS` order.
+ */
+export function programmeWithDistricts(
 	name: string,
 	stationId: SurveyStationId | null,
-	cells: CellsFor<typeof EARLIER_SEGMENTS>
-): EarlierProgrammeRow {
+	cells: CellsFor<typeof SEGMENTS_WITH_DISTRICTS>
+): ProgrammeRowWithDistricts {
 	return { name, stationId, cells };
 }
