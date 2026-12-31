@@ -589,6 +589,8 @@ export const stations: RadioStation[] = [
 		image: `${basePath}/images/stations/radio_groove_malta.jpg`,
 		website: "https://www.facebook.com/p/Radio-GrooveMalta-61584764137642",
 		location: "Luqa",
+		description:
+			"Radio Groove Malta is a community station playing groove music and classic hits from the 60s, 70s and 80s, broadcasting on 89.2 FM and online.",
 		genres: ["Pop", "Dance", "Oldies"],
 		popularity: 24,
 		metadata: {
