@@ -21,7 +21,7 @@ export function StationArtwork({
 	className,
 	iconClassName,
 }: {
-	station: RadioStation;
+	station: Pick<RadioStation, "name" | "image">;
 	cover?: string | null;
 	className?: string;
 	iconClassName?: string;

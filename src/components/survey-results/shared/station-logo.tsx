@@ -3,7 +3,10 @@
 import { Radio } from "lucide-react";
 
 import { stations } from "@/lib/data/stations";
-import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
+import {
+	SurveyStationId,
+	getSurveyStation,
+} from "@/lib/data/surveys/survey-stations";
 import { cn } from "@/lib/utils";
 import { StationArtwork } from "@/components/radio/station-artwork";
 
@@ -12,15 +15,18 @@ export function StationLogo({
 	stationId,
 	className,
 }: {
-	stationId: SurveyStationId;
+	/** null for a programme whose station the report doesn't give. */
+	stationId: SurveyStationId | null;
 	className?: string;
 }) {
-	const station = stations.find(({ id }) => id === stationId);
+	const station = stationId ? getSurveyStation(stationId) : null;
+	const image =
+		stations.find(({ id }) => id === stationId)?.image ?? station?.image;
 	const shape = cn("size-6 shrink-0 rounded-md", className);
 
-	return station ? (
+	return station && image ? (
 		<StationArtwork
-			station={station}
+			station={{ name: station.label, image }}
 			className={shape}
 			iconClassName="h-3 w-3"
 		/>
