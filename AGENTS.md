@@ -21,9 +21,10 @@
     - `src/lib/config.ts`: `siteUrl` (absolute URLs for metadata, sitemap, robots) and `basePath` (asset prefix), both derived from `src/config/site.ts`.
     - `src/lib/data/*`: static data sources (stations + surveys).
     - `src/lib/hooks/*`: client hooks (`audio-player`, `station-filters`, `use-back-to-close`, `use-debounce`, `use-favourites`, `use-listen-tracking`, `use-media-query`, `use-media-session`, `use-search-tracking`, `use-station-metadata`, `use-track-cover`, `use-wake-lock`).
-    - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`).
-    - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters), `src/lib/survey-format.ts` (what changed between survey years: age brackets and what "most followed" is a share of).
+    - `src/lib/types/*`: shared TS types (`radio.ts`, `survey.ts`, `survey-report.ts`, `survey-report-with-districts.ts`).
+    - `src/lib/posthog.ts`, `src/lib/utils.ts` (`cn`, date/number formatters), `src/lib/survey-format.ts` (what changed between survey years: age brackets and what "most followed" is a share of), `src/lib/survey-tables.ts` (table columns and the helpers that build a survey's tables), `src/lib/survey-from-report.ts` (tables to page shape).
 - `scripts/analyze-station-loudness.ts`: stream loudness analysis (`npm run loudness`).
+- `scripts/check-surveys.ts`: checks survey tables against each other (`npm run check:surveys`).
 - Installing: `src/app/manifest.ts` lets phones and desktop browsers install the site as an app. There is no service worker, so nothing works offline. Every PostHog event carries `is_installed_app`, set in `initPostHog`, which tells those visits apart without an event of its own. Its icons in `public/images/icons/` are drawn from `brand-identity/svg/icon.svg`. The maskable one fills the square and has a smaller mark, so Android can crop it to any shape. `ThemeColor` (`src/components/theme-color.tsx`) matches the phone's status bar to the theme.
 - OG images: `src/lib/og.tsx` holds the templates as JSX for `next/og`. The build renders them through `src/app/og.png/route.tsx` (site) and `src/app/og/[file]/route.tsx` (one per enabled station), so nothing generated is committed. `.github/assets/og.png` is a copy for the README. Refresh it from `out/og.png` after changing the site image.
 - `brand-identity/*`: the logo. `src/app/favicon.ico`, `icon.svg` and `apple-icon.png` are copies of its icon files, and `SiteLogo` (`src/components/icons/site-logo.tsx`) draws the mark in the footer and about page. The header and OG images show the name only. The about page also explains the logo with `LogoCross` (`src/components/illustrations/logo-cross.tsx`). `svg/` and `png/` hold the exported files and `README.md` shows them. Its three colours are site tokens (dark and light page backgrounds, muted grey). `brand-identity/archive/` holds explored directions and the steps to rebuild the files (`make-logo/final/rebuild.md`), and is not committed.
@@ -81,7 +82,13 @@
 
 - Surveys are static, typed datasets in `src/lib/data/surveys/*`, accessed through helpers in `src/lib/data/surveys/index.ts` (`getSurveyById`, `getAllSurveys`, `getLatestSurvey`, `getRankedStations`, `getStationSurveyRank`, `getStationSurveyHistory`, `getSurveyStationLabel`).
     - The dynamic route `src/app/survey-results/[year]/page.tsx` uses `generateStaticParams()` because the app is statically exported.
-    - To add a new survey: 1. Create `src/lib/data/surveys/<year>.ts` matching the `Survey` type from `src/lib/types/survey.ts`. 2. Register it in `src/lib/data/surveys/index.ts` in the `SURVEYS` record. 3. The year string (`meta.id`) becomes the route param (ex. `"2024"` -> `/survey-results/2024`).
+    - Every survey is stored as the report's own tables, and `src/lib/survey-from-report.ts` turns them into the `Survey` shape the pages read. 2021 onwards use `SurveyReport` (`src/lib/types/survey-report.ts`) and `toSurvey`. 2015 to 2020 use `SurveyReportWithDistricts` (`src/lib/types/survey-report-with-districts.ts`) and `toSurveyFromDistrictReport`, because those reports print shares and population estimates, wider age groups and districts.
+    - Reports up to 2020 name only the month, so show `weekOfAssessment`, never `periodStart`.
+    - Store what the report prints and work out the rest, such as rank and leader. A blank or "-" is `null`, which means too few to show, not zero.
+    - `reach` is who named the station among up to three heard the day before, not a favourite station. `averageAudience` is listeners per half-hour, not listeners that day.
+    - Half-hour audiences are in `half-hours/<year>.ts`. Import those files only from the page that shows them, since `surveys/index.ts` ships to every visitor.
+    - To add a new survey: 1. Put the PDF in `public/reports/` and create `src/lib/data/surveys/<year>.ts` like `2025.ts`, one table for each table in the report, with its page number. Many tables are images, and copied text can slip out of line with its row, so read the numbers off the rendered page. Do the same for `half-hours/<year>.ts`. 2. Add new station ids to `survey-stations.ts`, with a label if the station isn't in `stations.ts`. 3. Register it in `src/lib/data/surveys/index.ts` with `toSurvey`. 4. Add it and its half-hours to `EDITIONS` in `scripts/check-surveys.ts` and run `npm run check:surveys`. The report's `id` becomes the route param (ex. `"2025"` -> `/survey-results/2025`).
+    - If the new report's format differs: a table added or dropped is an optional field on `SurveyReport`. If most tables change their units or columns, `SurveyReport` becomes the new format, and the old one is renamed after what sets it apart, like `SurveyReportWithDistricts`, with its own `toSurvey` and checks. Update `survey-format.ts` too, since it treats every year from 2021 as the same format.
 
 ## Conventions
 
@@ -123,7 +130,7 @@
     - No other outlets of the same owner that aren't radio stations, such as TV channels or newspapers. The owner's other radio stations are fine.
     - No language claims, since presenters and shows vary.
     - Frequency and location come from the station's own data.
-- Survey years: The `meta.id` field must match the filename (ex. `2024.ts` -> `meta.id: "2024"`) and becomes the URL param.
+- Survey years: The `id` must match the filename (ex. `2025.ts` -> `id: "2025"`) and becomes the URL param.
 
 ## Dev workflows
 
@@ -132,6 +139,7 @@
 - `npm run build:preview` - serves `out/` for a static preview
 - `npm run lint` - ESLint on `src`, including the `DESIGN.md` rules
 - `npm run format` / `npm run format:check` - Prettier
+- `npm run check:surveys` - check survey tables, after changing one
 - `npm run loudness` - analyse stream loudness (`scripts/analyze-station-loudness.ts`)
 - `npm run clean` - clears `.next/`, `out/`, and `node_modules/`
 

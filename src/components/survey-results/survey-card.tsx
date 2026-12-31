@@ -16,7 +16,7 @@ import {
 import { stations } from "@/lib/data/stations";
 import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
-import { formatNumber, formatPeriodWeek } from "@/lib/utils";
+import { formatNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -151,14 +151,11 @@ export function SurveyCard({ survey, isLatest }: SurveyCardProps) {
 						</div>
 					)}
 
-					{/* Survey Week */}
+					{/* Survey period */}
 					<div className="flex items-center justify-between border-t pt-4">
 						<div className="text-muted-foreground flex items-center gap-1.5 text-xs">
 							<Calendar className="h-3 w-3" />
-							{formatPeriodWeek(
-								survey.meta.periodStart,
-								survey.meta.periodEnd
-							)}
+							{survey.meta.weekOfAssessment ?? "-"}
 						</div>
 						<ArrowRight className="text-muted-foreground group-hover:text-primary h-3.5 w-3.5 transition-[color,translate] group-hover:translate-x-0.5" />
 					</div>

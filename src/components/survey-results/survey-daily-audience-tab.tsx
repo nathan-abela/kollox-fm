@@ -23,7 +23,11 @@ export function SurveyDailyAudienceTab({ survey }: { survey: Survey }) {
 
 	return (
 		<>
-			<DailyAudienceChart stations={stations} days={days} />
+			<DailyAudienceChart
+				stations={stations}
+				days={days}
+				surveyPeriod={survey.meta.weekOfAssessment}
+			/>
 
 			<WeeklyAveragesTable stations={stations} days={days} />
 		</>
