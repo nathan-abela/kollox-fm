@@ -1,14 +1,19 @@
-import { survey2015 } from "@/lib/data/surveys/2015";
-import { survey2016 } from "@/lib/data/surveys/2016";
-import { survey2017 } from "@/lib/data/surveys/2017";
-import { survey2018 } from "@/lib/data/surveys/2018";
-import { survey2019 } from "@/lib/data/surveys/2019";
-import { survey2020 } from "@/lib/data/surveys/2020";
-import { survey2021 } from "@/lib/data/surveys/2021";
-import { survey2022 } from "@/lib/data/surveys/2022";
-import { survey2023 } from "@/lib/data/surveys/2023";
-import { survey2024 } from "@/lib/data/surveys/2024";
-import { survey2025 } from "@/lib/data/surveys/2025";
+import { report2015 } from "@/lib/data/surveys/2015";
+import { report2016 } from "@/lib/data/surveys/2016";
+import { report2017 } from "@/lib/data/surveys/2017";
+import { report2018 } from "@/lib/data/surveys/2018";
+import { report2019 } from "@/lib/data/surveys/2019";
+import { report2020 } from "@/lib/data/surveys/2020";
+import { report2021 } from "@/lib/data/surveys/2021";
+import { report2022 } from "@/lib/data/surveys/2022";
+import { report2023 } from "@/lib/data/surveys/2023";
+import { report2024 } from "@/lib/data/surveys/2024";
+import { report2025 } from "@/lib/data/surveys/2025";
+import {
+	SurveyStationId,
+	getSurveyStation,
+} from "@/lib/data/surveys/survey-stations";
+import { toSurvey, toSurveyFromDistrictReport } from "@/lib/survey-from-report";
 import {
 	StationId,
 	StationSummary,
@@ -17,17 +22,17 @@ import {
 } from "@/lib/types/survey";
 
 const SURVEYS: Record<string, Survey> = {
-	[survey2015.meta.id]: survey2015 as Survey,
-	[survey2016.meta.id]: survey2016 as Survey,
-	[survey2017.meta.id]: survey2017 as Survey,
-	[survey2018.meta.id]: survey2018 as Survey,
-	[survey2019.meta.id]: survey2019 as Survey,
-	[survey2020.meta.id]: survey2020 as Survey,
-	[survey2021.meta.id]: survey2021 as Survey,
-	[survey2022.meta.id]: survey2022 as Survey,
-	[survey2023.meta.id]: survey2023 as Survey,
-	[survey2024.meta.id]: survey2024 as Survey,
-	[survey2025.meta.id]: survey2025 as Survey,
+	[report2015.id]: toSurveyFromDistrictReport(report2015),
+	[report2016.id]: toSurveyFromDistrictReport(report2016),
+	[report2017.id]: toSurveyFromDistrictReport(report2017),
+	[report2018.id]: toSurveyFromDistrictReport(report2018),
+	[report2019.id]: toSurveyFromDistrictReport(report2019),
+	[report2020.id]: toSurveyFromDistrictReport(report2020),
+	[report2021.id]: toSurvey(report2021),
+	[report2022.id]: toSurvey(report2022),
+	[report2023.id]: toSurvey(report2023),
+	[report2024.id]: toSurvey(report2024),
+	[report2025.id]: toSurvey(report2025),
 };
 
 /**
@@ -113,10 +118,11 @@ export function getStationSurveyHistory(
 }
 
 /**
- * A station's display label in one survey edition, as its station table prints it.
+ * A station's display label in one survey edition. A station with programmes but no
+ * row in the edition's station table, ex. XFM in 2022, keeps its usual name.
  * @param {Survey} survey - The survey edition.
  * @param {StationId | null} stationId - The station's id, ex. a programme's `stationId`.
- * @returns {string | null} The label, or null when the id is null or not in the edition.
+ * @returns {string | null} The label, or null when the id is null.
  */
 export function getSurveyStationLabel(
 	survey: Survey,
@@ -125,6 +131,6 @@ export function getSurveyStationLabel(
 	if (stationId == null) return null;
 	return (
 		survey.stations?.find((station) => station.id === stationId)?.label ??
-		null
+		getSurveyStation(stationId as SurveyStationId).label
 	);
 }

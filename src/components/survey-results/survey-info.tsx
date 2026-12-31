@@ -3,7 +3,7 @@ import { Info } from "lucide-react";
 import { stations } from "@/lib/data/stations";
 import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
-import { formatNumber, formatPeriodWeek } from "@/lib/utils";
+import { formatNumber } from "@/lib/utils";
 
 export function SurveyInfo({ survey }: { survey: Survey }) {
 	const population = survey.metrics?.populationListening ?? null;
@@ -33,8 +33,8 @@ export function SurveyInfo({ survey }: { survey: Survey }) {
 				<ul className="list-inside list-disc space-y-1">
 					{/* prettier-ignore */}
 					<li>
-						<strong>Week of Assessment: </strong>
-						{formatPeriodWeek(survey.meta.periodStart, survey.meta.periodEnd)}
+						<strong>Survey Period: </strong>
+						{survey.meta.weekOfAssessment ?? "-"}
 					</li>
 					{/* prettier-ignore */}
 					<li>
