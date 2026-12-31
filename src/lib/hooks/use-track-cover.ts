@@ -177,9 +177,8 @@ async function lookupCover(
  * both match the title, so a jingle or a local song keeps the station image
  * instead of an unrelated album.
  *
- * @param title The `Artist - Title` (or `Title - Artist`) now playing, or
- * `null` to skip the lookup.
- * @param stationName The playing station's name, to skip its slogan.
+ * The title can be `Artist - Title` or `Title - Artist`, and `null` skips the lookup.
+ * The station's name is there to skip its slogans.
  */
 export function useTrackCover(
 	title: string | null,

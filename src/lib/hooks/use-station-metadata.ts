@@ -86,9 +86,6 @@ export interface StationMetadata {
  * updates over a single open connection. All other methods poll the
  * station's metadata endpoint every 60 seconds, pausing while the tab is
  * hidden.
- *
- * @param station The current radio station object.
- * @param isPlaying Whether the station is currently playing.
  */
 export function useStationMetadata(
 	station: RadioStation | null,
@@ -171,9 +168,6 @@ export function useStationMetadata(
 				 *   `cover`, skipped when `default_cover` marks it as the station's
 				 *   placeholder (sent for adverts and tracks without artwork).
 				 * - shoutcast/ default: Falls back to trimming the raw response text.
-				 *
-				 * @param text - The raw response body from the streaming server.
-				 * @returns `parsed` - assigned the extracted song title, or `null` if not found.
 				 */
 				switch (method) {
 					case "voscast":

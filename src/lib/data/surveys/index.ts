@@ -37,8 +37,6 @@ const SURVEYS: Record<string, Survey> = {
 
 /**
  * Retrieves a survey by its unique ID.
- * @param {string} id - The survey's unique identifier.
- * @returns {Survey | undefined} The survey if found, otherwise undefined.
  */
 export function getSurveyById(id: string): Survey | undefined {
 	return SURVEYS[id];
@@ -46,7 +44,6 @@ export function getSurveyById(id: string): Survey | undefined {
 
 /**
  * Returns all available surveys, sorted by id in descending order (latest first).
- * @returns {Survey[]} Array of surveys, latest first.
  */
 export function getAllSurveys(): Survey[] {
 	return Object.values(SURVEYS).sort(
@@ -56,8 +53,6 @@ export function getAllSurveys(): Survey[] {
 
 /**
  * Retrieves the latest survey from the list of available surveys.
- *
- * @returns {Survey | undefined} The most recent survey object, otherwise undefined.
  */
 export function getLatestSurvey(): Survey | undefined {
 	return getAllSurveys()[0];
@@ -66,8 +61,6 @@ export function getLatestSurvey(): Survey | undefined {
 /**
  * Station rows in ranking order, as the survey results table shows them:
  * the "No radio" respondent row is dropped and rank is the row's position.
- * @param {Survey} survey - The survey edition.
- * @returns {StationSummary[]} Ranked station rows, best first.
  */
 export function getRankedStations(survey: Survey): StationSummary[] {
 	return (
@@ -76,10 +69,7 @@ export function getRankedStations(survey: Survey): StationSummary[] {
 }
 
 /**
- * Finds a station's 1-based rank in a survey edition.
- * @param {Survey} survey - The survey edition.
- * @param {string} stationId - The station's id (ex. "bay-fm").
- * @returns {number | null} The rank, or null when the station was not ranked.
+ * Finds a station's 1-based rank in a survey edition, or null when it was not ranked.
  */
 export function getStationSurveyRank(
 	survey: Survey,
@@ -94,9 +84,7 @@ export function getStationSurveyRank(
 /**
  * A station's most-followed share and rank in each survey edition since it was
  * first ranked, oldest first. Later editions where it was not ranked carry nulls
- * so charts keep a gap.
- * @param {string} stationId - The station's id (ex. "bay-fm").
- * @returns {StationSurveyHistoryEntry[]} One entry per edition, empty if never ranked.
+ * so charts keep a gap. Empty if it was never ranked.
  */
 export function getStationSurveyHistory(
 	stationId: string
@@ -120,9 +108,6 @@ export function getStationSurveyHistory(
 /**
  * A station's display label in one survey edition. A station with programmes but no
  * row in the edition's station table, ex. XFM in 2022, keeps its usual name.
- * @param {Survey} survey - The survey edition.
- * @param {StationId | null} stationId - The station's id, ex. a programme's `stationId`.
- * @returns {string | null} The label, or null when the id is null.
  */
 export function getSurveyStationLabel(
 	survey: Survey,
