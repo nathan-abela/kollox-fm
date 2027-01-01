@@ -63,7 +63,7 @@ interface CellPosition {
 /**
  * Stations or programmes against groups of listeners. Stronger blue means a
  * larger share of the group. Pointing at a cell lights up its row and column
- * and reads it out. Rows past `visibleCount` open on request.
+ * and reads it out, and so does tapping it. Rows past `visibleCount` open on request.
  */
 export function SegmentTable({
 	title,
@@ -194,12 +194,36 @@ export function SegmentTable({
 													"p-0",
 													startsGroup && "pl-4"
 												)}
-												onPointerEnter={() =>
-													setFocused({
-														rowId,
-														columnId: id,
-													})
-												}
+												onPointerEnter={(event) => {
+													// A finger scrolling the page enters cells too
+													if (
+														event.pointerType ===
+														"mouse"
+													)
+														setFocused({
+															rowId,
+															columnId: id,
+														});
+												}}
+												onPointerUp={(event) => {
+													if (
+														event.pointerType ===
+														"mouse"
+													)
+														return;
+													const isFocused =
+														isRow &&
+														focused.columnId === id;
+													setFocused(
+														isFocused
+															? null
+															: {
+																	rowId,
+																	columnId:
+																		id,
+																}
+													);
+												}}
 											>
 												<span
 													className={cn(

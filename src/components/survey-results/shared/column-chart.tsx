@@ -130,7 +130,7 @@ export function ColumnChart({
 	const dim = (key: string): boolean => isFocused && key !== focusedKey;
 
 	return (
-		<div data-slot="column-chart">
+		<div data-slot="column-chart" className="@container">
 			{series.length > 1 && (
 				<ul className="mb-4 flex flex-wrap gap-4 text-xs">
 					{series.map(({ label, color }) => (
@@ -219,12 +219,15 @@ export function ColumnChart({
 						)}
 					>
 						{stationId ? (
-							<span className="flex flex-col items-center gap-2">
+							<span className="flex w-full flex-col items-center gap-2 px-0.5">
 								<StationLogo
 									stationId={stationId}
-									className="size-8"
+									className="aspect-square size-auto w-full max-w-8"
 								/>
-								<span className="leading-tight">{label}</span>
+								{/* Names run into each other on most phones */}
+								<span className="leading-tight @max-[21rem]:hidden">
+									{label}
+								</span>
 							</span>
 						) : (
 							<>
