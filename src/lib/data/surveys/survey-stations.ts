@@ -1,3 +1,4 @@
+import { basePath } from "@/lib/config";
 import { stations } from "@/lib/data/stations";
 
 /** Every id a survey table can use. Add new ones here first. */
@@ -45,6 +46,8 @@ export interface SurveyStation {
 	label: string;
 	fmFrequency?: string;
 	location?: string;
+	/** Logo, for a station with no entry in the site's station list. */
+	image?: string;
 }
 
 /** Survey rows with no entry in the site's own station list. */
@@ -52,24 +55,35 @@ const SURVEY_ONLY_STATIONS: Partial<Record<SurveyStationId, SurveyStation>> = {
 	"all-groove": { label: "All Groove", fmFrequency: "DAB+" },
 	"community-station": { label: "Community Stations" },
 	"foreign-station": { label: "Foreign Station (any)" },
-	"kiss-fm": { label: "Kiss FM" },
+	"kiss-fm": {
+		label: "Kiss FM",
+		image: `${basePath}/images/stations/kiss_fm.jpg`,
+	},
 	"other-station": { label: "Other Station" },
 	"pure-hd": { label: "Pure HD" },
 	"radju-bambina": {
 		label: "Radju Bambina",
 		fmFrequency: "98.3",
 		location: "Xaghra",
+		image: `${basePath}/images/stations/radju_bambina.jpg`,
 	},
 	"radju-hompesh": { label: "Radju Hompesh" },
 	"radju-katidral": { label: "Radju Katidral" },
 	"radju-lehen-il-qala": { label: "Radju Lehen il-Qala" },
-	"radju-margerita": { label: "Radju Margerita" },
-	"radju-prekursur": { label: "Radju Prekursur" },
+	"radju-margerita": {
+		label: "Radju Margerita",
+		image: `${basePath}/images/stations/radju_margerita.jpg`,
+	},
+	"radju-prekursur": {
+		label: "Radju Prekursur",
+		image: `${basePath}/images/stations/radju_prekursur.jpg`,
+	},
 	"radju-sokkors": { label: "Radju Sokkors" },
 	"xfm-malta": {
 		label: "XFM Malta",
 		fmFrequency: "100.2",
 		location: "St. Julian's",
+		image: `${basePath}/images/stations/xfm_malta.jpg`,
 	},
 };
 

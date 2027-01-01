@@ -17,7 +17,7 @@ import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { RankedBarList } from "@/components/survey-results/charts/ranked-bar-list";
+import { RankedBarList } from "@/components/survey-results/old/charts/ranked-bar-list";
 
 interface ProgrammeTooltipProps {
 	active?: boolean;

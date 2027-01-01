@@ -7,6 +7,7 @@
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--font-sans: var(--font-hanken-grotesk);
+	--color-chart-8: var(--chart-8);
 	--color-chart-7: var(--chart-7);
 	--color-chart-6: var(--chart-6);
 	--color-chart-5: var(--chart-5);
@@ -19,6 +20,8 @@
 	--color-border: var(--border);
 	--color-destructive: var(--destructive);
 	--color-live: var(--live);
+	--color-increase: var(--increase);
+	--color-decrease: var(--decrease);
 	--color-favourite: var(--favourite);
 	--color-metadata: var(--metadata);
 	--color-rank-1: var(--rank-1);
@@ -55,7 +58,8 @@
  * foreground colour, which means saturation on screen is reserved for
  * meaning: the playing state (`--live`), the destructive action, the
  * favourite heart (`--favourite`), live song info (`--metadata`), survey
- * ranks (`--rank-*`) and the featured badge (`--featured`).
+ * ranks (`--rank-*`), a rise or fall since the last survey (`--increase`,
+ * `--decrease`) and the featured badge (`--featured`).
  *
  * Chroma is kept far lower than the shadcn default (0.004-0.012 rather
  * than ~0.042) so the greys read as true neutrals rather than blue-grey.
@@ -82,6 +86,8 @@
 	--accent-foreground: oklch(0.203 0.01 265);
 	--destructive: oklch(0.577 0.245 27.325);
 	--live: oklch(0.527 0.154 150.069);
+	--increase: oklch(0.527 0.154 150.069);
+	--decrease: oklch(0.577 0.245 27.325);
 	--favourite: oklch(0.637 0.237 25.331);
 	--metadata: oklch(0.627 0.265 303.9);
 	--rank-1: oklch(0.681 0.162 75.834);
@@ -99,6 +105,7 @@
 	--chart-5: oklch(0.769 0.188 70.08);
 	--chart-6: oklch(0.55 0.18 260);
 	--chart-7: oklch(0.65 0.2 350);
+	--chart-8: oklch(0.7 0.145 76);
 	--heatmap-1: oklch(0.95 0.08 41.116);
 	--heatmap-2: oklch(0.85 0.12 41.116);
 	--heatmap-3: oklch(0.75 0.16 41.116);
@@ -123,6 +130,8 @@
 	--accent-foreground: oklch(0.953 0.005 265);
 	--destructive: oklch(0.637 0.21 28.542);
 	--live: oklch(0.723 0.219 149.579);
+	--increase: oklch(0.723 0.219 149.579);
+	--decrease: oklch(0.704 0.191 22.216);
 	--rank-1: oklch(0.852 0.199 91.936);
 	--rank-2: oklch(0.704 0.04 256.788);
 	--rank-3: oklch(0.769 0.188 70.08);
@@ -137,6 +146,7 @@
 	--chart-5: oklch(0.645 0.246 16.439);
 	--chart-6: oklch(0.65 0.2 260);
 	--chart-7: oklch(0.75 0.25 350);
+	--chart-8: oklch(0.7 0.145 76);
 	--heatmap-1: oklch(0.27 0.08 264.376);
 	--heatmap-2: oklch(0.34 0.13 264.376);
 	--heatmap-3: oklch(0.4 0.17 264.376);
@@ -286,4 +296,19 @@
 
 [data-sonner-toast][data-styled="true"] {
 	gap: 16px !important;
+}
+
+/* TanStack Charts draws its own SVG, so the glow is set from here */
+.dark .chart-glow [data-ts-key="active:object:null"] {
+	filter: drop-shadow(
+		0 0 10px color-mix(in oklab, var(--glow) 40%, transparent)
+	);
+}
+.chart-frame svg:focus {
+	outline: none;
+}
+.chart-frame svg:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: -2px;
+	border-radius: var(--radius-md);
 }

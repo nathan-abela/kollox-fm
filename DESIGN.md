@@ -13,7 +13,7 @@ Use Tailwind's own class names. Do not add custom utilities for sizes, shadows o
 ## Principles
 
 - The interface itself is monochrome: header, player bar, cards and controls. The station grid is a wall of radio station logos, each in its own brand colours, and that artwork carries the colour.
-- Saturated colour means state: something is playing, something is a favourite, something is destructive, something has live song info, something has a rank, something is featured. It is never decoration.
+- Saturated colour means state: something is playing, something is a favourite, something is destructive, something has live song info, something has a rank, something went up or down, something is featured. It is never decoration.
 - One scale per property. Use a listed value, and when none fits exactly, take the nearest one. A new step is a change to the scale, not to one component: add it here and to the lint rule in the same change, and only when an existing step cannot do the job.
 
 ## Colour
@@ -22,14 +22,15 @@ Surfaces and text use the semantic tokens: `background`, `foreground`, `card`, `
 
 Colours that carry meaning:
 
-| Token                        | Means                        | Used on                                                        |
-| ---------------------------- | ---------------------------- | -------------------------------------------------------------- |
-| `live`                       | audio is playing             | live dot, "Now playing" label, `LiveBars`                      |
-| `favourite`                  | station is a favourite       | filled heart, heart hover                                      |
-| `metadata`                   | live song info               | the music icon on station cards and the station page song line |
-| `destructive`                | the action removes something | destructive button and badge                                   |
-| `rank-1`, `rank-2`, `rank-3` | first, second, third place   | survey rank badges, as `bg-rank-1/20 text-rank-1`              |
-| `featured`                   | station is featured          | Featured badge, as `bg-featured text-featured-foreground`      |
+| Token                        | Means                            | Used on                                                        |
+| ---------------------------- | -------------------------------- | -------------------------------------------------------------- |
+| `live`                       | audio is playing                 | live dot, "Now playing" label, `LiveBars`                      |
+| `favourite`                  | station is a favourite           | filled heart, heart hover                                      |
+| `metadata`                   | live song info                   | the music icon on station cards and the station page song line |
+| `destructive`                | the action removes something     | destructive button and badge                                   |
+| `increase`, `decrease`       | up or down since the last survey | arrows in the station ranking, lines in the change chart       |
+| `rank-1`, `rank-2`, `rank-3` | first, second, third place       | survey rank badges, as `bg-rank-1/20 text-rank-1`              |
+| `featured`                   | station is featured              | Featured badge, as `bg-featured text-featured-foreground`      |
 
 `rank-1` is also the survey gold: the trophy beside a station's survey rank uses it at every rank.
 
@@ -39,7 +40,7 @@ Rules:
 - A resting, unselected control is `text-muted-foreground`, not a grey from the palette.
 - Decorative icons are `text-muted-foreground` or inherit `currentColor`. Only the icons named in the table above are coloured.
 - On top of artwork, black and white are allowed because they must not follow the theme. That covers the dark see-through layer that keeps a button or label readable over a logo: `bg-black/NN`, `from-black/NN`, `ring-black/10`, `text-white`, `fill-white`. Opaque `bg-black`, `bg-white` and `text-black` are not allowed anywhere.
-- Charts use `--chart-1` to `--chart-7` for series and `--heatmap-1` to `--heatmap-5` for ordered ramps. Categorical colour identifies a series and a ramp shows quantity.
+- Charts use `--chart-1` to `--chart-8` for series and `--heatmap-1` to `--heatmap-5` for ordered ramps. Categorical colour identifies a series and a ramp shows quantity. To compare up to four things, use `--chart-6`, `--chart-7`, `--chart-8` and `--foreground`, which stay apart for colour-blind readers.
 
 Exceptions:
 
@@ -170,7 +171,7 @@ The home hero, the station name and the 404 heading are deliberate variants of t
 
 ## Survey pages
 
-`src/components/survey-results/*` and `src/app/survey-results/*` are waiting for a redesign. Until then, only swap classes and tokens there. Do not change layout or charts.
+The redesign covers 2021 to 2025 so far. `src/components/survey-results/old/*` draws every other year and goes away once they move over, so only swap classes and tokens there. Do not change its layout or charts.
 
 ## Checks
 

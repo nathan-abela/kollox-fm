@@ -5,9 +5,9 @@ import { Clock, Radio, Star, Users } from "lucide-react";
 import { isShareOfListeners } from "@/lib/survey-format";
 import { Survey } from "@/lib/types/survey";
 import { formatNumber } from "@/lib/utils";
-import { ReceptionTypesChart } from "@/components/survey-results/charts/reception-types-chart";
-import { TopStationsChart } from "@/components/survey-results/charts/top-stations-chart";
-import { SurveyMetricCard } from "@/components/survey-results/survey-metric-card";
+import { ReceptionTypesChart } from "@/components/survey-results/old/charts/reception-types-chart";
+import { TopStationsChart } from "@/components/survey-results/old/charts/top-stations-chart";
+import { SurveyMetricCard } from "@/components/survey-results/station-page/survey-metric-card";
 
 export function SurveyOverviewTab({ survey }: { survey: Survey }) {
 	const stations = survey.stations || [];
@@ -49,7 +49,7 @@ export function SurveyOverviewTab({ survey }: { survey: Survey }) {
 							? `${mostFollowed.mostFollowedPct}% of ${shareOfListeners ? "radio listeners" : "stations named"}`
 							: "N/A"
 					}
-					tooltip="Station named most often when people were asked for up to 3 stations they heard the day before"
+					tooltip="Station named most often when people were asked for up to 3 stations they listened to the day before"
 				/>
 
 				<SurveyMetricCard

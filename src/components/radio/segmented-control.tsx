@@ -30,6 +30,9 @@ export function SegmentedControl({
 	"aria-label": ariaLabel,
 	className,
 }: SegmentedControlProps) {
+	// Two controls can share one value, ex. an age or a gender, and leave one empty
+	const hasSelection = options.some((option) => option.value === value);
+
 	const handleKeyDown = (
 		event: KeyboardEvent<HTMLButtonElement>,
 		index: number
@@ -66,7 +69,9 @@ export function SegmentedControl({
 						type="button"
 						role="radio"
 						aria-checked={isActive}
-						tabIndex={isActive ? 0 : -1}
+						tabIndex={
+							isActive || (!hasSelection && index === 0) ? 0 : -1
+						}
 						onClick={() => onValueChange(option.value)}
 						onKeyDown={(event) => handleKeyDown(event, index)}
 						className={cn(
