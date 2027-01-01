@@ -1,5 +1,5 @@
 import { SurveyStationId } from "@/lib/data/surveys/survey-stations";
-import { WEEKDAYS } from "@/lib/survey-tables";
+import { AGE_BANDS, WEEKDAYS } from "@/lib/survey-tables";
 import { SurveyHalfHours } from "@/lib/types/survey-report";
 
 /** Which days a listening curve averages. */
@@ -27,6 +27,36 @@ const DAY_START = "05:00";
 /** The half-hours of the day with enough answers to show, by start time. */
 export function getDayTimes(halfHours: SurveyHalfHours): string[] {
 	return Object.keys(halfHours.week.rows).filter((time) => time >= DAY_START);
+}
+
+/** Smaller differences come from rounding. */
+const GAP_TOLERANCE = 0.02;
+
+/**
+ * The half-hour where the report's own total for all radio is furthest from its stations
+ * added up, or null when the two agree.
+ */
+export function getLargestGap(
+	slots: ListeningSlot[],
+	{ week }: SurveyHalfHours
+): { time: string; printedTotal: number } | null {
+	const gaps = slots.map(({ time, audience }) => {
+		const printedTotal = AGE_BANDS.reduce(
+			(sum, band) =>
+				sum + (week.rows[time]?.[week.columns.indexOf(band)] ?? 0),
+			0
+		);
+		return {
+			time,
+			printedTotal,
+			size: Math.abs(printedTotal - audience.week),
+		};
+	});
+	const largest = gaps.reduce((top, gap) =>
+		gap.size > top.size ? gap : top
+	);
+	const peak = Math.max(...slots.map(({ audience }) => audience.week));
+	return largest.size > peak * GAP_TOLERANCE ? largest : null;
 }
 
 /**

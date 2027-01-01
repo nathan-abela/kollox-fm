@@ -16,7 +16,12 @@ import { StationLogo } from "@/components/survey-results/shared/station-logo";
 
 const TICKS = ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"];
 
-/** Which station leads at every half-hour of the week. Pointing at a block finds the station's others. */
+const NAMES = new Intl.ListFormat("en-GB", { type: "conjunction" });
+
+const nameAll = (ids: SurveyStationId[]): string =>
+	NAMES.format(ids.map((id) => getSurveyStation(id).label));
+
+/** Which station leads at every half-hour of the week, or which ones tie. Pointing at a block finds the station's others. */
 export function LeadingStations({
 	runs,
 	times,
@@ -31,14 +36,18 @@ export function LeadingStations({
 		run: LeadingRun;
 	} | null>(null);
 
-	const totals = new Map<SurveyStationId, number>();
-	for (const { stationId, length } of WEEKDAYS.flatMap((day) => runs[day])) {
-		totals.set(stationId, (totals.get(stationId) ?? 0) + length);
+	const aloneLengths = new Map<SurveyStationId, number>();
+	for (const { stationIds, length } of WEEKDAYS.flatMap((day) => runs[day])) {
+		if (stationIds.length > 1) continue;
+		const [id] = stationIds;
+		aloneLengths.set(id, (aloneLengths.get(id) ?? 0) + length);
 	}
-	const [topId, topLength] = [...totals].reduce((top, entry) =>
-		entry[1] > top[1] ? entry : top
+	const topLength = Math.max(...aloneLengths.values());
+	const topIds = [...aloneLengths.keys()].filter(
+		(id) => aloneLengths.get(id) === topLength
 	);
-	const litId = focused?.run.stationId ?? topId;
+	const litIds = focused?.run.stationIds ?? topIds;
+	const [firstLitId, ...otherLitIds] = litIds;
 	const endOf = ({ start, length }: LeadingRun): string =>
 		times[start + length] ?? "midnight";
 
@@ -50,22 +59,29 @@ export function LeadingStations({
 				</CardTitle>
 				{focused ? (
 					<ChartReadout
-						value={getSurveyStation(litId).label}
-						stationId={litId}
+						value={getSurveyStation(firstLitId).label}
+						stationId={firstLitId}
 					>
-						leads {dayNames[focused.day]},{" "}
-						{times[focused.run.start]} to {endOf(focused.run)}, with
-						up to{" "}
+						{otherLitIds.length > 0
+							? `ties with ${nameAll(otherLitIds)} on`
+							: "leads"}{" "}
+						{dayNames[focused.day]}, {times[focused.run.start]} to{" "}
+						{endOf(focused.run)}, with up to{" "}
 						{formatNumber(Math.round(focused.run.peak / 100) * 100)}{" "}
 						listeners
 					</ChartReadout>
+				) : topIds.length > 1 ? (
+					<ChartReadout value={`${topLength / 2} hours`}>
+						{nameAll(topIds)} each lead alone for this long across
+						the week, more than any other station
+					</ChartReadout>
 				) : (
 					<ChartReadout
-						value={getSurveyStation(litId).label}
-						stationId={litId}
+						value={getSurveyStation(firstLitId).label}
+						stationId={firstLitId}
 					>
-						leads for the most time, {topLength / 2} hours across
-						the week
+						leads alone for the most time, {topLength / 2} hours
+						across the week
 					</ChartReadout>
 				)}
 			</CardHeader>
@@ -73,7 +89,10 @@ export function LeadingStations({
 				<div className="overflow-x-auto">
 					<div
 						className="grid min-w-4xl gap-1"
-						onPointerLeave={() => setFocused(null)}
+						onPointerLeave={(event) => {
+							// Lifting a finger also counts as leaving
+							if (event.pointerType === "mouse") setFocused(null);
+						}}
 					>
 						{WEEKDAYS.map((day) => (
 							<div key={day} className="flex items-center">
@@ -82,10 +101,10 @@ export function LeadingStations({
 								</span>
 								<ul className="relative h-9 flex-1">
 									{runs[day].map((run) => {
-										const { label } = getSurveyStation(
-											run.stationId
+										const isTie = run.stationIds.length > 1;
+										const isLit = run.stationIds.some(
+											(id) => litIds.includes(id)
 										);
-										const isLit = run.stationId === litId;
 										return (
 											<li
 												key={run.start}
@@ -97,8 +116,19 @@ export function LeadingStations({
 											>
 												<button
 													type="button"
-													aria-label={`${label}, ${dayNames[day]} ${times[run.start]} to ${endOf(run)}`}
-													onPointerEnter={() =>
+													aria-label={`${nameAll(run.stationIds)}${isTie ? " tie" : ""}, ${dayNames[day]} ${times[run.start]} to ${endOf(run)}`}
+													onPointerEnter={(event) => {
+														if (
+															event.pointerType ===
+															"mouse"
+														)
+															setFocused({
+																day,
+																run,
+															});
+													}}
+													// Safari doesn't focus a button that is tapped
+													onClick={() =>
 														setFocused({ day, run })
 													}
 													onFocus={() =>
@@ -108,22 +138,30 @@ export function LeadingStations({
 														setFocused(null)
 													}
 													className={cn(
+														run.length === 1 &&
+															"flex-col",
 														"focus-visible:ring-ring flex size-full items-center justify-center overflow-hidden rounded-sm transition-[background-color,opacity] outline-none focus-visible:ring-2",
 														isLit
 															? "bg-chart-6"
 															: "bg-muted opacity-60"
 													)}
 												>
-													<StationLogo
-														stationId={
-															run.stationId
-														}
-														className={
-															run.length === 1
-																? "size-5"
-																: undefined
-														}
-													/>
+													{/* Two fit in the narrowest block */}
+													{run.stationIds
+														.slice(0, 2)
+														.map((id) => (
+															<StationLogo
+																key={id}
+																stationId={id}
+																className={cn(
+																	run.length ===
+																		1 &&
+																		"size-5",
+																	isTie &&
+																		"size-4"
+																)}
+															/>
+														))}
 												</button>
 											</li>
 										);

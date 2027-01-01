@@ -1,5 +1,5 @@
 import { basePath } from "@/lib/config";
-import { getListeningDay } from "@/lib/listening-day";
+import { getLargestGap, getListeningDay } from "@/lib/listening-day";
 import { getDayNames } from "@/lib/survey-days";
 import {
 	getHoursShare,
@@ -10,6 +10,7 @@ import {
 	getStationAudiences,
 	getStationSegments,
 	scaleStationAudiences,
+	unscaleCounts,
 } from "@/lib/survey-edition";
 import { onlyProgrammes } from "@/lib/survey-tables";
 import { Survey } from "@/lib/types/survey";
@@ -40,7 +41,7 @@ import { SurveyTabs } from "@/components/survey-results/survey-tabs";
 export function SurveyEdition({
 	survey,
 	report: printed,
-	previous,
+	previous: printedPrevious,
 	halfHours: printedHalfHours,
 }: {
 	survey: Survey;
@@ -54,17 +55,26 @@ export function SurveyEdition({
 		printedHalfHours,
 		printed.stationAudienceScale
 	);
+	const answers = unscaleCounts(printed);
 	const report: SurveyReport = {
-		...printed,
+		...answers,
 		averageAudience,
 		programmes: {
-			...printed.programmes,
-			rows: onlyProgrammes(printed.programmes.rows),
+			...answers.programmes,
+			rows: onlyProgrammes(answers.programmes.rows),
 		},
 	};
+	const previous = printedPrevious && unscaleCounts(printedPrevious);
+	const interviewed = formatNumber(report.listeners.base?.[0]);
+	const radioListeners = formatNumber(report.reach.base?.[0]);
 	const audienceNote = report.stationAudienceScale
 		? `Audiences are ${report.stationAudienceScale.toFixed(1)} times what the report prints for each station, to match its total for all radio.`
 		: undefined;
+	const listeningDay = getListeningDay(halfHours);
+	const gap = getLargestGap(listeningDay, halfHours);
+	const gapNote =
+		gap &&
+		`The report's own total for all radio differs at some times, the most at ${gap.time}, where it has ${formatNumber(Math.round(gap.printedTotal / 100) * 100)} on an average day.`;
 	const ranking = getRanking(report, previous);
 	const stationSegments = getStationSegments(report);
 	const audiences = getStationAudiences(report, halfHours);
@@ -80,9 +90,10 @@ export function SurveyEdition({
 			</h1>
 			<p className="text-muted-foreground mt-2 mb-6 text-sm">
 				{survey.meta.weekOfAssessment} ·{" "}
-				{formatNumber(survey.meta.sampleSize)} people interviewed,{" "}
-				{formatNumber(survey.meta.sampleRadioListeners)} of them radio
-				listeners · Figures from the{" "}
+				{printed.countScale
+					? `${interviewed} answers, scaled up to ${formatNumber(survey.meta.sampleSize)} in the report, ${radioListeners} of them from radio listeners`
+					: `${interviewed} people interviewed, ${radioListeners} of them radio listeners`}{" "}
+				· Figures from the{" "}
 				<a
 					href={`${basePath}/reports/${report.reportFile}`}
 					className="text-foreground underline underline-offset-4"
@@ -101,8 +112,8 @@ export function SurveyEdition({
 								ranking={ranking}
 							/>
 							<ListeningDayChart
-								slots={getListeningDay(halfHours)}
-								note={audienceNote}
+								slots={listeningDay}
+								note={audienceNote ?? gapNote ?? undefined}
 							/>
 							<div className="grid gap-6 lg:grid-cols-2">
 								<TopStationsChart

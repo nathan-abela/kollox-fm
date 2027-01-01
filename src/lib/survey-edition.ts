@@ -78,12 +78,12 @@ function getReach(
 	report: SurveyReport,
 	column: number
 ): { stationId: SurveyStationId; respondents: number; proportion: number }[] {
-	const { reach, countScale } = report;
-	const base = unscale(reach.base?.[column] ?? 0, countScale);
+	const { reach } = report;
+	const base = reach.base?.[column] ?? 0;
 	return Object.entries(reach.rows)
 		.filter(([id]) => !NOT_STATIONS.has(id))
 		.map(([id, cells]) => {
-			const respondents = unscale(cells[column] ?? 0, countScale);
+			const respondents = cells[column] ?? 0;
 			return {
 				stationId: id as SurveyStationId,
 				respondents,
@@ -97,11 +97,8 @@ export function getRanking(
 	report: SurveyReport,
 	previous?: SurveyReport
 ): RankedStation[] {
-	const size = unscale(report.reach.base?.[0] ?? 0, report.countScale);
-	const previousSize = unscale(
-		previous?.reach.base?.[0] ?? 0,
-		previous?.countScale
-	);
+	const size = report.reach.base?.[0] ?? 0;
+	const previousSize = previous?.reach.base?.[0] ?? 0;
 	const before = new Map(
 		previous &&
 			getReach(previous, 0).map((row) => [row.stationId, row.proportion])
@@ -168,18 +165,17 @@ export function getReachByAge(
 	) as Record<AgeBand, AgeReach[]>;
 }
 
-/** Percent of each age and gender in one row of a table. `scale` is the report's `countScale`. */
+/** Percent of each age and gender in one row of a table. */
 export function getSegmentShare<Row extends string>(
 	{ rows, base = [], columns }: SurveyTable<Row, Segment>,
-	row: Row,
-	scale?: number
+	row: Row
 ): SegmentShare {
 	const cells: readonly (number | null)[] | undefined = rows[row];
 	return Object.fromEntries(
 		SEGMENTS.map((segment) => {
 			const column = columns.indexOf(segment);
-			const size = unscale(base[column] ?? 0, scale);
-			const count = unscale(cells?.[column] ?? 0, scale);
+			const size = base[column] ?? 0;
+			const count = cells?.[column] ?? 0;
 			return [segment, size ? (count / size) * 100 : 0];
 		})
 	) as SegmentShare;
@@ -207,7 +203,7 @@ export function getStationSegments(
 		.sort((a, b) => b.respondents - a.respondents)
 		.map(({ stationId }) => ({
 			stationId,
-			share: getSegmentShare(report.reach, stationId, report.countScale),
+			share: getSegmentShare(report.reach, stationId),
 		}));
 }
 
@@ -252,9 +248,9 @@ const DAYS_IN_VIEW: Record<DayView, readonly Weekday[]> = {
 	sat: ["sat"],
 };
 
-function scaleRows<Row extends string, Column extends string>(
+function mapRows<Row extends string, Column extends string>(
 	table: SurveyTable<Row, Column>,
-	scale: number
+	change: (count: number) => number
 ): SurveyTable<Row, Column> {
 	return {
 		...table,
@@ -262,10 +258,66 @@ function scaleRows<Row extends string, Column extends string>(
 			Object.entries<readonly Cell[] | undefined>(table.rows).map(
 				([row, cells]) => [
 					row,
-					cells?.map((cell) => (cell == null ? null : cell * scale)),
+					cells?.map((cell) => (cell == null ? null : change(cell))),
 				]
 			)
 		) as SurveyTable<Row, Column>["rows"],
+	};
+}
+
+/**
+ * Turns the counts of a report that scaled them up back into the number of answers
+ * behind them. Other reports come back as they are.
+ */
+export function unscaleCounts(report: SurveyReport): SurveyReport {
+	const { countScale, listeners, hours, reach, reception } = report;
+	const { dabStations, programmes, onDemand } = report;
+	if (!countScale) return report;
+
+	const toAnswers = (count: number): number => unscale(count, countScale);
+	const unscaleTable = <Row extends string>(
+		table: SurveyTable<Row, Segment>
+	): SurveyTable<Row, Segment> => ({
+		...mapRows(table, toAnswers),
+		base: table.base?.map(toAnswers),
+	});
+	const unscaleCells = <Cells extends readonly Cell[]>(cells: Cells): Cells =>
+		cells.map((cell) =>
+			cell == null ? null : toAnswers(cell)
+		) as readonly Cell[] as Cells;
+	const unscaleProgrammes = <
+		Table extends Pick<SurveyReport["programmes"], "base" | "rows">,
+	>(
+		table: Table
+	): Table => ({
+		...table,
+		base: table.base.map(toAnswers),
+		rows: table.rows.map((row) => ({
+			...row,
+			cells: unscaleCells(row.cells),
+		})),
+	});
+
+	return {
+		...report,
+		countScale: undefined,
+		listeners: unscaleTable(listeners),
+		hours: hours && {
+			...hours,
+			weekday: unscaleTable(hours.weekday),
+			weekend: unscaleTable(hours.weekend),
+		},
+		reach: unscaleTable(reach),
+		reception: unscaleTable(reception),
+		dabStations: dabStations && unscaleTable(dabStations),
+		programmes: {
+			...unscaleProgrammes(programmes),
+			noPreference: unscaleCells(programmes.noPreference),
+		},
+		onDemand: onDemand && {
+			listened: unscaleTable(onDemand.listened),
+			programmes: unscaleProgrammes(onDemand.programmes),
+		},
 	};
 }
 
@@ -275,14 +327,15 @@ export function scaleStationAudiences(
 	halfHours: SurveyHalfHours,
 	scale = 1
 ): Pick<SurveyReport, "averageAudience"> & { halfHours: SurveyHalfHours } {
+	const applyScale = (audience: number): number => audience * scale;
 	return {
-		averageAudience: scaleRows(averageAudience, scale),
+		averageAudience: mapRows(averageAudience, applyScale),
 		halfHours: {
 			...halfHours,
 			days: Object.fromEntries(
 				WEEKDAYS.map((day) => [
 					day,
-					scaleRows(halfHours.days[day], scale),
+					mapRows(halfHours.days[day], applyScale),
 				])
 			) as SurveyHalfHours["days"],
 		},
@@ -327,14 +380,15 @@ export function getStationAudiences(
 	return { times, stations: stations.sort((a, b) => b.average - a.average) };
 }
 
-/** A stretch of half-hours in which one station had the largest audience. */
+/** A stretch of half-hours with the same station in front, or the same ones level. */
 export interface LeadingRun {
-	stationId: SurveyStationId;
+	/** More than one on a tie. */
+	stationIds: SurveyStationId[];
 	/** Index of its first half-hour in `times`. */
 	start: number;
 	/** How many half-hours it lasted. */
 	length: number;
-	/** Its largest half-hour audience in the stretch. */
+	/** Largest half-hour audience in the stretch. */
 	peak: number;
 }
 
@@ -351,20 +405,21 @@ export function getLeadingRuns(
 				const cells = rows[time] ?? [];
 				const peak = Math.max(0, ...cells.map((cell) => cell ?? 0));
 				if (peak === 0) return;
+				const stationIds = columns.filter(
+					(_, column) => cells[column] === peak
+				);
 				const current = runs.at(-1);
-				const isAdjacent =
-					current && current.start + current.length === index;
-				// On a tie the station already leading keeps the lead
 				if (
-					isAdjacent &&
-					cells[columns.indexOf(current.stationId)] === peak
+					current &&
+					current.start + current.length === index &&
+					current.stationIds.join() === stationIds.join()
 				) {
 					current.length += 1;
 					current.peak = Math.max(current.peak, peak);
 					return;
 				}
 				runs.push({
-					stationId: columns[cells.indexOf(peak)],
+					stationIds,
 					start: index,
 					length: 1,
 					peak,
