@@ -63,7 +63,7 @@
 - Live "now playing" metadata is implemented in `src/lib/hooks/use-station-metadata.ts`.
     - Why disabled in dev? Streaming endpoints often have CORS restrictions and polling adds dev noise. A `process.env.NODE_ENV === "development"` guard skips fetching.
     - Only runs when `station.metadata.isEnabled === true` and `currentSongUrl` is set in `src/lib/data/stations.ts`.
-    - Supported `currentSongMethod` values: `shoutcast`, `shoutcast-jsonp`, `icecast`, `voscast`, `radioco`, `radioking`, `zeno` (each parses the response differently, see `RadioStationMetadata` in `src/lib/types/radio.ts`).
+    - Supported `currentSongMethod` values: `shoutcast`, `shoutcast-jsonp`, `icecast`, `voscast`, `radioco`, `radioking`, `radiojar`, `zeno` (each parses the response differently, see `RadioStationMetadata` in `src/lib/types/radio.ts`).
     - `shoutcast-jsonp` loads Shoutcast v2 `stats?sid=1&json=1` via a `<script>` tag with a `callback` param. Use it when a Shoutcast server has no CORS headers.
     - `zeno` subscribes to a server-sent events stream instead of polling.
     - `radioking` also returns the track's album `cover` (skipped when `default_cover` is true), shown via `StationArtwork`'s `cover` prop in the player bar and now-playing views, with the station image as a corner badge.

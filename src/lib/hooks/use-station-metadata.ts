@@ -163,9 +163,9 @@ export function useStationMetadata(
 				 * - voscast/ icecast: Parses JSON containing `icestats.source`, which may be
 				 *   an array or a single object. Extracts the first source with a `title`.
 				 * - radioco: Extracts the `title` from `json.data.title`.
-				 * - radioking: Joins top-level `artist` and `title` as `Artist - Title`,
-				 *   falling back to `title` alone when no artist is set. Also reads
-				 *   `cover`, skipped when `default_cover` marks it as the station's
+				 * - radioking/ radiojar: Joins top-level `artist` and `title` as `Artist - Title`,
+				 *   falling back to `title` alone when no artist is set. RadioKing also
+				 *   sends `cover`, skipped when `default_cover` marks it as the station's
 				 *   placeholder (sent for adverts and tracks without artwork).
 				 * - shoutcast/ default: Falls back to trimming the raw response text.
 				 */
@@ -188,7 +188,8 @@ export function useStationMetadata(
 						parsed = json.data?.title ?? null;
 						break;
 					}
-					case "radioking": {
+					case "radioking":
+					case "radiojar": {
 						const json = JSON.parse(text);
 						parsed =
 							json.artist && json.title

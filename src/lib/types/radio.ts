@@ -70,6 +70,7 @@ export type StationNetwork =
  *   - "voscast": Fetches metadata using the Voscast protocol.
  *   - "radioco": Fetches metadata using the Radioco protocol.
  *   - "radioking": Fetches metadata using the RadioKing protocol.
+ *   - "radiojar": Fetches metadata using the Radiojar protocol.
  *   - "zeno": Subscribes to Zeno FM's server-sent events metadata stream.
  */
 export interface RadioStationMetadata {
@@ -82,6 +83,7 @@ export interface RadioStationMetadata {
 		| "voscast"
 		| "radioco"
 		| "radioking"
+		| "radiojar"
 		| "zeno";
 }
 
