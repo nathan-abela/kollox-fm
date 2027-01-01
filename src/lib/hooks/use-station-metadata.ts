@@ -16,6 +16,7 @@ import { RadioStation } from "@/lib/types/radio";
  * - Radio 105 Christmas sometimes puts `Unknown Artist` before the real
  *   artist (ex. `Unknown Artist - Ed Sheeran & Elton John - Merry Christmas`).
  *   It stays when nothing else follows (ex. `Unknown - 0830`).
+ * - Gozo Radio leaves a dash behind when there is no artist (ex. `Sky-News -`).
  */
 function cleanMetadata(text: string | null): string | null {
 	if (!text) return null;
@@ -26,6 +27,7 @@ function cleanMetadata(text: string | null): string | null {
 			.replace(/\s*\[\d[a-z0-9]{3}\]$/i, "")
 			.replace(/\s*\.(m4a|mp3|aac|ogg|flac|wav)$/i, "")
 			.replace(/\s*\(lyrics?\)$/i, "")
+			.replace(/\s+-$/, "")
 			.trim() || null
 	);
 }
