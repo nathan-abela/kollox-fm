@@ -1032,6 +1032,27 @@ export const stations: RadioStation[] = [
 		lufs: -10.0,
 	},
 	{
+		id: "gozo-radio",
+		name: "Gozo Radio",
+		streamUrl: "https://stream.radiojar.com/rngbd383neuvv",
+		image: `${basePath}/images/stations/gozo_radio.jpg`,
+		website: "https://www.gozoradio.com",
+		location: "Victoria",
+		description:
+			"Gozo Radio is an online station based in Gozo. It plays music from several decades alongside local news and conversations about life on the island.",
+		genres: ["Classic Hits", "Pop", "Dance"],
+		popularity: 44,
+		metadata: {
+			isEnabled: true,
+			currentSongUrl: "https://www.radiojar.com/api/stations/rngbd383neuvv/now_playing/", // prettier-ignore
+			currentSongMethod: "radiojar",
+		},
+		socials: {
+			facebook: "https://facebook.com/GozoRadio",
+		},
+		lufs: -19.5,
+	},
+	{
 		id: "fantasy-radio-malta",
 		name: "Fantasy Radio Malta",
 		isEnabled: false, // HTTPS stream returns no audio, HTTP is blocked as mixed content
@@ -1042,7 +1063,7 @@ export const stations: RadioStation[] = [
 		description:
 			"Fantasy Radio Malta started on FM in 2000, playing popular music for listeners in Malta and Gozo. It was relaunched in 2022 as an internet station, aimed especially at Maltese living abroad.",
 		genres: ["80s", "Italian", "Eurovision"],
-		popularity: 44,
+		popularity: 45,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
 			currentSongUrl: "http://uk5freenew.listen2myradio.com:29857/7.html",
@@ -1064,7 +1085,7 @@ export const stations: RadioStation[] = [
 		website: "https://www.nadurparish.com/media",
 		location: "Nadur",
 		genres: ["Religion", "Spiritual", "Cultural"],
-		popularity: 45,
+		popularity: 46,
 		metadata: {
 			isEnabled: true,
 			currentSongUrl: "https://az.wannastream.com/radio/8000/status-json.xsl", // prettier-ignore
@@ -1084,13 +1105,35 @@ export const stations: RadioStation[] = [
 		description:
 			"Leħen il-Belt Victoria is the community station of St George's Parish in Victoria, Gozo. Founded in 1999, it combines Christian programming with literature, music, history and news, broadcasting on 104 FM and online.",
 		genres: ["Religion", "Cultural", "Talk"],
-		popularity: 46,
+		popularity: 47,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
 			currentSongUrl: "https://az.wannastream.com/radio/8010/status-json.xsl", // prettier-ignore
 			currentSongMethod: "icecast",
 		},
 		lufs: -5.5,
+	},
+	{
+		id: "radju-prekursur",
+		name: "Radju Prekursur",
+		fmFrequency: "99.3",
+		streamUrl:
+			"https://a1.asurahosting.com/listen/radju_prekursur/radio.mp3",
+		image: `${basePath}/images/stations/radju_prekursur.jpg`,
+		website: "https://radjuprekursur.com",
+		location: "Xewkija",
+		description:
+			"Radju Prekursur is the community station of Xewkija, Gozo. It was set up to bring the village feast to people who could not attend, and first broadcast online in 1999.",
+		genres: ["Religion", "Cultural", "Talk"],
+		popularity: 48,
+		metadata: {
+			isEnabled: false, // No song metadata provided by station.
+		},
+		socials: {
+			facebook: "https://facebook.com/radjuprekursur",
+			youtube: "https://youtube.com/channel/UCBZgqD6KoOq5AzHcanciDqw",
+		},
+		lufs: -19.5,
 	},
 	{
 		id: "radju-marija",
@@ -1103,7 +1146,7 @@ export const stations: RadioStation[] = [
 		description:
 			"Radju Marija is a Catholic station in Rabat and part of the World Family of Radio Maria. It began in 1995 as the community station Radio 106 and moved to a national frequency in 2004. Its programming centres on prayer, Mass and religious teaching, broadcasting on 102.3 FM, DAB+ and online.",
 		genres: ["Religion", "Spiritual", "Talk"],
-		popularity: 47,
+		popularity: 49,
 		metadata: {
 			isEnabled: false, // No song metadata provided by station.
 			currentSongUrl: "https://dreamsiteradiocp2.com/proxy/rmmalta2/stats?sid=1&json=1", // prettier-ignore

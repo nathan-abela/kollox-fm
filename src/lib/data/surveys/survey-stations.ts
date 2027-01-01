@@ -74,10 +74,6 @@ const SURVEY_ONLY_STATIONS: Partial<Record<SurveyStationId, SurveyStation>> = {
 		label: "Radju Margerita",
 		image: `${basePath}/images/stations/radju_margerita.jpg`,
 	},
-	"radju-prekursur": {
-		label: "Radju Prekursur",
-		image: `${basePath}/images/stations/radju_prekursur.jpg`,
-	},
 	"radju-sokkors": { label: "Radju Sokkors" },
 	"xfm-malta": {
 		label: "XFM Malta",
