@@ -591,7 +591,7 @@ export const stations: RadioStation[] = [
 		location: "Luqa",
 		description:
 			"Radio Groove Malta is a community station playing groove music and classic hits from the 60s, 70s and 80s, broadcasting on 89.2 FM and online.",
-		genres: ["Pop", "Dance", "Oldies"],
+		genres: ["Classic Hits", "Oldies", "Dance", "Pop"],
 		popularity: 24,
 		metadata: {
 			isEnabled: true,
@@ -1040,7 +1040,7 @@ export const stations: RadioStation[] = [
 		location: "Victoria",
 		description:
 			"Gozo Radio is an online station based in Gozo. It plays music from several decades alongside local news and conversations about life on the island.",
-		genres: ["Classic Hits", "Pop", "Dance"],
+		genres: ["Classic Hits", "Throwbacks", "Dance"],
 		popularity: 44,
 		metadata: {
 			isEnabled: true,
